@@ -11,6 +11,7 @@ import { startReview } from "./review.js";
 const SWIPE_MS = 560;
 const WRAP_MS = 1900;
 const BOTTLE_MOVE_MS = 1000;
+const DEFAULT_EDITION = "a";
 const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
 
@@ -23,6 +24,7 @@ const canvas = document.getElementById("bottle");
 const hasBottle = (beat) => Boolean(beat?.bottle);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const startOf = (i) => BEATS.slice(0, i).reduce((sum, b) => sum + beatSeconds(b), 0);
+const safeLength = (beat) => Math.max(beatSeconds(beat), 0.001);
 
 let index = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), BEATS.length - 1);
 let playing = false;
@@ -53,6 +55,7 @@ function moveBottle(prev, beat, direction) {
   canvas.classList.toggle("on", hasBottle(beat));
   if (!bottle || !hasBottle(beat)) return;
   const wrapping = beat.id === "wrap" && direction > 0 && !hasBottle(prev);
+  bottle.setEdition(beat.bottle.edition ?? DEFAULT_EDITION);
   bottle.setState(beat.bottle, wrapping ? WRAP_MS : BOTTLE_MOVE_MS, { fromFlat: wrapping });
 }
 
@@ -107,11 +110,15 @@ function restart() {
 
 function tick(now) {
   const beat = BEATS[index];
-  const length = beatSeconds(beat);
+  const length = safeLength(beat);
   const elapsed = playing ? (now - beatStart) / 1000 : pausedAt;
   paintBars(Math.min(1, elapsed / length));
   clockEl.textContent = `${fmt(startOf(index) + Math.min(elapsed, length))} / ${fmt(TOTAL_SECONDS)}`;
-  if (playing && elapsed >= length) go(1);
+  if (playing && elapsed >= length) {
+    // The run ends at the last timed beat; extras (the checklist) are for browsing afterwards.
+    if (BEATS[index + 1]?.extra) setPlaying(false);
+    else go(1);
+  }
   if (bottle && hasBottle(beat)) bottle.render(now);
   requestAnimationFrame(tick);
 }
@@ -154,10 +161,10 @@ function wireInput() {
 async function boot() {
   buildBars();
   wireInput();
-  startWidgets();
+  startWidgets({ getBottle: () => bottle, setPlaying });
   await document.fonts.ready;
   try {
-    bottle = await createBottle(canvas, { edition: "a" });
+    bottle = await createBottle(canvas, { edition: DEFAULT_EDITION });
   } catch (error) {
     console.error("The 3D bottle couldn't load; the deck runs without it.", error);
   }

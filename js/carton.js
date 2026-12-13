@@ -75,9 +75,12 @@ function wireDrag(canvas, state) {
 
 export async function createBottle(canvas, { edition = "a" } = {}) {
   const ctx = canvas.getContext("2d");
-  const { frames, first } = loadFrames(edition);
-  await first;
-  if (!frames[0]) throw new Error("The carton's front frame didn't load.");
+  const editions = {};
+  const framesFor = (name) => (editions[name] ??= loadFrames(name));
+  let current = framesFor(edition);
+  await current.first;
+  if (!current.frames[0]) throw new Error("The carton's front frame didn't load.");
+  let view = { x: 0, y: 0, w: 0, h: 0, angle: 0, settled: false };
 
   const state = { drag: 0, dragging: false };
   let from = { ...DEFAULT_POSE, opacity: 1 };
@@ -122,7 +125,7 @@ export async function createBottle(canvas, { edition = "a" } = {}) {
   function render(now) {
     const pose = currentPose(now);
     const angle = mod(pose.turn + state.drag, 360);
-    const frame = nearestLoaded(frames, Math.round(angle / DEG_PER_FRAME));
+    const frame = nearestLoaded(current.frames, Math.round(angle / DEG_PER_FRAME));
     const float = Math.sin(now / IDLE_PERIOD_MS * Math.PI * 2) * IDLE_FLOAT * canvas.height;
 
     const h = canvas.height * pose.size;
@@ -134,9 +137,21 @@ export async function createBottle(canvas, { edition = "a" } = {}) {
     ctx.globalAlpha = pose.opacity;
     if (frame) ctx.drawImage(frame, x, y, w, h);
     ctx.globalAlpha = 1;
+
+    const scale = canvas.width / window.innerWidth;
+    const settled = now - moveStart >= moveMs && !state.dragging && Math.abs(state.drag) < 1;
+    view = { x: x / scale, y: y / scale, w: w / scale, h: h / scale, angle, settled };
+  }
+
+  // Swaps the label edition; frames load in the background and the old ones show until they do.
+  async function setEdition(name) {
+    const next = framesFor(name);
+    await next.first;
+    if (next.frames[0]) current = next;
   }
 
   resize();
   wireDrag(canvas, state);
-  return { setState, setLabel: () => {}, resize, render };
+  // getView: where the frame is on screen (CSS px) and its angle, for the label's tap spots.
+  return { setState, setEdition, getView: () => view, resize, render };
 }

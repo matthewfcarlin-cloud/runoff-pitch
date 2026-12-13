@@ -96,53 +96,18 @@ body {
 @keyframes tag-in { from { opacity: 0; transform: scale(1.6) rotate(-10deg); filter: blur(6px); } }
 
 .wm { max-width: none; }
-.wordmark { position: relative; }
-.wordmark h1 { font-family: var(--display); font-weight: 400; font-size: 15vw; line-height: 0.85;
-  letter-spacing: -0.035em; color: var(--navy); filter: url(#spray); }
-.wordmark h1 span { display: inline-block; animation: spray-word 420ms ease-out both; }
-.wordmark h1 .off { color: var(--teal); animation-delay: 0.16s; }
-.wordmark .drips { top: 78%; width: 100%; height: 16vh; left: 0; transform: none; }
-.wordmark.big h1 { font-size: 19vw; }
-.wm .wordmark h1 { font-size: 11vw; }
-.tagline { font: 800 clamp(20px, 2.6vw, 56px) var(--ui); color: var(--ink); margin-top: 6vh; }
+.tagline { font: 800 clamp(20px, 2.6vw, 56px) var(--ui); color: var(--ink); margin-top: 3vh; text-align: center; }
 .foot { position: absolute; bottom: 5vh; width: 100%; text-align: center; font: 700 clamp(12px, 1.05vw, 20px) var(--ui);
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); opacity: 0.75; animation: fade-up 500ms 1.6s both; }
 
-.poster { position: absolute; inset: 9vh 6vw 8vh; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 2vw 1.6vw; }
-.half { position: relative; overflow: hidden; background: var(--cream); padding: 0.9vw; box-shadow: 0 14px 30px rgb(0 0 0 / 0.25);
-  animation: paste 520ms var(--ease) both; }
-.half:first-child { transform: rotate(-1.4deg); }
-.half:nth-child(2) { transform: rotate(1.1deg); animation-delay: 0.14s; }
 @keyframes paste { from { opacity: 0; transform: translateY(-6vh) rotate(-6deg) scale(1.06); } }
-.half .img { position: absolute; inset: 0.9vw; background: center / cover; }
-.half:first-child .img { filter: grayscale(1) sepia(0.35) contrast(1.05); }
-.half figcaption { position: absolute; left: 1.8vw; top: 1.4vw; font: 400 4.4vw/1 var(--display); color: var(--cream);
-  text-shadow: 0 2px 14px rgb(0 0 0 / 0.45); }
-.poster-line { grid-column: 1 / -1; text-align: center; font: 400 3.2vw/1 var(--display); color: var(--navy);
-  animation: fade-up 450ms var(--ease) 0.4s both; }
 
-.phone { position: absolute; right: 12vw; top: 50%; height: 80vh; aspect-ratio: 9 / 19; transform: translateY(-50%);
-  border-radius: 4.2vh; background: #0d1114; padding: 1.1vh; box-shadow: 0 26px 60px rgb(0 0 0 / 0.35);
-  animation: phone-in 600ms var(--ease) both; }
-@keyframes phone-in { from { transform: translateY(-36%) rotate(4deg); opacity: 0; } }
-.screen { position: relative; width: 100%; height: 100%; border-radius: 3.3vh; overflow: hidden; background: #000; }
-.reel { position: absolute; inset: 0; display: flex; width: calc(var(--n) * 100%); animation: reel 3.4s steps(1) both; }
-.reel .frame { flex: 1; background: 62% center / cover; }
-@keyframes reel {
   0% { transform: translateX(0); }
   25% { transform: translateX(-25%); }
   50% { transform: translateX(-50%); }
   75% { transform: translateX(-75%); }
 }
-.drop { position: absolute; left: 50%; top: 40%; width: 4vh; height: 4vh; background: var(--teal);
-  border-radius: 50% 0 50% 50%; transform: translateX(-50%) rotate(-45deg); border: 0.4vh solid var(--cream);
-  box-shadow: 0 0 0 0.4vh var(--navy); animation: bob 850ms ease-in-out infinite alternate; }
 @keyframes bob { to { top: 46%; } }
-.handle { position: absolute; left: 1.6vh; bottom: 2.2vh; font: 800 1.9vh var(--ui); color: #fff; text-shadow: 0 1px 6px #000; }
-.screen.light { background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; }
-.qr { width: 68%; fill: var(--ink); animation: fade-up 500ms var(--ease) 0.25s both; }
-.qr-title { font: 800 2.4vh var(--ui); color: var(--navy); }
-.qr-sub { font: 700 1.7vh var(--ui); color: var(--teal); }
 
 /* ── Chrome: story bars, clock, captions, hint ──────────── */
 #bars { position: fixed; top: 14px; left: 18px; right: 18px; display: flex; gap: 4px; z-index: 10; pointer-events: none; }
@@ -177,8 +142,7 @@ body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; poin
 .rv-send:disabled { opacity: 0.5; cursor: progress; }
 
 @media (prefers-reduced-motion: reduce) {
-  .beat, .kb, .w, .drip, .reel, .drop { animation-duration: 1ms !important; }
-}
+  .beat, .kb, .w, .drip, }
 
 /* ── Prompt tag: which required piece a beat shows ─────────────── */
 .deliverable { position: absolute; left: 7vw; top: 9vh; display: flex; gap: 0.6em; align-items: center;

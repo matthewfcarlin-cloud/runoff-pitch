@@ -1,9 +1,7 @@
 // Draws one beat as a DOM layer. Every layout is a small function of the beat's data.
 import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
-
-const esc = (s = "") =>
-  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+import { checklist, esc, labelPanel, posterAd, socialAds, testScreen } from "./campaign.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
 const sprayWords = (text, startDelay = 0.05, step = 0.07) =>
@@ -29,26 +27,9 @@ const drips = (spots) =>
       `<rect class="drip" x="${x}" y="0" width="1.1" height="${h}" rx="0.55" style="--d:${d}s;--i:${i}"/>`)
     .join("")}</svg>`;
 
+// The title treatment: the graffiti wordmark, sprayed on left to right.
 export const WORDMARK = (cls = "") => `
-  <div class="wordmark ${cls}">
-    <h1 aria-label="RUNOFF"><span>RUN</span><span class="off">OFF</span></h1>
-    ${drips([[9, 22, 0.5], [24, 34, 0.7], [41, 14, 0.6], [58, 30, 0.9], [71, 18, 0.65], [88, 26, 0.8]])}
-  </div>`;
-
-// A stand-in QR pattern (not scannable): fixed pseudo-random modules plus the three corner squares.
-const QR_SIZE = 25;
-function qrSvg() {
-  let seed = 7;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const inFinder = (x, y) => [[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]].some(([fx, fy]) => x >= fx && x < fx + 8 && y >= fy && y < fy + 8);
-  const cells = [];
-  for (let y = 0; y < QR_SIZE; y++)
-    for (let x = 0; x < QR_SIZE; x++)
-      if (!inFinder(x, y) && rand() > 0.52) cells.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
-  const finder = ([fx, fy]) =>
-    `<rect x="${fx}" y="${fy}" width="7" height="7"/><rect x="${fx + 1}" y="${fy + 1}" width="5" height="5" fill="#fff"/><rect x="${fx + 2}" y="${fy + 2}" width="3" height="3"/>`;
-  return `<svg class="qr" viewBox="-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}" aria-hidden="true"><rect x="-2" y="-2" width="${QR_SIZE + 4}" height="${QR_SIZE + 4}" fill="#fff"/>${[[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]].map(finder).join("")}${cells.join("")}</svg>`;
-}
+  <div class="wordmark ${cls}"><img src="assets/brand/wordmark.webp" alt="RUNOFF" draggable="false"></div>`;
 
 // Which of the prompt's required pieces this beat shows, as a stencilled tag.
 const deliverable = (name) => (name ? `<p class="deliverable"><b>Prompt</b>${esc(name)}</p>` : "");
@@ -84,29 +65,17 @@ const LAYOUTS = {
 
   photo: (b) => `${mural(b.img)}${chip(b.tag)}`,
 
-  stage: (b) => `${b.text ? `<div class="left narrow">${headline(b.text)}</div>` : ""}`,
+  stage: (b) => `${b.text ? `<div class="left narrow">${headline(b.text)}</div>` : ""}${b.widget === "label" ? labelPanel() : ""}`,
 
   wordmark: () => `<div class="left wm">${WORDMARK()}</div>`,
 
-  poster: (b) => `${wall()}
-    <div class="poster">
-      <figure class="half"><div class="img kb" style="background-image:url(${MURALS[b.then]})"></div><figcaption>THEN</figcaption></figure>
-      <figure class="half"><div class="img kb" style="background-image:url(${MURALS[b.now]})"></div><figcaption>NOW</figcaption></figure>
-      <p class="poster-line">Every drop has been somewhere.</p>
-    </div>`,
+  poster: (b) => `${wall()}${posterAd(b)}`,
 
-  phone: (b) => `${wall()}
-    <div class="phone"><div class="screen">
-      <div class="reel" style="--n:${b.reel.length}">${b.reel
-        .map((k) => `<div class="frame" style="background-image:url(${MURALS[k]})"></div>`)
-        .join("")}</div>
-      <i class="drop"></i>
-      <p class="handle">@drinkrunoff</p>
-    </div></div>
-    <div class="left narrow">${headline("Follow one drop.")}</div>`,
+  social: () => `${wall()}
+    <div class="left narrow social-copy">${headline("Follow one drop.")}<p class="sub">Two ads, one story.</p></div>
+    ${socialAds()}`,
 
   map: (b) => `${wall()}
-    ${deliverable(b.deliverable)}
     <div data-widget="map">
       <div class="map-copy">${headline(b.text)}
         <div class="stop-cards" data-tap>${STOPS.map(stopCard).join("")}</div>
@@ -121,12 +90,10 @@ const LAYOUTS = {
   spray: (b) => `${wall()}<div class="center"><p class="stencil huge">${sprayWords(b.text, 0.05, 0.1)}</p></div>`,
 
   qr: (b) => `${wall()}
-    <div class="left narrow">${headline(b.text)}</div>
-    <div class="phone right"><div class="screen light">
-      ${qrSvg()}
-      <p class="qr-title">Today's water test</p>
-      <p class="qr-sub">Live from the plant</p>
-    </div></div>`,
+    <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and Spanish.</p></div>
+    ${testScreen()}`,
+
+  checklist: (b) => `${wall()}${checklist(b)}`,
 
   close: (b) => `${wall()}
     <div class="center col">${WORDMARK("big")}<p class="tagline">${sprayWords(b.text, 0.9, 0.08)}</p></div>
@@ -138,6 +105,7 @@ export function renderBeat(beat) {
   el.className = `beat k-${beat.kind}`;
   el.dataset.id = beat.id;
   const layout = LAYOUTS[beat.kind];
-  el.innerHTML = layout ? layout(beat) : `${wall()}<div class="left">${headline(beat.text ?? beat.id)}</div>`;
+  el.innerHTML = (layout ? layout(beat) : `${wall()}<div class="left">${headline(beat.text ?? beat.id)}</div>`)
+    + deliverable(beat.deliverable);
   return el;
 }
