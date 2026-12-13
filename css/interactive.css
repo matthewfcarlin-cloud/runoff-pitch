@@ -151,6 +151,19 @@
 .tile > span:last-child { font: 600 clamp(11px, 0.9vw, 15px) Inter, sans-serif; color: var(--teal); }
 .check-foot { margin: 0; font: 600 clamp(12px, 1vw, 17px) Inter, sans-serif; color: var(--navy); }
 
+/* ── Phones: the bottle takes the top half (carton.js), its text and controls the bottom ── */
+@media (max-aspect-ratio: 1/1) {
+  .k-stage .left, .k-wordmark .left { top: 60vh; left: 6vw; right: 6vw; transform: none; max-width: none; }
+  .k-wordmark .left { text-align: center; }
+  .k-wordmark .wordmark { width: 86vw; margin: 0 auto; }
+  .label-ui { left: 6vw; right: 6vw; bottom: 3vh; width: auto; display: flex; flex-wrap: wrap; gap: 1vh 2vw; }
+  .label-ui .seg button { padding: 0.6em 0.8em; font-size: 12px; }
+  .spot-card { min-height: 0; padding: 1.2vh 3.5vw; }
+  .spot-card b { font-size: 15px; }
+  .spot-card p { font-size: 13px; }
+  .spot { width: 26px; font-size: 12px; border-width: 2px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wordmark img, .ad, .tiktok .drop, .tile, .t-rows li { animation-duration: 1ms !important; }
 }

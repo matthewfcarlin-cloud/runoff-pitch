@@ -14,6 +14,8 @@ const IDLE_PERIOD_MS = 4200;
 const DRAG_DEG_PER_PX = 0.5;
 const DRAG_THRESHOLD_PX = 6;
 const ENTRANCE_SPIN_DEG = 360;
+const PORTRAIT_SIZE = 0.66;        // frame height as a fraction of the screen
+const PORTRAIT_CENTRE_Y = 0.32;    // frame centre, as a fraction of the screen height
 const DEFAULT_POSE = { turn: 0, x: 0, size: 0.8 };
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -45,6 +47,12 @@ function nearestLoaded(frames, i) {
     if (b) return b;
   }
   return null;
+}
+
+// On a portrait screen (a phone) the bottle sits centred in the top half, clear of the text below it.
+function fitToScreen(pose) {
+  if (window.innerWidth >= window.innerHeight) return { size: pose.size, x: pose.x, centreY: 0.5 };
+  return { size: Math.min(pose.size, PORTRAIT_SIZE), x: 0, centreY: PORTRAIT_CENTRE_Y };
 }
 
 function wireDrag(canvas, state) {
@@ -128,10 +136,11 @@ export async function createBottle(canvas, { edition = "a" } = {}) {
     const frame = nearestLoaded(current.frames, Math.round(angle / DEG_PER_FRAME));
     const float = Math.sin(now / IDLE_PERIOD_MS * Math.PI * 2) * IDLE_FLOAT * canvas.height;
 
-    const h = canvas.height * pose.size;
+    const { size, x: offsetX, centreY } = fitToScreen(pose);
+    const h = canvas.height * size;
     const w = h * FRAME_ASPECT;
-    const x = canvas.width / 2 + pose.x * canvas.width - w / 2;
-    const y = (canvas.height - h) / 2 + float;
+    const x = canvas.width / 2 + offsetX * canvas.width - w / 2;
+    const y = centreY * canvas.height - h / 2 + float;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = pose.opacity;
