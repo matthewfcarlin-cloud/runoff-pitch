@@ -50,13 +50,13 @@ export const BEATS = [
     text: "A museum you can drink.",
     shot: { img: "front_a", x: 0.2, size: 0.94 } },
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
-    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [5, 4],
+    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
     shot: { img: "front_a", x: 0.2, size: 0.98 } },
   { id: "history", kind: "stage", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
-    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [0, 1],
+    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [0, 2],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
-    text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [3, 2],
+    text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [2, 3],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
     text: "The back: where it's been.", deliverable: "Label", widget: "label",
@@ -146,30 +146,32 @@ export const TEST_RESULTS = [
   { en: "Taste and smell", es: "Sabor y olor", result: { en: "Normal", es: "Normal" } },
 ];
 
-// The label's callouts, per photo in assets/bottle, as fractions of the photo's width and height.
+// The label's gallery labels, per photo in assets/bottle: x, y = the feature, as fractions of the photo;
+// title / meta / text = a museum wall label (name, date or medium, one line).
+// List a beat's spots top to bottom so the leader lines don't cross.
 export const LABEL_SPOTS = {
   front_a: [
-    { x: 0.5, y: 0.47, title: "Title treatment", text: "RUNOFF sprayed on like a tag: every bottle is a piece of street art." },
-    { x: 0.38, y: 0.28, title: "The Natural World", text: "A T. rex skull: this drop fell as rain 65 million years ago." },
-    { x: 0.67, y: 0.29, title: "The Civilizations", text: "A farmer pours from the Nile, 1450 BC." },
-    { x: 0.31, y: 0.73, title: "The Next Chapter", text: "Palms and a drinking fountain: LA, today." },
-    { x: 0.55, y: 0.15, title: "Breaking the frame", text: "The wave rises out of the art and onto the cap. Water never stays put." },
-    { x: 0.745, y: 0.6, title: "A gold frame, printed on", text: "Gold foil round the art, like the frames we hang on LA's fountains." },
+    { x: 0.5, y: 0.47, title: "RUNOFF", meta: "Spray paint on recycled plastic", text: "Our name, tagged like a wall. Every bottle is street art." },
+    { x: 0.38, y: 0.28, title: "Rain on a T. rex", meta: "65 million years ago", text: "The oldest stop on this drop's trip." },
+    { x: 0.67, y: 0.29, title: "Farmer on the Nile", meta: "Egypt, 1450 BC", text: "The same water, poured onto a field by hand." },
+    { x: 0.31, y: 0.73, title: "Palms and a fountain", meta: "Los Angeles, today", text: "The newest chapter: your neighborhood." },
+    { x: 0.55, y: 0.15, title: "The wave breaks the frame", meta: "After Hokusai, 1831", text: "It rises out of the art and onto the cap." },
+    { x: 0.745, y: 0.6, title: "A gold frame", meta: "Gold foil, printed on", text: "The same frames we hang around LA's fountains." },
   ],
   front_b: [
-    { x: 0.59, y: 0.28, title: "The pyramids", text: "The same water flooded the Nile valley, 1450 BC." },
-    { x: 0.45, y: 0.35, title: "The Nile", text: "Farmers lifted it onto their fields by hand." },
-    { x: 0.56, y: 0.62, title: "The LA River, 1931", text: "The bridges our grandparents crossed." },
-    { x: 0.32, y: 0.72, title: "A neighborhood fountain", text: "A kid drinking on his own block, today." },
-    { x: 0.55, y: 0.15, title: "Breaking the frame", text: "The wave rises out of the art and onto the cap. Water never stays put." },
+    { x: 0.59, y: 0.28, title: "The pyramids", meta: "Giza, about 2500 BC", text: "The same water flooded the Nile valley." },
+    { x: 0.45, y: 0.35, title: "The Nile", meta: "Egypt, 1450 BC", text: "Farmers lifted it onto their fields by hand." },
+    { x: 0.56, y: 0.62, title: "The LA River", meta: "Los Angeles, 1931", text: "The bridges our grandparents crossed." },
+    { x: 0.32, y: 0.72, title: "A neighborhood fountain", meta: "Your block, today", text: "A kid drinking on his own street." },
+    { x: 0.55, y: 0.15, title: "The wave breaks the frame", meta: "After Hokusai, 1831", text: "It rises out of the art and onto the cap." },
   ],
   back: [
-    { x: 0.5, y: 0.27, title: "Where this drop has been", text: "Every back tells the same drop's story, in spray paint and marker." },
-    { x: 0.32, y: 0.41, title: "65 million years ago", text: "Rain on a T. rex: the first stop on the timeline." },
-    { x: 0.35, y: 0.54, title: "1831", text: "A wave off Kanagawa." },
-    { x: 0.33, y: 0.68, title: "Today: you", text: "The last stop is whoever is holding it." },
-    { x: 0.42, y: 0.78, title: "Today's test", text: "Scan for that day's water-quality results from the plant." },
-    { x: 0.5, y: 0.83, title: "Made here", text: "Purified in LA, in a 100% recycled bottle." },
+    { x: 0.5, y: 0.27, title: "Where this drop has been", meta: "Spray paint and marker", text: "Every back tells the same drop's story." },
+    { x: 0.32, y: 0.41, title: "Rain on a T. rex", meta: "Stop 1 · 65 million years ago", text: "Where the timeline starts." },
+    { x: 0.35, y: 0.54, title: "A wave off Kanagawa", meta: "Stop 3 · 1831", text: "The wave from the cap, back in Japan." },
+    { x: 0.33, y: 0.68, title: "Today: you", meta: "Last stop", text: "Whoever is holding the bottle." },
+    { x: 0.42, y: 0.78, title: "Today's water test", meta: "Scan the QR code", text: "That day's results from the plant." },
+    { x: 0.5, y: 0.83, title: "Made here", meta: "Purified in LA", text: "In a 100% recycled bottle." },
   ],
 };
 

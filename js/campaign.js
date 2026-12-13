@@ -1,18 +1,20 @@
 // Layouts for the prompt's deliverables: the bottle label, the Then/Now poster, both social ads,
 // the trust screen and the closing checklist. Nothing here is clicked; widgets.js animates it all.
 // Data lives in beats.js.
-import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, IG_SLIDES, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
+import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, IG_SLIDES, LABEL_SPOTS, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
 
 export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const WORDMARK_SRC = "assets/brand/wordmark.webp";
 
-// The callout card; the numbered markers go on the bottle photo itself (widgets.js, #shot .spots).
-export const labelPanel = () => `
-  <div class="label-ui" data-widget="label">
-    <div class="spot-card"><b></b><p></p></div>
-  </div>`;
+// Museum wall labels beside the bottle; widgets.js draws a marker line from each to its spot on the photo.
+export const labelPanel = (b) => `
+  <div class="label-ui" data-widget="label">${(b.spots ?? []).map((i, n) => {
+    const s = LABEL_SPOTS[b.shot.img][i];
+    return `<div class="wall-label" style="--i:${n}"><b>${esc(s.title)}</b><i>${esc(s.meta)}</i><p>${esc(s.text)}</p></div>`;
+  }).join("")}</div>
+  <svg class="leaders" aria-hidden="true"></svg>`;
 
 export const posterAd = (b) => `
   <div class="shelter" data-widget="poster">

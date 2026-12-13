@@ -70,7 +70,7 @@ const LAYOUTS = {
   photo: (b) => `${mural(b.img)}${chip(b.tag)}`,
 
   // Without callouts, an arrow points from the words to the bottle; with them, the callouts lead the eye.
-  stage: (b) => `${b.text ? `<div class="left narrow">${headline(b.text)}${b.widget ? "" : arrow()}</div>` : ""}${b.widget === "label" ? labelPanel() : ""}`,
+  stage: (b) => `${b.text ? `<div class="left narrow${b.widget === "label" ? " up" : ""}">${headline(b.text)}${b.widget ? "" : arrow()}</div>` : ""}${b.widget === "label" ? labelPanel(b) : ""}`,
 
   wordmark: () => `<div class="left wm">${WORDMARK()}</div>`,
 

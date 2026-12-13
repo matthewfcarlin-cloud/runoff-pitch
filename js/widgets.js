@@ -5,8 +5,8 @@ import { BEATS, LABEL_SPOTS, POSTER_PAIRS } from "./beats.js";
 // Each piece holds long enough to read: one thing changes at a time, about every two seconds.
 const MAP_FIRST_MS = 900;
 const MAP_STEP_MS = 2600;
-const SPOT_FIRST_MS = 900;               // after the shot has glided into place
-const SPOT_STEP_MS = 2600;
+const LEADER_DELAY_MS = 950;             // after the shot has glided into place
+const RING_SIZE = 0.05;                  // ring radius as a fraction of the photo's width
 const SHOT_MS = 2200;
 const IG_STEP_MS = 2200;
 const IG_OFFSET_MS = 1100;             // the carousel moves between TikTok cuts, never on the same beat
@@ -33,25 +33,54 @@ function mapWidget(root) {
   });
 }
 
-// Numbered markers on the bottle photo, called out one after another with a card beside the words.
+// Marker lines from each wall label to its spot on the bottle photo, drawn on once the shot has settled.
 function labelWidget(root, { beat, spotsLayer }) {
-  const card = root.querySelector(".spot-card");
+  const slide = root.parentElement;
+  const svg = slide.querySelector(".leaders");
   const all = LABEL_SPOTS[beat.shot?.img] ?? [];
-  const spots = (beat.spots ?? all.map((_, i) => i)).map((i) => ({ ...all[i], n: i + 1 }));
-  spotsLayer.innerHTML = spots.map((s, i) =>
-    `<span class="spot" style="left:${s.x * 100}%;top:${s.y * 100}%;--i:${i}">${s.n}</span>`).join("");
-  const markers = [...spotsLayer.children];
-  const show = (i) => {
-    const spot = spots[i];
-    card.querySelector("b").textContent = spot.title;
-    card.querySelector("p").textContent = spot.text;
-    card.classList.remove("on");
-    void card.offsetWidth;               // restart the card's entrance for each callout
-    card.classList.add("on");
-    markOne(markers, i);
+  const spots = (beat.spots ?? []).map((i) => all[i]);
+  const labels = [...root.querySelectorAll(".wall-label")];
+
+  const draw = (animate) => {
+    const box = slide.getBoundingClientRect();
+    const photo = spotsLayer.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+    svg.classList.toggle("now", !animate);
+    svg.innerHTML = spots.map((spot, i) => {
+      const end = { x: photo.left - box.left + spot.x * photo.width, y: photo.top - box.top + spot.y * photo.height };
+      return leader(labels[i].getBoundingClientRect(), box, end, i, photo.width * RING_SIZE);
+    }).join("");
   };
-  const stop = spots.length ? cycle(SPOT_FIRST_MS, SPOT_STEP_MS, (n) => show(n % spots.length)) : () => {};
-  return () => { stop(); spotsLayer.innerHTML = ""; };
+  const timer = setTimeout(() => draw(true), LEADER_DELAY_MS);
+  const onResize = () => draw(false);
+  window.addEventListener("resize", onResize);
+  return () => { clearTimeout(timer); window.removeEventListener("resize", onResize); svg.innerHTML = ""; };
+}
+
+// One leader: a loose marker curve out of the label's nearest edge, ending in a hand-drawn ring round the spot.
+function leader(rect, box, end, i, r) {
+  const toRight = end.x > rect.right;
+  const start = toRight
+    ? { x: rect.right - box.left + 6, y: rect.top - box.top + rect.height / 2 }
+    : { x: rect.left - box.left + rect.width * 0.7, y: rect.top - box.top - 6 };
+  const angle = Math.atan2(start.y - end.y, start.x - end.x);
+  const tip = { x: end.x + Math.cos(angle) * r * 1.25, y: end.y + Math.sin(angle) * r * 1.25 };
+  const c1 = toRight ? { x: start.x + (tip.x - start.x) * 0.45, y: start.y } : { x: start.x, y: start.y + (tip.y - start.y) * 0.45 };
+  const c2 = toRight ? { x: tip.x - (tip.x - start.x) * 0.25, y: tip.y } : { x: tip.x, y: tip.y - (tip.y - start.y) * 0.25 };
+  const line = `M${start.x},${start.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${tip.x},${tip.y}`;
+  return `<path class="lead" pathLength="1" style="--i:${i}" d="${line}"/>
+    <path class="ring" pathLength="1" style="--i:${i}" d="${ring(end, r)}"/>`;
+}
+
+// A slightly uneven loop that overshoots its start, like a circle drawn quickly in marker.
+function ring({ x, y }, r) {
+  const steps = 28;
+  const points = Array.from({ length: steps + 1 }, (_, k) => {
+    const t = -2.2 + (k / steps) * Math.PI * 2.25;
+    const wobble = 1 + 0.08 * Math.sin(k * 1.7);
+    return `${(x + Math.cos(t) * r * 1.15 * wobble).toFixed(1)},${(y + Math.sin(t) * r * 0.9 * wobble).toFixed(1)}`;
+  });
+  return `M${points.join(" L")}`;
 }
 
 // Then/Now poster: the seam sweeps by itself (CSS), and each sweep moves to the next neighborhood.
