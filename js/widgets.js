@@ -2,15 +2,17 @@
 // beat is on screen, and stops when the beat changes.
 import { BEATS, LABEL_SPOTS, POSTER_PAIRS } from "./beats.js";
 
-const MAP_FIRST_MS = 700;
-const MAP_STEP_MS = 1000;
-const SPOT_FIRST_MS = 150;               // after the bottle settles
-const SPOT_STEP_MS = 900;
+// Each piece holds long enough to read: one thing changes at a time, about every two seconds.
+const MAP_FIRST_MS = 900;
+const MAP_STEP_MS = 2600;
+const SPOT_FIRST_MS = 200;               // after the bottle settles
+const SPOT_STEP_MS = 2600;
 const SPOT_ANGLE_TOLERANCE = 6;          // degrees from front/back within which the markers line up
-const SHOT_MS = 750;
-const IG_STEP_MS = 900;
-const LANG_FIRST_MS = 1600;
-const LANG_STEP_MS = 2200;
+const SHOT_MS = 2200;
+const IG_STEP_MS = 2200;
+const IG_OFFSET_MS = 1100;             // the carousel moves between TikTok cuts, never on the same beat
+const LANG_FIRST_MS = 2400;
+const LANG_STEP_MS = 3200;
 const LIKES_START = 48200;
 const LIKES_PER_SHOT = 137;
 
@@ -121,7 +123,7 @@ function instagramPart(root) {
     markOne(dots, k);
   };
   go(0);
-  return cycle(IG_STEP_MS, IG_STEP_MS, (n) => go((n + 1) % dots.length));
+  return cycle(IG_STEP_MS + IG_OFFSET_MS, IG_STEP_MS, (n) => go((n + 1) % dots.length));
 }
 
 function socialWidget(root) {

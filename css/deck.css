@@ -10,12 +10,14 @@
   --display: "Archivo Black", Impact, sans-serif;
   --hand: "Permanent Marker", cursive;
   --ui: Inter, system-ui, sans-serif;
+  --wash: rgb(243 239 229 / 0.58);
 }
 
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
+/* The wall is washed back so it reads as texture, not noise competing with the words. */
 body {
-  background: #e7dfcf url(../assets/murals/wall.jpg) center / cover;
+  background: linear-gradient(var(--wash), var(--wash)), #e7dfcf url(../assets/murals/wall.jpg) center / cover;
   color: var(--navy);
   font-family: var(--ui);
   -webkit-font-smoothing: antialiased;
@@ -28,6 +30,7 @@ body {
 #beats { position: fixed; inset: 0; }
 .beat { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .bg { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bg.wall::after { content: ""; position: absolute; inset: 0; background: var(--wash); }
 .kb { animation: kenburns 7s linear both; }
 @keyframes kenburns { from { transform: scale(1.0); } to { transform: scale(1.09); } }
 
@@ -102,17 +105,7 @@ body {
 
 @keyframes paste { from { opacity: 0; transform: translateY(-6vh) rotate(-6deg) scale(1.06); } }
 
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-25%); }
-  50% { transform: translateX(-50%); }
-  75% { transform: translateX(-75%); }
-}
-@keyframes bob { to { top: 46%; } }
-
-/* ── Chrome: story bars, clock, captions, hint ──────────── */
-#bars { position: fixed; top: 14px; left: 18px; right: 18px; display: flex; gap: 4px; z-index: 10; pointer-events: none; }
-#bars i { height: 4px; border-radius: 2px; background: rgb(21 59 89 / 0.28); overflow: hidden; box-shadow: 0 0 0 1px rgb(243 239 229 / 0.5); }
-#bars b { display: block; height: 100%; background: var(--navy); transform: scaleX(0); transform-origin: left; }
+/* ── Chrome: clock, captions, hint ──────────────────────── */
 #clock { position: fixed; top: 28px; right: 20px; z-index: 10; font: 700 13px var(--ui); color: var(--navy); display: none; }
 #caption { position: fixed; left: 50%; bottom: 3.5vh; transform: translateX(-50%); z-index: 10; max-width: 70vw;
   padding: 10px 18px; border-radius: 12px; background: rgb(13 17 20 / 0.78); color: #fff; font: 600 18px/1.35 var(--ui); display: none; }
@@ -142,7 +135,8 @@ body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; poin
 .rv-send:disabled { opacity: 0.5; cursor: progress; }
 
 @media (prefers-reduced-motion: reduce) {
-  .beat, .kb, .w, .drip, }
+  .beat, .kb, .w, .drip { animation-duration: 1ms !important; }
+}
 
 /* ── Prompt tag: which required piece a beat shows ─────────────── */
 .deliverable { position: absolute; left: 7vw; top: 9vh; display: flex; gap: 0.6em; align-items: center;
@@ -188,7 +182,7 @@ body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; poin
 .frame-photo { aspect-ratio: 4 / 3; background: center / cover; border: clamp(6px, 0.7vw, 12px) solid #c3a064;
   outline: 2px solid #8a6d3b; box-shadow: 0 14px 30px rgb(0 0 0 / 0.3); }
 .placard { margin-top: 10px; padding: 10px 12px; background: var(--cream); color: #30363a; display: grid; gap: 2px;
-  font: 400 clamp(11px, 0.85vw, 15px)/1.35 Inter, sans-serif; box-shadow: 0 6px 14px rgb(0 0 0 / 0.18); }
+  font: 500 clamp(14px, 1.2vw, 24px)/1.35 Inter, sans-serif; box-shadow: 0 6px 14px rgb(0 0 0 / 0.18); }
 .placard b { font-size: 1.25em; color: var(--navy); }
 .placard i { opacity: 0.75; }
 .placard em { font-style: normal; font-weight: 700; color: var(--teal); margin-top: 4px; }

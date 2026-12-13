@@ -16,7 +16,6 @@ const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
 
 const stageEl = document.getElementById("beats");
-const barsEl = document.getElementById("bars");
 const captionEl = document.getElementById("caption");
 const clockEl = document.getElementById("clock");
 const canvas = document.getElementById("bottle");
@@ -32,17 +31,6 @@ let beatStart = performance.now();
 let pausedAt = 0;
 let bottle = null;
 let currentEl = null;
-
-function buildBars() {
-  barsEl.innerHTML = BEATS.map((b) => `<i style="flex:${beatSeconds(b).toFixed(2)}"><b></b></i>`).join("");
-}
-
-function paintBars(fraction) {
-  [...barsEl.children].forEach((bar, i) => {
-    const fill = i < index ? 1 : i > index ? 0 : fraction;
-    bar.firstElementChild.style.transform = `scaleX(${fill})`;
-  });
-}
 
 function showCaption(beat) {
   captionEl.innerHTML = "";
@@ -112,7 +100,6 @@ function tick(now) {
   const beat = BEATS[index];
   const length = safeLength(beat);
   const elapsed = playing ? (now - beatStart) / 1000 : pausedAt;
-  paintBars(Math.min(1, elapsed / length));
   clockEl.textContent = `${fmt(startOf(index) + Math.min(elapsed, length))} / ${fmt(TOTAL_SECONDS)}`;
   if (playing && elapsed >= length) {
     // The run ends at the last timed beat; extras (the checklist) are for browsing afterwards.
@@ -156,7 +143,6 @@ function wireInput() {
 }
 
 async function boot() {
-  buildBars();
   wireInput();
   startWidgets({ getBottle: () => bottle });
   await document.fonts.ready;

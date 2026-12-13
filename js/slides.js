@@ -15,7 +15,7 @@ const headline = (text, cls = "") =>
 
 const chip = (text) => (text ? `<p class="chip">${esc(text)}</p>` : "");
 
-const wall = () => `<div class="bg" style="background-image:url(${MURALS.wall})"></div>`;
+const wall = () => `<div class="bg wall" style="background-image:url(${MURALS.wall})"></div>`;
 
 const mural = (key, still) =>
   `<div class="bg ${still ? "" : "kb"}" style="background-image:url(${MURALS[key]})"></div>`;
