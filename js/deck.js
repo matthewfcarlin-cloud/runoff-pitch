@@ -9,6 +9,8 @@ import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
 
 const SWIPE_MS = 560;
+const BRUSH_COVER_MS = 260;               // the strokes cover the screen by then; the slide cuts under them
+const brushEl = document.getElementById("brush");
 const WRAP_MS = 1900;
 const BOTTLE_MOVE_MS = 1000;
 const DEFAULT_EDITION = "a";
@@ -55,10 +57,12 @@ function show(next, direction) {
   const style = direction < 0 ? "swipe" : beat.in ?? "swipe";
   incoming.classList.add(`in-${style}`, direction < 0 ? "back" : "fwd");
 
+  if (style === "brush") sweepBrush();
   if (currentEl) {
     const outgoing = currentEl;
     outgoing.classList.add(`out-${style}`, direction < 0 ? "back" : "fwd");
-    setTimeout(() => outgoing.remove(), style === "cut" ? 0 : SWIPE_MS);
+    const removeAfter = { cut: 0, brush: BRUSH_COVER_MS }[style] ?? SWIPE_MS;
+    setTimeout(() => outgoing.remove(), removeAfter);
   }
   stageEl.append(incoming);
   currentEl = incoming;
@@ -70,6 +74,15 @@ function show(next, direction) {
   history.replaceState(null, "", `${location.search}#${index + 1}`);
   document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
 }
+
+function sweepBrush() {
+  brushEl.classList.remove("go");
+  void brushEl.getBoundingClientRect();   // restart the animation
+  brushEl.classList.add("go");
+}
+brushEl.addEventListener("animationend", (e) => {
+  if (e.target === brushEl.lastElementChild) brushEl.classList.remove("go");
+});
 
 function go(delta) {
   const next = index + delta;

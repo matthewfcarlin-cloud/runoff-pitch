@@ -2,6 +2,7 @@
 import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
 import { checklist, esc, labelPanel, posterAd, socialAds, testScreen } from "./campaign.js";
+import { arrow, ring, ticks, underline } from "./doodles.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
 const sprayWords = (text, startDelay = 0.05, step = 0.07) =>
@@ -10,10 +11,13 @@ const sprayWords = (text, startDelay = 0.05, step = 0.07) =>
     .map((w, i) => `<span class="w" style="--d:${(startDelay + i * step).toFixed(2)}s">${w}</span>`)
     .join(" ");
 
-const headline = (text, cls = "") =>
-  `<div class="head ${cls}"><i class="bar"></i><h2>${sprayWords(text)}</h2></div>`;
+// The underline lands just after the last word has sprayed on.
+const headline = (text, cls = "") => {
+  const words = esc(text).split(" ").length;
+  return `<div class="head ${cls}"><i class="bar"></i><h2>${sprayWords(text)}</h2>${underline(0.25 + words * 0.07)}</div>`;
+};
 
-const chip = (text) => (text ? `<p class="chip">${esc(text)}</p>` : "");
+const chip = (text) => (text ? `<p class="chip">${esc(text)}${ring(0.5)}</p>` : "");
 
 const wall = () => `<div class="bg wall" style="background-image:url(${MURALS.wall})"></div>`;
 
@@ -57,7 +61,7 @@ const LAYOUTS = {
       .map((n, i) => `<li style="--d:${(0.08 + i * 0.16).toFixed(2)}s">${esc(n)}</li>`)
       .join("")}</ul>`,
 
-  wall: (b) => `${wall()}<div class="left">${headline(b.text, "xl")}</div>`,
+  wall: (b) => `${wall()}<div class="left">${headline(b.text, "xl")}${ticks(0.5)}</div>`,
 
   mural: (b) => `${mural(b.img, b.still)}
     ${b.text ? `<div class="left">${headline(b.text)}${b.sub ? `<p class="sub">${esc(b.sub)}</p>` : ""}</div>` : ""}
@@ -65,7 +69,8 @@ const LAYOUTS = {
 
   photo: (b) => `${mural(b.img)}${chip(b.tag)}`,
 
-  stage: (b) => `${b.text ? `<div class="left narrow">${headline(b.text)}</div>` : ""}${b.widget === "label" ? labelPanel() : ""}`,
+  // Without callouts, an arrow points from the words to the bottle; with them, the callouts lead the eye.
+  stage: (b) => `${b.text ? `<div class="left narrow">${headline(b.text)}${b.widget ? "" : arrow()}</div>` : ""}${b.widget === "label" ? labelPanel() : ""}`,
 
   wordmark: () => `<div class="left wm">${WORDMARK()}</div>`,
 
