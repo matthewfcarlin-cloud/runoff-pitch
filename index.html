@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUNOFF · Group 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/murals/wall.jpg">
+  <link rel="stylesheet" href="css/deck.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <!-- Roughens stencil edges like spray paint. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="spray" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <canvas id="bottle" aria-hidden="true"></canvas>
+  <main id="beats" aria-live="polite"></main>
+
+  <div id="bars" aria-hidden="true"></div>
+  <p id="clock" aria-hidden="true"></p>
+  <p id="caption"></p>
+  <p id="hint">Space to play · ← → to step · C for captions</p>
+
+  <script type="module" src="js/deck.js"></script>
+</body>
+</html>

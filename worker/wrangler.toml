@@ -1,0 +1,7 @@
+name = "runoff-deck-feedback"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "matthewfcarlin-cloud/runoff-pitch"        
+ALLOWED_ORIGIN = "https://matthewfcarlin-cloud.github.io"
