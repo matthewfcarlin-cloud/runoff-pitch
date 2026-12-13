@@ -52,9 +52,8 @@ export const BEATS = [
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
     text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
     shot: { img: "front_a", x: 0.2, size: 0.98 } },
-  { id: "history", kind: "stage", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
-    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [0, 2],
-    shot: { img: "front_b", x: 0.2, size: 0.98 } },
+  { id: "history", kind: "series", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
+    text: "Collect the series.", deliverable: "Label", hold: 1.2 },
   { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
     text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [2, 3],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
@@ -175,6 +174,18 @@ export const LABEL_SPOTS = {
   ],
 };
 
+// The series: one edition per stop in the drop's history, oldest first (assets/series/<img>.jpg).
+export const EDITIONS = [
+  { img: "iceage", year: "20,000 BC", name: "Ice Age", style: "Cave painting" },
+  { img: "rome", year: "100 AD", name: "Rome", style: "Mosaic" },
+  { img: "kanagawa", year: "1831", name: "Kanagawa", style: "Woodblock" },
+  { img: "la1938", year: "1938", name: "LA River", style: "WPA poster" },
+  { img: "eastla1975", year: "1975", name: "East LA", style: "Community mural" },
+  { img: "la1994", year: "1994", name: "South LA", style: "Xerox flyer" },
+  { img: "today", year: "Today", name: "Your block", style: "Sticker bomb" },
+  { img: "future2050", year: "2050", name: "LA, next", style: "Risograph" },
+];
+
 // The appendix spec sheet: what the bottle is made of and how it is printed.
 export const BOTTLE_SHOTS = [
   { img: "front_a", label: "Edition A" },
@@ -190,7 +201,7 @@ export const BOTTLE_SPEC = [
   ["Breaking the frame", "The frame's top bar opens round the cap; the wave rises out of the art and onto it."],
   ["Cap", "Navy ribbed screw cap, printed with the wave so the art runs from label to cap."],
   ["Back", "\"Where this drop has been\" timeline, a QR code to the day's water test, purified in LA."],
-  ["Editions", "A: T. rex, Nile farmer, palms and fountain. B: pyramids, the LA River in 1931, a kid at a fountain."],
+  ["Editions", "A and B on the main slides, plus a series of eight, one per era: cave painting, Roman mosaic, woodblock, WPA poster, East LA mural, 90s xerox flyer, sticker bomb, 2050 risograph."],
   ["Colours", "Navy #153B59 · Teal #168C91 · Sun #F1C94B · Cream #F3EFE5 · gold foil"],
 ];
 

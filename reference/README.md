@@ -25,6 +25,22 @@ Tone: proud, playful, local. Street art, not corporate eco. We never say "wastew
 | Edition A | T. rex skull, Egyptian farmer pouring from the Nile, palms, a drinking fountain |
 | Edition B | Pyramids and the Nile, the 1930s LA River bridges, a kid at a neighbourhood fountain |
 
+### The series: one edition per era, oldest first
+
+Each edition keeps the bottle, frame, cap, wave and the teal T. rex rising into the wave; only the art style changes.
+Old eras look worn (cracks, fading, missing tiles); new ones look crisp.
+
+| Year | Edition | Style | Image |
+|---|---|---|---|
+| 20,000 BC | Ice Age | Cave painting: ochre and charcoal, hand stencils, mammoths | [iceage](../assets/series/iceage.jpg) |
+| 100 AD | Rome | Tile mosaic: aqueduct, lion-head fountain | [rome](../assets/series/rome.jpg) |
+| 1831 | Kanagawa | Japanese woodblock: indigo wave, boats, red seal | [kanagawa](../assets/series/kanagawa.jpg) |
+| 1938 | LA River | WPA travel poster: bridges, City Hall, sunset | [la1938](../assets/series/la1938.jpg) |
+| 1975 | East LA | Community mural: family at a park fountain, lowrider | [eastla1975](../assets/series/eastla1975.jpg) |
+| 1994 | South LA | Xerox flyer collage: open hydrant, boombox, ransom-note letters | [la1994](../assets/series/la1994.jpg) |
+| Today | Your block | Sticker bomb: skater, fountain, QR sticker | [today](../assets/series/today.jpg) |
+| 2050 | LA, next | Pink and teal risograph: swimmers in a clean river, solar canopies | [future2050](../assets/series/future2050.jpg) |
+
 Rules: never change the bottle's shape, the gold frame, the cap or the wave. New editions swap the art
 inside the frame only, and always keep the RUNOFF tag across the middle.
 

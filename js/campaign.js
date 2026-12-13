@@ -1,7 +1,7 @@
 // Layouts for the prompt's deliverables: the bottle label, the Then/Now poster, both social ads,
 // the trust screen and the closing checklist. Nothing here is clicked; widgets.js animates it all.
 // Data lives in beats.js.
-import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, IG_SLIDES, LABEL_SPOTS, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
+import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, EDITIONS, IG_SLIDES, LABEL_SPOTS, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
 
 export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -101,3 +101,12 @@ export const specSheet = (b) => `
       <figure style="--i:${i}"><img src="assets/bottle/${s.img}.jpg" alt="${esc(s.label)}"><figcaption>${esc(s.label)}</figcaption></figure>`).join("")}</div>
     <dl class="spec-list">${BOTTLE_SPEC.map(([k, v], i) => `<div style="--i:${i}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
   </div>`;
+
+// "Collect the series": every edition on a shelf, oldest to newest, over a timeline that draws on left to right.
+export const seriesShelf = () => `
+  <ol class="shelf">${EDITIONS.map((e, i) => `
+    <li style="--i:${i}">
+      <img src="assets/series/${e.img}.jpg" alt="RUNOFF ${esc(e.name)} edition">
+      <em class="era-tick"></em><b>${esc(e.year)}</b><span>${esc(e.name)}</span><i>${esc(e.style)}</i>
+    </li>`).join("")}
+  </ol>`;
