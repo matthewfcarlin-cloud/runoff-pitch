@@ -5,6 +5,7 @@
 import { BEATS, TOTAL_SECONDS, beatSeconds } from "./beats.js";
 import { renderBeat } from "./slides.js";
 import { createBottle } from "./carton.js";
+import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
 
 const SWIPE_MS = 560;
@@ -128,10 +129,15 @@ function wireInput() {
     else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   });
 
-  stageEl.addEventListener("click", (e) => go(e.clientX < window.innerWidth / 3 ? -1 : 1));
+  // Taps on a slide's interactive parts ([data-tap]) pause the run instead of changing the slide.
+  const onWidget = (e) => e.target.closest?.("[data-tap]");
+  stageEl.addEventListener("click", (e) => {
+    if (onWidget(e)) { setPlaying(false); return; }
+    go(e.clientX < window.innerWidth / 3 ? -1 : 1);
+  });
 
   let touchX = null;
-  stageEl.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  stageEl.addEventListener("touchstart", (e) => { touchX = onWidget(e) ? null : e.touches[0].clientX; }, { passive: true });
   stageEl.addEventListener("touchend", (e) => {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
@@ -148,6 +154,7 @@ function wireInput() {
 async function boot() {
   buildBars();
   wireInput();
+  startWidgets();
   await document.fonts.ready;
   try {
     bottle = await createBottle(canvas, { edition: "a" });

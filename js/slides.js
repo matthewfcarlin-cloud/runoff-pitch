@@ -1,5 +1,6 @@
 // Draws one beat as a DOM layer. Every layout is a small function of the beat's data.
 import { MURALS } from "./beats.js";
+import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
 
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -49,6 +50,20 @@ function qrSvg() {
   return `<svg class="qr" viewBox="-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}" aria-hidden="true"><rect x="-2" y="-2" width="${QR_SIZE + 4}" height="${QR_SIZE + 4}" fill="#fff"/>${[[0, 0], [QR_SIZE - 7, 0], [0, QR_SIZE - 7]].map(finder).join("")}${cells.join("")}</svg>`;
 }
 
+// Which of the prompt's required pieces this beat shows, as a stencilled tag.
+const deliverable = (name) => (name ? `<p class="deliverable"><b>Prompt</b>${esc(name)}</p>` : "");
+
+const stopCard = (s) => `
+  <figure class="stop-card" data-stop="${s.id}">
+    <div class="frame-photo" style="background-image:url(${s.img})"></div>
+    <figcaption class="placard">
+      <b>${esc(s.title)}</b>
+      <span>${esc(s.place)}</span>
+      <i>Medium: ${esc(s.medium)}</i>
+      <em>For ${esc(s.reaches)}</em>
+    </figcaption>
+  </figure>`;
+
 const LAYOUTS = {
   tag: (b) => `${wall()}
     <div class="center">
@@ -89,6 +104,19 @@ const LAYOUTS = {
       <p class="handle">@drinkrunoff</p>
     </div></div>
     <div class="left narrow">${headline("Follow one drop.")}</div>`,
+
+  map: (b) => `${wall()}
+    ${deliverable(b.deliverable)}
+    <div data-widget="map">
+      <div class="map-copy">${headline(b.text)}
+        <div class="stop-cards" data-tap>${STOPS.map(stopCard).join("")}</div>
+      </div>
+      <div class="map-wrap" data-tap style="--aspect:${MAP_ASPECT.toFixed(3)}">
+        ${mapSvg()}
+        ${STOPS.map((s) => `<button class="pin" data-stop="${s.id}" style="left:${s.x.toFixed(1)}%;top:${s.y.toFixed(1)}%;--i:${s.n}" aria-label="${esc(s.title)}, ${esc(s.place)}">${s.n}</button>`).join("")}
+        <p class="map-hint">Tap a pin</p>
+      </div>
+    </div>`,
 
   spray: (b) => `${wall()}<div class="center"><p class="stencil huge">${sprayWords(b.text, 0.05, 0.1)}</p></div>`,
 

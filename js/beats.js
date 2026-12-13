@@ -8,6 +8,7 @@
 //   bottle where the carton sits: turn in degrees (0 = the RUNOFF front, 90 = its right side,
 //          180 = the back), x = sideways shift as a fraction of the screen width (0 = centre),
 //          size = its height as a fraction of the screen height. Viewers can also drag it to spin.
+//   deliverable  which of the prompt's required pieces the beat shows (a small tag, top left)
 //
 // Speakers are placeholders until the group splits the script.
 
@@ -64,8 +65,8 @@ export const BEATS = [
     then: "nile", now: "today", hold: 0.6 },
   { id: "tiktok", kind: "phone", say: "Thomas", vo: "a TikTok that follows one drop through art history,",
     reel: ["trex", "nile", "la1930", "today"] },
-  { id: "fountain", kind: "photo", img: "fountain", say: "Thomas", vo: "and gold frames around drinking fountains across LA",
-    tag: "MacArthur Park" },
+  { id: "fountain", kind: "map", say: "Thomas", vo: "and gold frames around drinking fountains across LA",
+    text: "Gold frames across LA.", deliverable: "Guerrilla" },
   { id: "line", kind: "wall", say: "Thomas", vo: "all carry one line:", text: "One line." },
   { id: "everydrop", kind: "spray", in: "spray", say: "Thomas", vo: "Every drop has been somewhere.", hold: 0.5,
     text: "Every drop has been somewhere." },
@@ -81,6 +82,25 @@ export const BEATS = [
   // ── Close ───────────────────────────────────────────────────
   { id: "close", kind: "close", in: "spray", say: "Brian", vo: "RUNOFF. You're already drinking a rerun.", hold: 0.8,
     text: "You're already drinking a rerun." },
+];
+
+// The guerrilla stops on the "fountain" beat's map. lat/lon place the pin; reaches = who that stop is for.
+export const FRAME_STOPS = [
+  { id: "macarthur", lat: 34.058, lon: -118.278, img: "assets/murals/fountain.jpg",
+    title: "Drinking Fountain", place: "MacArthur Park, 2027", medium: "Water, about 4 billion years old",
+    reaches: "Westlake families, in English and Spanish" },
+  { id: "union", lat: 34.056, lon: -118.236, img: "assets/frames/metro.jpg",
+    title: "Station Tap", place: "Union Station, 2027", medium: "Water, recently a cloud",
+    reaches: "Everyone passing through on Metro" },
+  { id: "frogtown", lat: 34.1, lon: -118.245, img: "assets/frames/river.jpg",
+    title: "Puddle", place: "LA River, Frogtown, 2027", medium: "Water, once a T. rex's drink",
+    reaches: "Ethan, 31, Silver Lake: design-led, climate-minded" },
+  { id: "leimert", lat: 34.009, lon: -118.332, img: "assets/frames/splash.jpg",
+    title: "Splash Pad", place: "Leimert Park, 2027", medium: "Water, last seen on the Nile",
+    reaches: "Jayden, 19, South LA: films it for #FrameYourWater" },
+  { id: "mariachi", lat: 34.047, lon: -118.219, img: "assets/frames/museum.jpg",
+    title: "Pop-up Museum of Water", place: "Mariachi Plaza, Boyle Heights", medium: "Tasting station, today's test results",
+    reaches: "Rosa, 44, Boyle Heights: hosted by neighbors, in Spanish" },
 ];
 
 export const MURALS = {
