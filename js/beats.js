@@ -24,7 +24,7 @@ export const BEATS = [
   { id: "oldest", kind: "wall", say: "Matthew", vo: "Water is the oldest thing we share.",
     text: "Water is the oldest thing we share." },
   { id: "trex", kind: "mural", img: "trex", say: "Matthew", vo: "The same water has moved through dinosaurs,",
-    tag: "65,000,000 BC" },
+    tag: "65 million years ago" },
   { id: "nile", kind: "mural", img: "nile", say: "Matthew", vo: "ancient cities,",
     tag: "1450 BC" },
   { id: "la1930", kind: "mural", img: "la1930", say: "Matthew", vo: "and every generation of Angelenos,",
