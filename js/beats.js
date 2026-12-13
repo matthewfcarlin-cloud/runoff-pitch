@@ -5,8 +5,9 @@
 //   say    who says it (shown in the rehearsal captions and the review bar)
 //   hold   extra seconds to stay after the words, or a fixed length when there are no words
 //   in     how the beat arrives: "swipe" (default), "cut" or "spray"
-//   bottle where the 3D bottle sits: x across the screen, dist from camera, yaw turn in radians
-//          (about 7.6 shows the RUNOFF side, 5.6 the mural, 3.14 the back), label = which mural
+//   bottle where the carton sits: turn in degrees (0 = the RUNOFF front, 90 = its right side,
+//          180 = the back), x = sideways shift as a fraction of the screen width (0 = centre),
+//          size = its height as a fraction of the screen height. Viewers can also drag it to spin.
 //
 // Speakers are placeholders until the group splits the script.
 
@@ -34,29 +35,29 @@ export const BEATS = [
 
   // ── The wall becomes the bottle ─────────────────────────────
   { id: "wrap", kind: "stage", in: "cut", say: "Jesse", vo: "That's the idea behind RUNOFF,", hold: 0.4,
-    bottle: { morph: 1, dist: 3.4, x: 0, yaw: 7.6, label: "today" } },
+    bottle: { turn: 0, x: 0, size: 1.01 } },
   { id: "name", kind: "wordmark", say: "Jesse", vo: "our reclaimed drinking water,",
-    bottle: { morph: 1, dist: 3.8, x: 0.9, yaw: 7.6, label: "today" } },
+    bottle: { turn: -20, x: 0.24, size: 0.96 } },
   { id: "chapter", kind: "stage", say: "Jesse", vo: "and the newest chapter in water's story.",
     text: "The newest chapter.",
-    bottle: { morph: 1, dist: 3.0, x: 0.62, yaw: 7.2, label: "trex" } },
+    bottle: { turn: 25, x: 0.18, size: 0.98 } },
 
   // ── The bottle ──────────────────────────────────────────────
   { id: "museum", kind: "stage", say: "Jesse", vo: "Our campaign borrows from museum design.",
     text: "A museum you can drink.",
-    bottle: { morph: 1, dist: 2.9, x: 0.55, yaw: 5.7, label: "trex" } },
+    bottle: { turn: -15, x: 0.18, size: 1.01 } },
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
     text: "Every bottle is a frame.",
-    bottle: { morph: 1, dist: 2.5, x: 0.45, yaw: 5.7, label: "nile" } },
+    bottle: { turn: 0, x: 0.18, size: 1.08 } },
   { id: "history", kind: "stage", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
     text: "Edition 01 · The Nile",
-    bottle: { morph: 1, dist: 2.5, x: 0.45, yaw: 5.5, label: "nile" } },
+    bottle: { turn: 12, x: 0.18, size: 1.08 } },
   { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
     text: "Edition 04 · Your block",
-    bottle: { morph: 1, dist: 2.5, x: 0.45, yaw: 5.6, label: "today" } },
+    bottle: { turn: -12, x: 0.18, size: 1.08 } },
   { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
     text: "The back: where it's been.",
-    bottle: { morph: 1, dist: 2.7, x: 0.45, yaw: 3.14, label: "today" } },
+    bottle: { turn: 180, x: 0.18, size: 1.06 } },
 
   // ── The campaign ────────────────────────────────────────────
   { id: "poster", kind: "poster", say: "Thomas", vo: "Then Now posters,",
@@ -90,8 +91,6 @@ export const MURALS = {
   fountain: "assets/murals/fountain.jpg",
   wall: "assets/murals/wall.jpg",
 };
-
-export const STICKER = { line1: "LAST SEEN:", line2: "La Brea, 10,000 BC" };
 
 const wordCount = (s) => (s ? s.trim().split(/\s+/).length : 0);
 

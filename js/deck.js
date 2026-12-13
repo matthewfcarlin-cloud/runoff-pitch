@@ -2,9 +2,9 @@
 //
 // Space plays and pauses the one-minute run. Arrows, clicks and swipes step by hand.
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
-import { BEATS, MURALS, STICKER, TOTAL_SECONDS, beatSeconds } from "./beats.js";
+import { BEATS, TOTAL_SECONDS, beatSeconds } from "./beats.js";
 import { renderBeat } from "./slides.js";
-import { createBottle } from "./bottle.js";
+import { createBottle } from "./carton.js";
 import { startReview } from "./review.js";
 
 const SWIPE_MS = 560;
@@ -150,7 +150,7 @@ async function boot() {
   wireInput();
   await document.fonts.ready;
   try {
-    bottle = await createBottle(canvas, { murals: MURALS, sticker: STICKER });
+    bottle = await createBottle(canvas, { edition: "a" });
   } catch (error) {
     console.error("The 3D bottle couldn't load; the deck runs without it.", error);
   }
