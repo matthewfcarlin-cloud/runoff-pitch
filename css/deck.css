@@ -11,6 +11,7 @@
   --hand: "Permanent Marker", cursive;
   --ui: Inter, system-ui, sans-serif;
   --wash: rgb(243 239 229 / 0.58);
+  --studio: #e9d5c6;           /* the bottle photos' backdrop */
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -25,8 +26,18 @@ body {
 }
 
 /* ── Layers ─────────────────────────────────────────────── */
-#bottle { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 120ms; }
-#bottle.on { opacity: 1; }
+/* The bottle photos (js/shots.js): a studio backdrop that matches the photos, under the slides. */
+#shot { position: fixed; inset: 0; background: var(--studio); opacity: 0; transition: opacity 350ms; }
+#shot.on { opacity: 1; }
+.shot-frame { position: absolute; margin: 0; left: calc(50% + var(--x, 0) * 100vw); top: 50%;
+  height: calc(var(--size, 0.94) * 100vh); aspect-ratio: 1122 / 1402; transform: translate(-50%, -50%);
+  transition: left 900ms var(--ease), height 900ms var(--ease); animation: shot-float 5s ease-in-out infinite alternate; }
+@keyframes shot-float { from { translate: 0 -0.5vh; } to { translate: 0 0.5vh; } }
+/* Edges fade into the backdrop so the photo has no visible border. */
+.shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: shot-in 700ms ease both;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%); }
+@keyframes shot-in { from { opacity: 0; } }
 #beats { position: fixed; inset: 0; }
 .beat { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .bg { position: absolute; inset: 0; background: center / cover no-repeat; }

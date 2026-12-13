@@ -5,9 +5,8 @@ import { BEATS, LABEL_SPOTS, POSTER_PAIRS } from "./beats.js";
 // Each piece holds long enough to read: one thing changes at a time, about every two seconds.
 const MAP_FIRST_MS = 900;
 const MAP_STEP_MS = 2600;
-const SPOT_FIRST_MS = 200;               // after the bottle settles
+const SPOT_FIRST_MS = 900;               // after the shot has glided into place
 const SPOT_STEP_MS = 2600;
-const SPOT_ANGLE_TOLERANCE = 6;          // degrees from front/back within which the markers line up
 const SHOT_MS = 2200;
 const IG_STEP_MS = 2200;
 const IG_OFFSET_MS = 1100;             // the carousel moves between TikTok cuts, never on the same beat
@@ -15,12 +14,6 @@ const LANG_FIRST_MS = 2400;
 const LANG_STEP_MS = 3200;
 const LIKES_START = 48200;
 const LIKES_PER_SHOT = 137;
-
-// Runs fn every animation frame until the returned stop() is called.
-function everyFrame(fn) {
-  let id = requestAnimationFrame(function loop(now) { fn(now); id = requestAnimationFrame(loop); });
-  return () => cancelAnimationFrame(id);
-}
 
 // Calls step(n) for n = 0, 1, 2, ... : first after firstMs, then every stepMs.
 function cycle(firstMs, stepMs, step) {
@@ -40,19 +33,14 @@ function mapWidget(root) {
   });
 }
 
-// Numbered markers that ride on the rendered bottle and call out the label, one after another.
-function labelWidget(root, { beat, getBottle }) {
-  const bottle = getBottle();
-  if (!bottle) return () => {};
-  const layer = root.querySelector(".spots");
+// Numbered markers on the bottle photo, called out one after another with a card beside the words.
+function labelWidget(root, { beat, spotsLayer }) {
   const card = root.querySelector(".spot-card");
-  const face = beat.bottle.turn === 180 ? "back" : "front";
-  const all = LABEL_SPOTS[face === "back" ? "back" : beat.bottle.edition ?? "a"];
+  const all = LABEL_SPOTS[beat.shot?.img] ?? [];
   const spots = (beat.spots ?? all.map((_, i) => i)).map((i) => ({ ...all[i], n: i + 1 }));
-
-  layer.innerHTML = spots.map((s, i) =>
+  spotsLayer.innerHTML = spots.map((s, i) =>
     `<span class="spot" style="left:${s.x * 100}%;top:${s.y * 100}%;--i:${i}">${s.n}</span>`).join("");
-  const markers = [...layer.children];
+  const markers = [...spotsLayer.children];
   const show = (i) => {
     const spot = spots[i];
     card.querySelector("b").textContent = spot.title;
@@ -62,23 +50,8 @@ function labelWidget(root, { beat, getBottle }) {
     card.classList.add("on");
     markOne(markers, i);
   };
-
-  let stopTour = () => {};
-  let touring = false;
-  const target = face === "back" ? 180 : 0;
-  // Keep the markers glued to the bottle; start the callouts once its face is square to the camera.
-  const stopFollow = everyFrame(() => {
-    const v = bottle.getView();
-    const off = Math.abs(((v.angle - target + 540) % 360) - 180);
-    const live = v.settled && off <= SPOT_ANGLE_TOLERANCE;
-    layer.style.cssText = `left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px`;
-    layer.classList.toggle("live", live);
-    if (live && !touring && spots.length) {
-      touring = true;
-      stopTour = cycle(SPOT_FIRST_MS, SPOT_STEP_MS, (n) => show(n % spots.length));
-    }
-  });
-  return () => { stopFollow(); stopTour(); };
+  const stop = spots.length ? cycle(SPOT_FIRST_MS, SPOT_STEP_MS, (n) => show(n % spots.length)) : () => {};
+  return () => { stop(); spotsLayer.innerHTML = ""; };
 }
 
 // Then/Now poster: the seam sweeps by itself (CSS), and each sweep moves to the next neighborhood.
@@ -153,7 +126,7 @@ const WIDGETS = { map: mapWidget, label: labelWidget, poster: posterWidget, soci
 
 let cleanups = [];
 
-export function startWidgets({ getBottle }) {
+export function startWidgets({ spotsLayer }) {
   document.addEventListener("beatchange", (e) => {
     cleanups.forEach((stop) => stop());
     cleanups = [];
@@ -161,7 +134,7 @@ export function startWidgets({ getBottle }) {
     const beatEl = document.querySelector("#beats > section:last-child");
     beatEl?.querySelectorAll("[data-widget]").forEach((el) => {
       const make = WIDGETS[el.dataset.widget];
-      if (make) cleanups.push(make(el, { beat, getBottle }));
+      if (make) cleanups.push(make(el, { beat, spotsLayer }));
     });
   });
 }

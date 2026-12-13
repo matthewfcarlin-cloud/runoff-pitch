@@ -5,12 +5,11 @@
 //   say    who says it (shown in the rehearsal captions and the review bar)
 //   hold   extra seconds to stay after the words, or a fixed length when there are no words
 //   in     how the beat arrives: "swipe" (default), "cut", "spray" or "brush" (paint strokes wipe the screen; used to open a section)
-//   bottle where the carton sits: turn in degrees (0 = the RUNOFF front, 90 = its right side,
-//          180 = the back), x = sideways shift as a fraction of the screen width (0 = centre),
-//          size = its height as a fraction of the screen height. Viewers can also drag it to spin.
+//   shot   the bottle photo to show (assets/bottle/<img>.jpg), x = sideways shift as a fraction of the
+//          screen width (0 = centre), size = its height as a fraction of the screen height
 //   deliverable  which of the prompt's required pieces the beat shows (a small tag, top left)
 //   widget motion that plays on the beat by itself, e.g. "label" for numbered callouts on the bottle
-//   spots  with widget "label": which LABEL_SPOTS to call out, in order (default: all of them)
+//   spots  with widget "label": which of that photo's LABEL_SPOTS to call out, in order (default: all)
 //   extra  shown after the pitch: not timed, and the run stops before it
 //
 // Speakers are placeholders until the group splits the script.
@@ -39,29 +38,30 @@ export const BEATS = [
 
   // ── The wall becomes the bottle ─────────────────────────────
   { id: "wrap", kind: "stage", in: "cut", say: "Jesse", vo: "That's the idea behind RUNOFF,", hold: 0.4,
-    bottle: { turn: 0, x: 0, size: 1.01 } },
+    shot: { img: "front_a", x: 0, size: 0.96 } },
   { id: "name", kind: "wordmark", say: "Jesse", vo: "our reclaimed drinking water,", deliverable: "Title treatment",
-    bottle: { turn: -20, x: 0.24, size: 0.96 } },
+    shot: { img: "threequarter", x: 0.24, size: 0.94 } },
   { id: "chapter", kind: "stage", say: "Jesse", vo: "and the newest chapter in water's story.",
     text: "The newest chapter.",
-    bottle: { turn: 25, x: 0.18, size: 0.98 } },
+    shot: { img: "cap", x: 0.25, size: 0.92 } },
 
   // ── The bottle ──────────────────────────────────────────────
   { id: "museum", kind: "stage", in: "brush", say: "Jesse", vo: "Our campaign borrows from museum design.",
     text: "A museum you can drink.",
-    bottle: { turn: -15, x: 0.18, size: 1.01 } },
+    shot: { img: "front_a", x: 0.2, size: 0.94 } },
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
-    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [0, 4],
-    bottle: { turn: 0, x: 0.18, size: 1.08, edition: "a" } },
+    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [5, 4],
+    shot: { img: "front_a", x: 0.2, size: 0.98 } },
   { id: "history", kind: "stage", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
-    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [1, 2],
-    bottle: { turn: 0, x: 0.18, size: 1.08, edition: "b" } },
+    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [0, 1],
+    shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
-    text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [3, 4],
-    bottle: { turn: 0, x: 0.18, size: 1.08, edition: "b" } },
+    text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [3, 2],
+    shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
     text: "The back: where it's been.", deliverable: "Label", widget: "label",
-    bottle: { turn: 180, x: 0.18, size: 1.06 } },
+    spots: [1, 3, 4],
+    shot: { img: "back", x: 0.2, size: 0.98 } },
 
   // ── The campaign ────────────────────────────────────────────
   { id: "poster", kind: "poster", in: "brush", say: "Thomas", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
@@ -88,6 +88,7 @@ export const BEATS = [
 
   // ── After the pitch: not timed, the run stops before it ─────
   { id: "checklist", kind: "checklist", extra: true, text: "Everything the prompt asks for." },
+  { id: "spec", kind: "spec", extra: true, text: "Appendix: the bottle." },
 ];
 
 // The guerrilla stops on the "fountain" beat's map. lat/lon place the pin; reaches = who that stop is for.
@@ -145,29 +146,51 @@ export const TEST_RESULTS = [
   { en: "Taste and smell", es: "Sabor y olor", result: { en: "Normal", es: "Normal" } },
 ];
 
-// The label's callouts, as fractions of the turntable frame (front at turn 0, back at turn 180).
+// The label's callouts, per photo in assets/bottle, as fractions of the photo's width and height.
 export const LABEL_SPOTS = {
-  a: [
-    { x: 0.5, y: 0.45, title: "Title treatment", text: "RUNOFF sprayed on like a tag: every bottle is a piece of street art." },
-    { x: 0.4, y: 0.33, title: "The Natural World", text: "A T. rex skull: this drop fell as rain 65 million years ago." },
-    { x: 0.68, y: 0.33, title: "The Civilizations", text: "A farmer pours from the Nile, 1450 BC." },
-    { x: 0.34, y: 0.69, title: "The Next Chapter", text: "Palms and a drinking fountain: LA, today." },
-    { x: 0.71, y: 0.75, title: "Torn wheatpaste", text: "The label is a street poster you can hold, on a clear bottle so the water shows." },
+  front_a: [
+    { x: 0.5, y: 0.47, title: "Title treatment", text: "RUNOFF sprayed on like a tag: every bottle is a piece of street art." },
+    { x: 0.38, y: 0.28, title: "The Natural World", text: "A T. rex skull: this drop fell as rain 65 million years ago." },
+    { x: 0.67, y: 0.29, title: "The Civilizations", text: "A farmer pours from the Nile, 1450 BC." },
+    { x: 0.31, y: 0.73, title: "The Next Chapter", text: "Palms and a drinking fountain: LA, today." },
+    { x: 0.55, y: 0.15, title: "Breaking the frame", text: "The wave rises out of the art and onto the cap. Water never stays put." },
+    { x: 0.745, y: 0.6, title: "A gold frame, printed on", text: "Gold foil round the art, like the frames we hang on LA's fountains." },
   ],
-  b: [
-    { x: 0.5, y: 0.48, title: "Title treatment", text: "RUNOFF sprayed on like a tag: every bottle is a piece of street art." },
-    { x: 0.38, y: 0.345, title: "The Natural World", text: "A T. rex, 65 million years ago." },
-    { x: 0.58, y: 0.33, title: "The Civilizations", text: "The pyramids and the Nile." },
-    { x: 0.4, y: 0.65, title: "The People", text: "The LA River bridges, 1931." },
-    { x: 0.63, y: 0.64, title: "The Next Chapter", text: "A kid at a neighborhood fountain, today." },
+  front_b: [
+    { x: 0.59, y: 0.28, title: "The pyramids", text: "The same water flooded the Nile valley, 1450 BC." },
+    { x: 0.45, y: 0.35, title: "The Nile", text: "Farmers lifted it onto their fields by hand." },
+    { x: 0.56, y: 0.62, title: "The LA River, 1931", text: "The bridges our grandparents crossed." },
+    { x: 0.32, y: 0.72, title: "A neighborhood fountain", text: "A kid drinking on his own block, today." },
+    { x: 0.55, y: 0.15, title: "Breaking the frame", text: "The wave rises out of the art and onto the cap. Water never stays put." },
   ],
   back: [
-    { x: 0.45, y: 0.36, title: "Where this drop has been", text: "Every back tells the same drop's story, in spray paint and marker." },
-    { x: 0.32, y: 0.5, title: "Previously on…", text: "T. rex, the Nile, Kanagawa, the LA River, then you." },
-    { x: 0.65, y: 0.66, title: "Today's test", text: "Scan for that day's water-quality results from the plant." },
-    { x: 0.4, y: 0.735, title: "Made here", text: "Purified in LA, in a 100% recycled bottle you send back for the next season." },
+    { x: 0.5, y: 0.27, title: "Where this drop has been", text: "Every back tells the same drop's story, in spray paint and marker." },
+    { x: 0.32, y: 0.41, title: "65 million years ago", text: "Rain on a T. rex: the first stop on the timeline." },
+    { x: 0.35, y: 0.54, title: "1831", text: "A wave off Kanagawa." },
+    { x: 0.33, y: 0.68, title: "Today: you", text: "The last stop is whoever is holding it." },
+    { x: 0.42, y: 0.78, title: "Today's test", text: "Scan for that day's water-quality results from the plant." },
+    { x: 0.5, y: 0.83, title: "Made here", text: "Purified in LA, in a 100% recycled bottle." },
   ],
 };
+
+// The appendix spec sheet: what the bottle is made of and how it is printed.
+export const BOTTLE_SHOTS = [
+  { img: "front_a", label: "Edition A" },
+  { img: "front_b", label: "Edition B" },
+  { img: "back", label: "Back" },
+  { img: "side", label: "Side" },
+  { img: "cap", label: "Cap" },
+];
+export const BOTTLE_SPEC = [
+  ["Size", "About 400 ml. 8.5 × 13 × 4 cm, slim enough for a back pocket."],
+  ["Body", "Clear PET, 100% recycled, blow-moulded with soft rounded edges so the water shows."],
+  ["Front", "Street-art label printed straight on the plastic, inside a gold hot-foil frame."],
+  ["Breaking the frame", "The frame's top bar opens round the cap; the wave rises out of the art and onto it."],
+  ["Cap", "Navy ribbed screw cap, printed with the wave so the art runs from label to cap."],
+  ["Back", "\"Where this drop has been\" timeline, a QR code to the day's water test, purified in LA."],
+  ["Editions", "A: T. rex, Nile farmer, palms and fountain. B: pyramids, the LA River in 1931, a kid at a fountain."],
+  ["Colours", "Navy #153B59 · Teal #168C91 · Sun #F1C94B · Cream #F3EFE5 · gold foil"],
+];
 
 export const MURALS = {
   trex: "assets/murals/trex.jpg",

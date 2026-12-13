@@ -1,18 +1,17 @@
 // Layouts for the prompt's deliverables: the bottle label, the Then/Now poster, both social ads,
 // the trust screen and the closing checklist. Nothing here is clicked; widgets.js animates it all.
 // Data lives in beats.js.
-import { BEATS, IG_SLIDES, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
+import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, IG_SLIDES, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
 
 export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const WORDMARK_SRC = "assets/brand/wordmark.webp";
 
-// The callout card; the numbered markers are placed over the bottle by widgets.js.
+// The callout card; the numbered markers go on the bottle photo itself (widgets.js, #shot .spots).
 export const labelPanel = () => `
   <div class="label-ui" data-widget="label">
     <div class="spot-card"><b></b><p></p></div>
-    <div class="spots"></div>
   </div>`;
 
 export const posterAd = (b) => `
@@ -78,7 +77,7 @@ export const testScreen = () => `
 export function checklist(b) {
   const tiles = BEATS.map((beat, i) => ({ beat, n: i + 1 }))
     .filter(({ beat }, i, all) => beat.deliverable && all.findIndex((x) => x.beat.deliverable === beat.deliverable) === i);
-  const thumbs = { "Title treatment": WORDMARK_SRC, Label: "assets/carton/a/000.webp", "Print ad": "assets/frames/splash.jpg",
+  const thumbs = { "Title treatment": WORDMARK_SRC, Label: "assets/bottle/front_a.jpg", "Print ad": "assets/frames/splash.jpg",
     "Social ads × 2": "assets/social/wave.jpg", Guerrilla: "assets/murals/fountain.jpg", Trust: "assets/frames/museum.jpg" };
   return `
     <div class="checklist">
@@ -91,3 +90,12 @@ export function checklist(b) {
       <p class="check-foot">Every slide's yellow tag says which piece it shows.</p>
     </div>`;
 }
+
+// Appendix: every bottle shot in a row, the spec beneath.
+export const specSheet = (b) => `
+  <div class="spec">
+    <h2 class="check-head">${esc(b.text)}</h2>
+    <div class="spec-shots">${BOTTLE_SHOTS.map((s, i) => `
+      <figure style="--i:${i}"><img src="assets/bottle/${s.img}.jpg" alt="${esc(s.label)}"><figcaption>${esc(s.label)}</figcaption></figure>`).join("")}</div>
+    <dl class="spec-list">${BOTTLE_SPEC.map(([k, v], i) => `<div style="--i:${i}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+  </div>`;

@@ -4,25 +4,21 @@
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
 import { BEATS, TOTAL_SECONDS, beatSeconds } from "./beats.js";
 import { renderBeat } from "./slides.js";
-import { createBottle } from "./carton.js";
+import { createShots } from "./shots.js";
 import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
 
 const SWIPE_MS = 560;
 const BRUSH_COVER_MS = 260;               // the strokes cover the screen by then; the slide cuts under them
 const brushEl = document.getElementById("brush");
-const WRAP_MS = 1900;
-const BOTTLE_MOVE_MS = 1000;
-const DEFAULT_EDITION = "a";
 const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
 
 const stageEl = document.getElementById("beats");
 const captionEl = document.getElementById("caption");
 const clockEl = document.getElementById("clock");
-const canvas = document.getElementById("bottle");
+const shots = createShots(document.getElementById("shot"));
 
-const hasBottle = (beat) => Boolean(beat?.bottle);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const startOf = (i) => BEATS.slice(0, i).reduce((sum, b) => sum + beatSeconds(b), 0);
 const safeLength = (beat) => Math.max(beatSeconds(beat), 0.001);
@@ -31,7 +27,6 @@ let index = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0
 let playing = false;
 let beatStart = performance.now();
 let pausedAt = 0;
-let bottle = null;
 let currentEl = null;
 
 function showCaption(beat) {
@@ -41,16 +36,7 @@ function showCaption(beat) {
   captionEl.append(who, document.createTextNode(beat.vo ?? ""));
 }
 
-function moveBottle(prev, beat, direction) {
-  canvas.classList.toggle("on", hasBottle(beat));
-  if (!bottle || !hasBottle(beat)) return;
-  const wrapping = beat.id === "wrap" && direction > 0 && !hasBottle(prev);
-  bottle.setEdition(beat.bottle.edition ?? DEFAULT_EDITION);
-  bottle.setState(beat.bottle, wrapping ? WRAP_MS : BOTTLE_MOVE_MS, { fromFlat: wrapping });
-}
-
 function show(next, direction) {
-  const prev = BEATS[index];
   index = next;
   const beat = BEATS[index];
   const incoming = renderBeat(beat);
@@ -67,7 +53,7 @@ function show(next, direction) {
   stageEl.append(incoming);
   currentEl = incoming;
 
-  moveBottle(prev, beat, direction);
+  shots.show(beat.shot);
   showCaption(beat);
   beatStart = performance.now();
   pausedAt = 0;
@@ -119,7 +105,6 @@ function tick(now) {
     if (BEATS[index + 1]?.extra) setPlaying(false);
     else go(1);
   }
-  if (bottle && hasBottle(beat)) bottle.render(now);
   requestAnimationFrame(tick);
 }
 
@@ -148,7 +133,6 @@ function wireInput() {
     touchX = null;
     if (Math.abs(dx) > SWIPE_DISTANCE_PX) go(dx < 0 ? 1 : -1);
   });
-  window.addEventListener("resize", () => bottle?.resize());
   window.addEventListener("hashchange", () => {
     const wanted = (parseInt(location.hash.slice(1), 10) || 1) - 1;
     if (wanted >= 0 && wanted < BEATS.length && wanted !== index) show(wanted, wanted > index ? 1 : -1);
@@ -157,13 +141,8 @@ function wireInput() {
 
 async function boot() {
   wireInput();
-  startWidgets({ getBottle: () => bottle });
+  startWidgets({ spotsLayer: shots.spotsLayer });
   await document.fonts.ready;
-  try {
-    bottle = await createBottle(canvas, { edition: DEFAULT_EDITION });
-  } catch (error) {
-    console.error("The 3D bottle couldn't load; the deck runs without it.", error);
-  }
   show(index, 1);
   document.body.classList.add("ready");
   setTimeout(() => document.body.classList.add("hint-gone"), HINT_MS);
