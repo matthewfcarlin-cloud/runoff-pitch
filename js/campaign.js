@@ -1,28 +1,23 @@
-// Layouts for the prompt's deliverables that you can tap: the bottle label, the Then/Now poster,
-// both social ads, the trust screen and the closing checklist. Data lives in beats.js.
-import { BEATS, IG_SLIDES, POSTER_PAIRS, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
+// Layouts for the prompt's deliverables: the bottle label, the Then/Now poster, both social ads,
+// the trust screen and the closing checklist. Nothing here is clicked; widgets.js animates it all.
+// Data lives in beats.js.
+import { BEATS, IG_SLIDES, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
 
 export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const WORDMARK_SRC = "assets/brand/wordmark.webp";
 
-// The bottle's controls and info card; the tap spots themselves are placed over the bottle by widgets.js.
+// The callout card; the numbered markers are placed over the bottle by widgets.js.
 export const labelPanel = () => `
-  <div class="label-ui" data-widget="label" data-tap>
-    <div class="seg" role="group" aria-label="Edition">
-      <button data-edition="a">Edition A</button><button data-edition="b">Edition B</button>
-    </div>
-    <div class="seg" role="group" aria-label="Side">
-      <button data-turn="0">Front</button><button data-turn="90">Side</button><button data-turn="180">Back</button>
-    </div>
+  <div class="label-ui" data-widget="label">
     <div class="spot-card"><b></b><p></p></div>
     <div class="spots"></div>
   </div>`;
 
 export const posterAd = (b) => `
   <div class="shelter" data-widget="poster">
-    <div class="shelter-glass" data-tap>
+    <div class="shelter-glass">
       <div class="ad">
         <div class="ad-img now"></div>
         <div class="ad-img then"></div>
@@ -34,12 +29,11 @@ export const posterAd = (b) => `
       </div>
     </div>
     <div class="shelter-legs"><i></i><i></i></div>
-    <div class="seg places" data-tap role="group" aria-label="Neighborhood">${POSTER_PAIRS
-      .map((p, i) => `<button data-pair="${i}">${esc(p.place)}</button>`).join("")}</div>
+    <p class="place-tag"></p>
   </div>`;
 
 const tiktok = () => `
-  <figure class="device tiktok" data-tap>
+  <figure class="device tiktok">
     <div class="screen">
       ${TIKTOK_SHOTS.map((s, i) => `<div class="shot" data-i="${i}" style="background-image:url(${s.img})"><p class="cap">${esc(s.caption)}</p></div>`).join("")}
       <div class="shot end"><img src="${WORDMARK_SRC}" alt="RUNOFF"><p>Every drop has been somewhere.</p></div>
@@ -47,13 +41,12 @@ const tiktok = () => `
       <div class="tt-bar"><i></i></div>
       <div class="tt-side"><span class="likes">♥<b>48.2K</b></span><span>💬<b>1,204</b></span><span>↗<b>Share</b></span></div>
       <p class="tt-handle">@drinkrunoff · <span>Every Drop Has Been Somewhere</span></p>
-      <p class="tt-paused">❚❚</p>
     </div>
-    <figcaption>TikTok · tap to pause</figcaption>
+    <figcaption>TikTok</figcaption>
   </figure>`;
 
 const instagram = () => `
-  <figure class="device insta" data-tap>
+  <figure class="device insta">
     <div class="screen">
       <p class="ig-top"><b>drinkrunoff</b> · The Collection</p>
       <div class="ig-track">${IG_SLIDES.map((s) => `
@@ -62,27 +55,26 @@ const instagram = () => `
           <div class="ig-label"><b>${esc(s.collection)}</b><span>${esc(s.label)}</span></div>
         </div>`).join("")}</div>
       <div class="ig-dots">${IG_SLIDES.map(() => "<i></i>").join("")}</div>
-      <button class="ig-prev" aria-label="Previous">‹</button><button class="ig-next" aria-label="Next">›</button>
     </div>
-    <figcaption>Instagram carousel · swipe</figcaption>
+    <figcaption>Instagram carousel</figcaption>
   </figure>`;
 
 export const socialAds = () => `<div class="socials" data-widget="social">${tiktok()}${instagram()}</div>`;
 
 export const testScreen = () => `
-  <figure class="device tests" data-widget="tests" data-tap>
+  <figure class="device tests" data-widget="tests">
     <div class="screen light">
-      <div class="seg lang" role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="es">Español</button></div>
+      <p class="lang" aria-hidden="true"><span data-lang="en">English</span><span data-lang="es">Español</span></p>
       <p class="t-title" data-en="Today's water test" data-es="La prueba de agua de hoy"></p>
       <p class="t-pass" data-en="✓ Passed · 6:00 am" data-es="✓ Aprobada · 6:00 am"></p>
-      <ul class="t-rows">${TEST_RESULTS.map((r) => `
-        <li><span data-en="${esc(r.en)}" data-es="${esc(r.es)}"></span><b data-en="${esc(r.result.en)}" data-es="${esc(r.result.es)}"></b></li>`).join("")}</ul>
+      <ul class="t-rows">${TEST_RESULTS.map((r, i) => `
+        <li style="--i:${i}"><span data-en="${esc(r.en)}" data-es="${esc(r.es)}"></span><b data-en="${esc(r.result.en)}" data-es="${esc(r.result.es)}"></b></li>`).join("")}</ul>
       <p class="t-note" data-en="Plant tours open to everyone." data-es="Visitas a la planta abiertas a todos."></p>
       <p class="t-sample">Sample screen · live results at launch</p>
     </div>
   </figure>`;
 
-// One tile per deliverable, linking to the beat that shows it.
+// One tile per deliverable, naming the slide that shows it.
 export function checklist(b) {
   const tiles = BEATS.map((beat, i) => ({ beat, n: i + 1 }))
     .filter(({ beat }, i, all) => beat.deliverable && all.findIndex((x) => x.beat.deliverable === beat.deliverable) === i);
@@ -91,11 +83,11 @@ export function checklist(b) {
   return `
     <div class="checklist">
       <h2 class="check-head">${esc(b.text)}</h2>
-      <div class="tiles" data-tap>${tiles.map(({ beat, n }, i) => `
-        <a class="tile" href="#${n}" style="--i:${i}">
+      <div class="tiles">${tiles.map(({ beat, n }, i) => `
+        <div class="tile" style="--i:${i}">
           <span class="thumb" style="background-image:url(${thumbs[beat.deliverable] ?? ""})"></span>
-          <b>✓ ${esc(beat.deliverable)}</b><span>Slide ${n}</span>
-        </a>`).join("")}</div>
-      <p class="check-foot">Tap a tile to jump there. Every slide's yellow tag says which piece it shows.</p>
+          <b><i class="tick">✓</i> ${esc(beat.deliverable)}</b><span>Slide ${n}</span>
+        </div>`).join("")}</div>
+      <p class="check-foot">Every slide's yellow tag says which piece it shows.</p>
     </div>`;
 }

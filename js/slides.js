@@ -78,12 +78,11 @@ const LAYOUTS = {
   map: (b) => `${wall()}
     <div data-widget="map">
       <div class="map-copy">${headline(b.text)}
-        <div class="stop-cards" data-tap>${STOPS.map(stopCard).join("")}</div>
+        <div class="stop-cards">${STOPS.map(stopCard).join("")}</div>
       </div>
-      <div class="map-wrap" data-tap style="--aspect:${MAP_ASPECT.toFixed(3)}">
+      <div class="map-wrap" style="--aspect:${MAP_ASPECT.toFixed(3)}">
         ${mapSvg()}
-        ${STOPS.map((s) => `<button class="pin" data-stop="${s.id}" style="left:${s.x.toFixed(1)}%;top:${s.y.toFixed(1)}%;--i:${s.n}" aria-label="${esc(s.title)}, ${esc(s.place)}">${s.n}</button>`).join("")}
-        <p class="map-hint">Tap a pin</p>
+        ${STOPS.map((s) => `<span class="pin" data-stop="${s.id}" style="left:${s.x.toFixed(1)}%;top:${s.y.toFixed(1)}%;--i:${s.n}" aria-label="${esc(s.title)}, ${esc(s.place)}">${s.n}</span>`).join("")}
       </div>
     </div>`,
 

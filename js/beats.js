@@ -9,7 +9,8 @@
 //          180 = the back), x = sideways shift as a fraction of the screen width (0 = centre),
 //          size = its height as a fraction of the screen height. Viewers can also drag it to spin.
 //   deliverable  which of the prompt's required pieces the beat shows (a small tag, top left)
-//   widget the beat's tappable part, e.g. "label" for the bottle's tap spots
+//   widget motion that plays on the beat by itself, e.g. "label" for numbered callouts on the bottle
+//   spots  with widget "label": which LABEL_SPOTS to call out, in order (default: all of them)
 //   extra  shown after the pitch: not timed, and the run stops before it
 //
 // Speakers are placeholders until the group splits the script.
@@ -50,14 +51,14 @@ export const BEATS = [
     text: "A museum you can drink.",
     bottle: { turn: -15, x: 0.18, size: 1.01 } },
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
-    text: "Every bottle is a frame.", deliverable: "Label", widget: "label",
+    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [0, 4],
     bottle: { turn: 0, x: 0.18, size: 1.08, edition: "a" } },
   { id: "history", kind: "stage", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
-    text: "Collect the series.", deliverable: "Label", widget: "label",
+    text: "Collect the series.", deliverable: "Label", widget: "label", spots: [1, 2],
     bottle: { turn: 0, x: 0.18, size: 1.08, edition: "b" } },
   { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
-    text: "From the Nile to your block.", deliverable: "Label", widget: "label",
-    bottle: { turn: -12, x: 0.18, size: 1.08, edition: "b" } },
+    text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [3, 4],
+    bottle: { turn: 0, x: 0.18, size: 1.08, edition: "b" } },
   { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
     text: "The back: where it's been.", deliverable: "Label", widget: "label",
     bottle: { turn: 180, x: 0.18, size: 1.06 } },
@@ -144,7 +145,7 @@ export const TEST_RESULTS = [
   { en: "Taste and smell", es: "Sabor y olor", result: { en: "Normal", es: "Normal" } },
 ];
 
-// The label's tap spots, as fractions of the turntable frame (front at turn 0, back at turn 180).
+// The label's callouts, as fractions of the turntable frame (front at turn 0, back at turn 180).
 export const LABEL_SPOTS = {
   a: [
     { x: 0.5, y: 0.45, title: "Title treatment", text: "RUNOFF sprayed on like a tag: every bottle is a piece of street art." },
