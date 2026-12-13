@@ -9,7 +9,7 @@ const MAX_TEXT = 1200;
 const MAX_FIELD = 300;
 
 const json = (body, status, origin) =>
-  new Response(JSON.stringify(body), {
+  new Response(status === 204 ? null : JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json",
