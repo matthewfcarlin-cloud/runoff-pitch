@@ -94,7 +94,8 @@ const LAYOUTS = {
   spray: (b) => `${wall()}<div class="center"><p class="stencil huge">${sprayWords(b.text, 0.05, 0.1)}</p></div>`,
 
   qr: (b) => `${wall()}
-    <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and Spanish.</p></div>
+    <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and Spanish.</p>
+      <figure class="scan-qr"><img src="assets/brand/scan-qr.svg" alt="QR code to the RUNOFF scan page"><figcaption>Scan it now</figcaption></figure></div>
     ${testScreen()}`,
 
   checklist: (b) => `${wall()}${checklist(b)}`,

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153b59">
+  <title>RUNOFF · Where this drop has been</title>
+  <meta name="description" content="Scan a RUNOFF bottle: follow one drop of LA water through history, then see today's water test.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,500;0,700;0,800;1,500&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/bottle/front_a.jpg">
+  <link rel="stylesheet" href="scan.css">
+</head>
+<body>
+  <!-- A stories-style tap-through: tap the right of the screen for next, the left for back. -->
+  <main id="story" aria-live="polite"></main>
+  <ol id="bars" aria-hidden="true"></ol>
+  <button id="lang" type="button" aria-label="Español">ES</button>
+  <script type="module" src="scan.js"></script>
+</body>
+</html>

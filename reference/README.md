@@ -78,6 +78,8 @@ scenes are drawn as one-colour stencils (navy or teal) on cream.
 
 ## Campaign pieces already made (see the deck)
 
+- The scan page the bottle's QR code opens: https://matthewfcarlin-cloud.github.io/runoff-pitch/scan/ (code in `scan/`)
+
 - The bottle label, two editions plus the back
 - Then/Now bus-shelter poster: one LA place, then and now, split by a sweeping line
 - TikTok and Instagram carousel: "Previously on…" the drop's history, ending on you
