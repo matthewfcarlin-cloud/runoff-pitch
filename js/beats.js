@@ -22,9 +22,7 @@ export const MIN_BEAT_SECONDS = 1.3;
 
 export const BEATS = [
   // ── Who we are ──────────────────────────────────────────────
-  { id: "team", kind: "intro", say: "Beatrice", vo: "Hi everyone, we're Group 4:" },
-  { id: "names", kind: "names", say: "Beatrice", vo: "Beatrice, Matthew, Jessy, Thomas, and Brian.",
-    names: ["Beatrice", "Matthew", "Jessy", "Thomas", "Brian"] },
+  { id: "team", kind: "intro", say: "Beatrice", vo: "Hi everyone, we're Group 4: Beatrice, Matthew, Jessy, Thomas, and Brian." },
 
   // ── Water has been everywhere ───────────────────────────────
   { id: "oldest", kind: "wall", say: "Beatrice", vo: "Water is the oldest thing we share.",

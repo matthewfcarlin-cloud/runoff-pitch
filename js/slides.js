@@ -65,11 +65,6 @@ const LAYOUTS = {
       ${drips([[30, 20, 0.6], [52, 28, 0.8], [68, 16, 0.7]])}
     </div>`,
 
-  names: (b) => `${wall()}
-    <ul class="names">${b.names
-      .map((n, i) => `<li style="--d:${(0.08 + i * 0.16).toFixed(2)}s">${esc(n)}</li>`)
-      .join("")}</ul>`,
-
   wall: (b) => `${wall()}<div class="left">${headline(b.text, "xl")}${ticks(0.5)}</div>`,
 
   mural: (b) => `${mural(b.img, b.still)}
