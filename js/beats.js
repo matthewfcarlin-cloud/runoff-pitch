@@ -86,7 +86,6 @@ export const BEATS = [
     text: "You're already drinking a rerun." },
 
   // ── After the pitch: not timed, the run stops before it ─────
-  { id: "checklist", kind: "checklist", extra: true, text: "Everything the prompt asks for." },
   { id: "spec", kind: "spec", extra: true, text: "Appendix: the bottle." },
   { id: "links", kind: "links", extra: true, text: "Take the whole thing with you." },
 ];
