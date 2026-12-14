@@ -59,6 +59,7 @@ function flowTo(incoming, beat) {
       if (currentEl !== incoming) return;
       stageEl.replaceChildren(incoming);
       shots.show(beat.shot);
+      landed(beat);
     });
     // Once it has landed, the slide goes back to being a plain page (names only matter mid-change).
     flowing.finished.finally(() => { if (currentEl === incoming) clearParts(incoming); });
@@ -75,8 +76,13 @@ function show(next, direction) {
   beatStart = performance.now();
   pausedAt = 0;
   history.replaceState(null, "", `${location.search}#${index + 1}`);
-  document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
   channel?.postMessage({ type: "at", index });
+}
+
+// Tells the widgets (poster, socials, map, label callouts) and the review bar that a slide is now on
+// the page. Flowing slides land a moment after they're chosen, so this waits for the slide itself.
+function landed(beat) {
+  document.dispatchEvent(new CustomEvent("beatchange", { detail: { index: BEATS.indexOf(beat), beat } }));
 }
 
 // Without View Transitions: one quiet dissolve (or the beat's own "spray" / "cut").
@@ -97,6 +103,7 @@ function dissolveTo(incoming, beat, direction) {
   stageEl.append(incoming);
   currentEl = incoming;
   shots.show(beat.shot);
+  landed(beat);
 }
 
 function openNotes() {
