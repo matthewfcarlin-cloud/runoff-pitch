@@ -14,6 +14,8 @@
 //
 // Speakers are placeholders until the group splits the script.
 
+import { APPENDIX_BEATS } from "./appendix-words.js";
+
 export const WORDS_PER_SECOND = 2.8;
 export const MIN_BEAT_SECONDS = 1.3;
 
@@ -85,6 +87,7 @@ export const BEATS = [
     text: "All water is runoff. Ours is clean." },
 
   // ── After the pitch: not timed, the run stops before it ─────
+  ...APPENDIX_BEATS,                                      // js/appendix-words.js: sections 1 to 5
   { id: "spec", kind: "spec", extra: true, text: "Appendix: the bottle." },
   { id: "links", kind: "links", extra: true, text: "Take the whole thing with you." },
 ];

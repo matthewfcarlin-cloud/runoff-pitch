@@ -3,6 +3,7 @@ import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
 import { checklist, esc, labelPanel, linkSheet, posterAd, seriesShelf, scanDemo, socialAds, specSheet } from "./campaign.js";
 import { ring, ticks, underline } from "./doodles.js";
+import { APPENDIX_LAYOUTS } from "./appendix.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
 const sprayWords = (text, startDelay = 0.05, step = 0.07) =>
@@ -116,6 +117,8 @@ const LAYOUTS = {
 
   spec: (b) => `<div class="bg" style="background:var(--studio)"></div>${specSheet(b)}`,
   links: (b) => `<div class="bg" style="background:var(--studio)"></div>${linkSheet(b)}`,
+
+  ...APPENDIX_LAYOUTS,
 
   close: (b) => `${wall()}
     <div class="center col">${WORDMARK("big")}<p class="tagline">${sprayWords(b.text, 0.9, 0.08)}</p></div>

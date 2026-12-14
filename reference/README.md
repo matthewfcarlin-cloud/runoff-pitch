@@ -1,7 +1,8 @@
 # RUNOFF — brand and product reference
 
 For anyone (or any agent) designing more RUNOFF campaigns. Group 4's pitch, December 2026.
-Live deck: https://matthewfcarlin-cloud.github.io/runoff-pitch/ (the last two slides are the checklist and this spec).
+Live deck: https://matthewfcarlin-cloud.github.io/runoff-pitch/ (after the pitch: the appendix slides, this spec, and the
+take-home QR codes; the appendix's words are in `js/appendix-words.js`).
 
 ## The idea in one line
 

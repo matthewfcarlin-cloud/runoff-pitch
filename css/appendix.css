@@ -1,0 +1,256 @@
+/* The appendix slides after the pitch (js/appendix.js). Each is a small page on the wall: a yellow tag,
+   a headline, one focal piece. Calmer than the pitch: things settle in once, then hold still to be read. */
+
+/* ── The page ──────────────────────────────────────────────── */
+.ax-tag { position: absolute; left: 6vw; top: 5.5vh; margin: 0; display: flex; gap: 0.7em; align-items: center;
+  font: 700 clamp(11px, 0.9vw, 16px)/1 var(--ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy);
+  animation: fade-up 400ms var(--ease) both; }
+.ax-tag b { background: var(--sun); padding: 0.45em 0.7em; border-radius: 3px; font-weight: 800; }
+.ax { position: absolute; inset: 12vh 6vw 6vh; display: grid; align-content: center; }
+.ax .head .bar { width: 3.4vw; height: 0.55vw; margin-bottom: 1.6vh; }
+.ax .head h2 { font-size: clamp(26px, 3.3vw, 64px); line-height: 1; text-wrap: balance; }
+.ax .head .doodle.underline { bottom: -2vh; width: min(100%, 22vw); height: 2.4vh; }
+.ax-sub { margin: 3.6vh 0 0; max-width: 62ch; font: 500 clamp(13px, 1.2vw, 23px)/1.4 var(--ui); color: var(--ink);
+  animation: fade-up 500ms var(--ease) 0.35s both; }
+.ax-lead { min-width: 0; }
+/* List items settle in one after another. */
+.ax li, .ax figure, .ax article, .ax aside { animation: fade-up 520ms var(--ease) both; animation-delay: calc(0.4s + var(--i, 0) * 90ms); }
+
+/* Marker-style numbers, shared by the contents, the reasons and the trust commitments. */
+.ax .n { font: 400 clamp(20px, 2vw, 40px)/1 var(--hand); font-style: normal; color: var(--teal); }
+.ax-num { list-style: none; margin: 3.4vh 0 0; padding: 0; display: grid; gap: 2vh; }
+.ax-num li { display: grid; grid-template-columns: clamp(26px, 2.6vw, 50px) 1fr; align-items: baseline; }
+.ax-num b { display: block; font: 800 clamp(15px, 1.35vw, 26px)/1.25 var(--ui); color: var(--navy); }
+.ax-num p { margin: 0.5vh 0 0; font: 500 clamp(13px, 1.08vw, 21px)/1.4 var(--ui); color: var(--ink); }
+.ax-num.tight { gap: 1.5vh; margin-top: 3vh; }
+.ax-num.tight p { margin-top: 0.3vh; }
+
+/* ── Contents: each section links to its slide ─────────────── */
+.k-ax-contents .ax { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 5vw; align-items: center; }
+.k-ax-contents .ax .head h2 { font-size: clamp(30px, 4.4vw, 90px); }
+.ax-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6vh; }
+.ax-toc a { display: grid; grid-template-columns: clamp(26px, 2.6vw, 50px) 1fr auto; column-gap: 1vw; align-items: baseline;
+  padding: 1.3vh 1.2vw 1.3vh 0.8vw; border-radius: 6px; color: inherit; text-decoration: none; border-top: 2px solid rgb(21 59 89 / 0.15);
+  transition: background 160ms; }
+.ax-toc a:hover, .ax-toc a:focus-visible { background: rgb(243 239 229 / 0.85); outline: none; }
+.ax-toc .n { grid-row: span 2; }
+.ax-toc b { font: 800 clamp(15px, 1.4vw, 28px)/1.2 var(--ui); color: var(--navy); }
+.ax-toc span { grid-column: 2; font: 500 clamp(12px, 1.02vw, 20px)/1.35 var(--ui); color: var(--ink); }
+.ax-toc em { grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 400 clamp(13px, 1.15vw, 22px)/1 var(--hand); font-style: normal;
+  color: var(--navy); background: var(--sun); padding: 0.45em 0.7em; border-radius: 3px; rotate: -2deg; }
+.ax-toc li:last-child a { border-top-style: dashed; }
+
+/* ── 1 · Why RUNOFF: three reasons, and the question everyone asks ── */
+.k-ax-why .ax { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 4.5vw; align-items: center; }
+.ax-qa { padding: 4.4vh 2.4vw 4.8vh; background: var(--navy); border-left: 0.6vw solid var(--sun); color: var(--cream); rotate: 1.2deg;
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.25); }
+.ax-qa .q { margin: 0 0 2.2vh; font: 400 clamp(22px, 2.4vw, 48px)/1.1 var(--hand); color: var(--sun); }
+.ax-qa p { margin: 0; font: 500 clamp(14px, 1.22vw, 24px)/1.45 var(--ui); }
+
+/* ── 1 · The names we passed on: crossed out one by one, then the keeper ── */
+.k-ax-names .ax { align-content: center; gap: 5vh; }
+.ax-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6vw; }
+.ax-names li { padding: 2.4vh 1.2vw 2.6vh; background: var(--cream); box-shadow: 0 10px 22px -8px rgb(40 30 20 / 0.4); }
+.ax-names s { position: relative; display: inline-block; text-decoration: none; font: 400 clamp(17px, 1.75vw, 36px)/1.05 var(--display);
+  color: var(--navy); }
+.ax-names s::after { content: ""; position: absolute; left: -6%; right: -6%; top: 50%; height: 0.16em; margin-top: -0.08em; border-radius: 99px;
+  background: var(--teal); rotate: -4deg; transform-origin: left; filter: url(#spray);
+  animation: strike 320ms cubic-bezier(.5, 0, .3, 1) both; animation-delay: calc(0.9s + var(--i) * 140ms); }
+@keyframes strike { from { transform: scaleX(0); } }
+.ax-names p { margin: 1.4vh 0 0; font: 500 clamp(12px, 1.02vw, 20px)/1.4 var(--ui); color: var(--ink); }
+.ax-names .keep { display: grid; align-content: center; gap: 1.2vh; background: var(--navy); rotate: -1.5deg; }
+.ax-names .keep img { width: 82%; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35)); }
+.ax-names .keep p { margin: 0; font: 400 clamp(14px, 1.3vw, 26px)/1.2 var(--hand); color: var(--sun); }
+
+/* ── 2 · Who it's for: three people, each with a gold-framed stop ── */
+.k-ax-people .ax { align-content: center; }
+.ax-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8vw; margin-top: 4vh; }
+.ax-people article { padding: 2.2vh 1.3vw 2vh; background: var(--cream); box-shadow: 0 12px 26px -10px rgb(40 30 20 / 0.45); }
+.ax-people header { display: grid; grid-template-columns: 8.5vw 1fr; gap: 1vw; align-items: center; }
+.ax-people .frame-photo { border-width: clamp(4px, 0.45vw, 8px); outline-width: 1px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.25); }
+.ax-people h3 { margin: 0; font: 800 clamp(15px, 1.4vw, 28px)/1.15 var(--ui); color: var(--navy); }
+.ax-people header p { margin: 0.5vh 0 0; font: 500 clamp(12px, 0.95vw, 19px)/1.35 var(--ui); color: #4a4f53; }
+.ax-people dl { margin: 1.8vh 0 0; }
+.ax-people dt { margin-top: 1.2vh; font: 800 clamp(10px, 0.78vw, 15px)/1.2 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.ax-people dd { margin: 0.3vh 0 0; font: 500 clamp(12px, 0.98vw, 19px)/1.38 var(--ui); color: var(--ink); }
+.ax-people .stop { margin: 1.8vh 0 0; padding-top: 1.2vh; border-top: 2px solid rgb(21 59 89 / 0.15);
+  font: 400 clamp(13px, 1.05vw, 21px)/1.3 var(--hand); color: var(--navy); }
+
+/* ── 3 · Title treatment: the wordmark on paper, its fonts and colours ── */
+.k-ax-title .ax { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 4.5vw; align-items: center; }
+.ax-wm { margin: 0; padding: 7vh 3vw; background: linear-gradient(160deg, rgb(255 255 255 / 0.5), transparent 45%), var(--cream);
+  rotate: -1.5deg; box-shadow: 0 18px 36px -12px rgb(40 30 20 / 0.5); }
+.ax-wm img { display: block; width: 100%; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.25)); }
+.ax-fonts { list-style: none; margin: 3.6vh 0 0; padding: 0; display: grid; gap: 1vh; }
+.ax-fonts li { display: flex; align-items: baseline; justify-content: space-between; gap: 1vw; padding-bottom: 0.9vh;
+  border-bottom: 2px solid rgb(21 59 89 / 0.15); }
+.ax-fonts span { font-size: clamp(17px, 1.7vw, 34px); font-weight: 800; line-height: 1.1; color: var(--navy); }
+.ax-fonts em { font: 500 clamp(12px, 0.95vw, 19px) var(--ui); font-style: normal; color: #5b5f63; }
+.ax-swatches { list-style: none; margin: 3vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9vw; }
+.ax-swatches i { display: block; height: 7vh; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 6px 12px -6px rgb(0 0 0 / 0.35); }
+.ax-swatches b { display: block; margin-top: 0.9vh; font: 800 clamp(11px, 0.92vw, 18px)/1.2 var(--ui); color: var(--navy); }
+.ax-swatches span { font: 500 clamp(10px, 0.82vw, 16px)/1.2 var(--ui); color: #5b5f63; }
+[data-swatch="navy"] i { background: #153b59; }
+[data-swatch="teal"] i { background: #168c91; }
+[data-swatch="sun"] i { background: #f1c94b; }
+[data-swatch="cream"] i { background: #f3efe5; }
+[data-swatch="gold-foil"] i { background: linear-gradient(135deg, #8a6d3b, #e2c98f 45%, #a8874e 70%, #e9d29b); }
+
+/* ── 3 · Label: three bottles on the studio backdrop, the rules beside them ── */
+.k-ax-label .ax { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3.5vw; align-items: center; }
+.ax-bottles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6vw; align-items: end; }
+.ax-bottles figure { margin: 0; }
+.ax-bottles img { display: block; width: 100%; max-height: 66vh; aspect-ratio: 0.6; object-fit: cover; object-position: 50% 45%;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 80%, transparent 100%); }
+.ax-bottles figcaption { margin-top: 0.4vh; text-align: center; font: 400 clamp(14px, 1.3vw, 26px) var(--hand); color: var(--navy); }
+.ax-points { list-style: none; margin: 3.4vh 0 0; padding: 0; display: grid; gap: 1.5vh; }
+.ax-points li { padding-left: 1vw; border-left: 0.35vw solid var(--sun); font: 500 clamp(13px, 1.08vw, 21px)/1.4 var(--ui); color: var(--ink); }
+.ax-points b { font-weight: 800; color: var(--navy); }
+
+/* ── 3 · Print ad: the live poster from the pitch, smaller, with its pairings ── */
+.k-ax-poster .ax { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 3.5vw; align-items: center; }
+.ax-shelter { min-width: 0; }
+.ax-shelter .shelter { position: relative; left: auto; top: auto; transform: none; width: 100%; }
+.ax-shelter .ad-tag { font-size: clamp(16px, 2.2vw, 44px); }
+.ax-shelter .ad-cap { font-size: clamp(10px, 0.8vw, 16px); }
+.ax-shelter .ad-head { font-size: clamp(14px, 1.75vw, 36px); }
+.ax-shelter .ad-foot { font-size: clamp(9px, 0.75vw, 15px); }
+.ax-shelter .split-handle i { width: 2.2vw; }
+.ax-shelter .shelter-legs { height: 3.5vh; }
+.ax-shelter .place-tag { font-size: clamp(14px, 1.3vw, 26px); }
+.ax-pairs { width: 100%; margin-top: 3vh; border-collapse: collapse; font: 500 clamp(11px, 0.92vw, 18px)/1.35 var(--ui); color: var(--ink); }
+.ax-pairs th { text-align: left; padding: 0 0.6vw 0.8vh 0; font-weight: 800; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.ax-pairs td { padding: 0.9vh 0.6vw 0.9vh 0; border-top: 2px solid rgb(21 59 89 / 0.15); vertical-align: top; }
+.ax-pairs td:first-child { font-weight: 800; color: var(--navy); white-space: nowrap; }
+.ax-note { margin: 2.4vh 0 0; font: 500 clamp(12px, 0.98vw, 19px)/1.4 var(--ui); color: var(--ink); }
+.ax-note b { color: var(--navy); }
+
+/* ── 3 · TikTok: the team's frames as a filmstrip, oldest last ── */
+.k-ax-tiktok .ax, .k-ax-instagram .ax, .k-ax-frames .ax, .k-ax-rollout .ax { align-content: center; }
+.ax-film { list-style: none; margin: 4.4vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1vw; }
+.ax-film .clip { aspect-ratio: 9 / 16; max-height: 46vh; margin: 0 auto; border-radius: 1.2vh; background: #111 center / cover;
+  box-shadow: 0 0 0 0.45vh #0b0b0c, 0 14px 26px -8px rgb(0 0 0 / 0.5); }
+.ax-film .clip.end { display: grid; place-content: center; gap: 1.6vh; padding: 0 10%; background: var(--cream); text-align: center; }
+.ax-film .clip.end img { width: 100%; }
+.ax-film .clip.end p { margin: 0; font: 400 clamp(11px, 1vw, 20px)/1.2 var(--display); color: var(--navy); }
+.ax-film b { display: block; margin-top: 1.4vh; text-align: center; font: 400 clamp(12px, 1.05vw, 21px)/1.25 var(--hand); color: var(--navy); }
+
+/* ── 3 · Instagram: the five slides side by side ── */
+.ax-ig { list-style: none; margin: 4.4vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1vw; }
+.ax-ig img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.45); }
+.ax-ig span { display: grid; grid-template-columns: auto 1fr; gap: 0.6vw; margin-top: 1.4vh; font: 500 clamp(11px, 0.95vw, 19px)/1.35 var(--ui); color: var(--ink); }
+.ax-ig span i { font: 400 clamp(14px, 1.2vw, 24px)/1 var(--hand); font-style: normal; color: var(--teal); }
+.ax-igcap { margin: 3vh 0 0; padding: 1.2vh 1.2vw; justify-self: start; background: #fff; border-radius: 8px;
+  font: 500 clamp(12px, 1vw, 19px)/1.35 -apple-system, Inter, sans-serif; color: #111; box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
+  animation: fade-up 500ms var(--ease) 1s both; }
+.ax-igcap b { margin-right: 0.4em; }
+
+/* ── 3 · Guerrilla: four frames with their placards ── */
+.ax-frames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; margin-top: 4.6vh; }
+.ax-frames figure { margin: 0; }
+.ax-frames figure:nth-child(odd) { rotate: -1deg; }
+.ax-frames figure:nth-child(even) { rotate: 0.8deg; }
+.ax .placard { font-size: clamp(12px, 0.98vw, 19px); }
+
+/* ── 3 · The pop-up Museum of Water ── */
+.k-ax-museum .ax { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 4.5vw; align-items: center; }
+.ax-museum { margin: 0; rotate: -1.2deg; }
+.ax-museum .frame-photo { border-width: clamp(8px, 0.9vw, 16px); }
+.ax-kicker { margin: 3.2vh 0 0; font: 800 clamp(10px, 0.8vw, 15px)/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
+.ax-stops { list-style: none; margin: 1.2vh 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.8vh 0.7vw; }
+.ax-stops li { padding: 0.5em 0.9em; background: var(--sun); color: var(--navy); font: 400 clamp(13px, 1.1vw, 22px)/1 var(--hand);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15); }
+.ax-stops li:nth-child(odd) { rotate: -2deg; }
+.ax-stops li:nth-child(even) { rotate: 1.5deg; }
+
+/* ── 4 · Building trust: five commitments, and the screen a scan opens ── */
+.k-ax-trust .ax { grid-template-columns: minmax(0, 1fr) auto; gap: 5vw; align-items: center; }
+.ax-phone { margin: 0; height: 76vh; display: grid; justify-items: center; gap: 1.4vh; }
+.ax-phone .screen { position: relative; height: calc(76vh - 5vh); aspect-ratio: 393 / 852; overflow: hidden; border: 1vh solid #0b0b0c;
+  border-radius: 4.6vh; background: var(--studio); box-shadow: 0 0 0 0.25vh #3a3a3d, 0 28px 60px -14px rgb(0 0 0 / 0.5); }
+.ax-phone .scroll { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.ax-phone .tabs { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; }
+.ax-phone figcaption { font: 400 clamp(15px, 1.4vw, 28px) var(--hand); color: var(--navy); rotate: -2deg; }
+
+/* ── 5 · The rollout: four phases on one line, the mural underneath ── */
+.k-ax-rollout .ax { bottom: 25vh; }
+.ax-timeline { position: relative; list-style: none; margin: 5vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2vw; }
+.ax-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 1.1vh; height: 3px; background: var(--navy);
+  transform-origin: left; animation: era-draw 900ms var(--ease) 0.3s both; }
+.ax-timeline .dot { position: relative; display: block; width: 2.4vh; height: 2.4vh; border-radius: 50%; background: var(--sun); border: 3px solid var(--navy); }
+.ax-timeline .when { display: block; margin-top: 1.8vh; font: 400 clamp(17px, 1.7vw, 34px)/1.1 var(--hand); color: var(--teal); }
+.ax-timeline .note { display: block; margin-top: 0.5vh; font: 800 clamp(10px, 0.78vw, 15px)/1.2 var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: #6b655c; }
+.ax-timeline b { display: block; margin-top: 1.6vh; font: 400 clamp(15px, 1.4vw, 28px)/1.1 var(--display); color: var(--navy); }
+.ax-timeline p { margin: 0.9vh 0 0; font: 500 clamp(12px, 0.98vw, 19px)/1.4 var(--ui); color: var(--ink); }
+.ax-timeline .where { font-size: clamp(11px, 0.88vw, 17px); color: #4a4f53; }
+.ax-timeline .where span { margin-right: 0.5em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.ax-band { position: absolute; left: 0; right: 0; bottom: 0; height: 21vh; background: center 62% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%); }
+.ax-band p { position: absolute; left: 6vw; bottom: 3.4vh; margin: 0; padding: 0.6em 1.2em; border-radius: 999px; background: var(--cream);
+  font: 800 clamp(12px, 1.05vw, 20px) var(--ui); color: var(--teal); box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); }
+
+/* ── Phones: one column that scrolls; tap or swipe sideways still changes slide ── */
+@media (max-aspect-ratio: 1/1) {
+  .ax-tag { left: 5vw; top: 3.5vh; }
+  .ax, .k-ax-rollout .ax { inset: 8vh 0 0; display: block; padding: 0 5vw 12vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ax > * + * { margin-top: 4vh; }
+  .ax .head h2 { font-size: 30px; }
+  .ax .head .bar { width: 12vw; height: 1.6vw; }
+  .ax .head .doodle.underline { width: 60vw; }
+  .ax-sub { font-size: 15px; }
+  .ax-num b { font-size: 16px; }
+  .ax-num p, .ax-toc span, .ax-points li, .ax-people dd, .ax-names p, .ax-timeline p { font-size: 14px; }
+  .ax-toc a { grid-template-columns: 9vw 1fr auto; padding: 1.4vh 2vw; }
+  .ax-toc b { font-size: 16px; }
+  .ax-toc em { font-size: 13px; }
+  .ax-qa { padding: 3vh 5vw; border-left-width: 2vw; rotate: 0deg; }
+  .ax-qa .q { font-size: 24px; }
+  .ax-qa p { font-size: 15px; }
+  .ax-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vw; }
+  .ax-names li { padding: 2vh 3vw; }
+  .ax-names s { font-size: 18px; }
+  .ax-people { grid-template-columns: 1fr; gap: 3vh; }
+  .ax-people article { padding: 2vh 4vw; }
+  .ax-people header { grid-template-columns: 26vw 1fr; gap: 3vw; }
+  .ax-people h3 { font-size: 17px; }
+  .ax-people header p, .ax-people .stop { font-size: 13px; }
+  .ax-people dt { font-size: 11px; }
+  .ax-wm { padding: 4vh 6vw; }
+  .ax-fonts span { font-size: 20px; }
+  .ax-fonts em, .ax-swatches b { font-size: 12px; }
+  .ax-swatches { gap: 2vw; }
+  .ax-swatches span { display: none; }
+  .ax-bottles figcaption { font-size: 15px; }
+  .ax-points li { padding-left: 3vw; border-left-width: 1.2vw; }
+  .ax-pairs, .ax-note { font-size: 13px; }
+  .ax-shelter .ad-tag { font-size: 18px; }
+  .ax-shelter .ad-head { font-size: 15px; }
+  .ax-shelter .ad-cap, .ax-shelter .ad-foot { font-size: 9px; }
+  .ax-shelter .split-handle i { width: 6vw; }
+  .ax-film { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vh 3vw; }
+  .ax-film b { font-size: 13px; }
+  .ax-film .clip.end p { font-size: 12px; }
+  .ax-ig { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vh 3vw; }
+  .ax-ig span { font-size: 13px; }
+  .ax-ig span i { font-size: 16px; }
+  .ax-igcap { font-size: 13px; padding: 1.2vh 3vw; }
+  .ax-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vh 4vw; }
+  .ax .placard { font-size: 12px; }
+  .ax-stops li { font-size: 14px; }
+  .ax-kicker, .ax-timeline .note { font-size: 11px; }
+  .ax-phone { height: auto; }
+  .ax-phone .screen { height: 70vh; }
+  .ax-phone figcaption { font-size: 17px; }
+  .ax-timeline { grid-template-columns: 1fr; gap: 3vh; padding-left: 7vw; }
+  .ax-timeline::before { left: 1.1vh; right: auto; top: 0; bottom: 0; width: 3px; height: auto; transform-origin: top; animation: none; }
+  .ax-timeline .dot { position: absolute; left: -7vw; margin-left: 0; }
+  .ax-timeline .when { margin-top: 0; font-size: 20px; }
+  .ax-timeline b { font-size: 18px; }
+  .ax-timeline .where { font-size: 13px; }
+  .ax-band { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-tag, .ax-sub, .ax li, .ax figure, .ax article, .ax aside, .ax-names s::after, .ax-timeline::before, .ax-igcap { animation-duration: 1ms !important; }
+}
