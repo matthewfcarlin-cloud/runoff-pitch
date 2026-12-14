@@ -4,19 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#153b59">
-  <title>RUNOFF · Where this drop has been</title>
-  <meta name="description" content="Scan a RUNOFF bottle: follow one drop of LA water through history, then see today's water test.">
+  <title>RUNOFF</title>
+  <meta name="description" content="Scan your RUNOFF bottle: see where its water has been, today's water test, and your collection.">
+  <meta property="og:title" content="RUNOFF · Where this drop has been">
+  <meta property="og:description" content="Every drop has been somewhere. Purified in LA, tested every morning.">
+  <meta property="og:image" content="https://matthewfcarlin-cloud.github.io/runoff-pitch/assets/bottle/hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="RUNOFF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,500;0,700;0,800;1,500&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="../assets/bottle/front_a.jpg">
-  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <!-- A stories-style tap-through: tap the right of the screen for next, the left for back. -->
-  <main id="story" aria-live="polite"></main>
-  <ol id="bars" aria-hidden="true"></ol>
-  <button id="lang" type="button" aria-label="Español">ES</button>
-  <script type="module" src="scan.js"></script>
+  <div id="app" hidden>
+    <header class="top">
+      <img class="wordmark" src="../assets/brand/wordmark.webp" alt="RUNOFF">
+      <button id="lang" type="button" class="chip"></button>
+    </header>
+    <main id="view"></main>
+    <nav id="tabs" aria-label="RUNOFF"></nav>
+  </div>
+  <div id="story-root" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">RUNOFF needs JavaScript to show your bottle's story.</p></noscript>
 </body>
 </html>

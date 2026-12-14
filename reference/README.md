@@ -78,7 +78,7 @@ scenes are drawn as one-colour stencils (navy or teal) on cream.
 
 ## Campaign pieces already made (see the deck)
 
-- The scan page the bottle's QR code opens: https://matthewfcarlin-cloud.github.io/runoff-pitch/scan/ (code in `scan/`)
+- The RUNOFF app each bottle's QR opens: https://matthewfcarlin-cloud.github.io/runoff-pitch/scan/?b=rome (code in `scan/`). First scan plays that edition's story and adds it to the collection; then tabs for Bottle, Water (today's test), Collection and Refill. Installable, works offline, English and Spanish. QR codes per edition: [qr-codes.md](qr-codes.md)
 
 - The bottle label, two editions plus the back
 - Then/Now bus-shelter poster: one LA place, then and now, split by a sweeping line
