@@ -119,7 +119,7 @@ const LAYOUTS = {
     <div class="center col">${WORDMARK("big")}<p class="tagline">${sprayWords(b.text, 0.9, 0.08)}</p></div>
     <figure class="close-qr"><img src="assets/brand/scan-qr.svg" alt="QR code for the RUNOFF bottle app">
       <figcaption>Scan for the app</figcaption></figure>
-    <p class="foot">Group 4 · Beatrice · Matthew · Jesse · Thomas · Brian</p>`,
+    <p class="foot">Group 4 · Beatrice · Matthew · Jessy · Thomas · Brian</p>`,
 };
 
 export function renderBeat(beat) {

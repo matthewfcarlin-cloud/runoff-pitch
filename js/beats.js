@@ -22,8 +22,8 @@ export const MIN_BEAT_SECONDS = 1.3;
 export const BEATS = [
   // ── Who we are ──────────────────────────────────────────────
   { id: "team", kind: "intro", say: "Matthew", vo: "Hi everyone, we're Group 4:" },
-  { id: "names", kind: "names", say: "Matthew", vo: "Beatrice, Matthew, Jesse, Thomas, and Brian.",
-    names: ["Beatrice", "Matthew", "Jesse", "Thomas", "Brian"] },
+  { id: "names", kind: "names", say: "Matthew", vo: "Beatrice, Matthew, Jessy, Thomas, and Brian.",
+    names: ["Beatrice", "Matthew", "Jessy", "Thomas", "Brian"] },
 
   // ── Water has been everywhere ───────────────────────────────
   { id: "oldest", kind: "wall", say: "Matthew", vo: "Water is the oldest thing we share.",
@@ -38,27 +38,27 @@ export const BEATS = [
     tag: "Today" },
 
   // ── The wall becomes the bottle ─────────────────────────────
-  { id: "wrap", kind: "stage", in: "cut", say: "Jesse", vo: "That's the idea behind RUNOFF,", hold: 0.4,
+  { id: "wrap", kind: "stage", in: "cut", say: "Jessy", vo: "That's the idea behind RUNOFF,", hold: 0.4,
     shot: { img: "front_a", x: 0, size: 0.96 } },
-  { id: "name", kind: "wordmark", say: "Jesse", vo: "our reclaimed drinking water,", deliverable: "Title treatment",
+  { id: "name", kind: "wordmark", say: "Jessy", vo: "our reclaimed drinking water,", deliverable: "Title treatment",
     shot: { img: "threequarter", x: 0.24, size: 0.94 } },
-  { id: "chapter", kind: "stage", say: "Jesse", vo: "and the newest chapter in water's story.",
+  { id: "chapter", kind: "stage", say: "Jessy", vo: "and the newest chapter in water's story.",
     text: "The newest chapter.",
     shot: { img: "cap", x: 0.25, size: 0.92 } },
 
   // ── The bottle ──────────────────────────────────────────────
-  { id: "museum", kind: "stage", say: "Jesse", vo: "Our campaign borrows from museum design.",
+  { id: "museum", kind: "stage", say: "Jessy", vo: "Our campaign borrows from museum design.",
     text: "A museum you can drink.",
     shot: { img: "front_a", x: 0.2, size: 0.94 } },
-  { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
+  { id: "frame", kind: "stage", say: "Jessy", vo: "Every bottle works like a small gallery frame.",
     text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
     shot: { img: "front_a", x: 0.2, size: 0.98 } },
-  { id: "history", kind: "series", say: "Jesse", vo: "Each edition holds a different era, from Ice Age cave paintings",
+  { id: "history", kind: "series", say: "Jessy", vo: "Each edition holds a different era, from Ice Age cave paintings",
     text: "Collect the series.", deliverable: "Label", hold: 1.2 },
-  { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos on their own block,",
+  { id: "neighbors", kind: "stage", say: "Jessy", vo: "to Angelenos on their own block,",
     text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [2, 3],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
-  { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
+  { id: "back", kind: "stage", say: "Jessy", vo: "and the back shows where that drop has been.",
     text: "The back: where it's been.", deliverable: "Label", widget: "label",
     spots: [1, 3, 4],
     shot: { img: "back", x: 0.2, size: 0.98 } },
