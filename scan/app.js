@@ -1,11 +1,12 @@
 // RUNOFF scan app. A bottle's QR code opens ?b=<edition>: the first scan plays that bottle's story,
-// adds it to the collection, then lands in the app (Bottle, Water, Collection, Refill tabs).
+// adds it to the collection, then lands in the app (Bottle, Water, Collection, Refill, Ads tabs).
 import { BOTTLES, DEFAULT_BOTTLE, SERIES, T, bottleById } from "./data.js";
 import { playStory } from "./story.js";
 import { load, save, withLang, withScan, withSeen } from "./store.js";
 import { LANGS, phoneLanguage } from "./lang/index.js";
 import { langOptions, translator } from "./util.js";
 import { bottleView, collectionView, refillView, waterView } from "./views.js";
+import { socialView, wireSocial } from "./social.js";
 
 const TABS = [
   { id: "bottle", label: T.tabBottle, view: bottleView,
@@ -16,6 +17,8 @@ const TABS = [
     icon: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>' },
   { id: "refill", label: T.tabRefill, view: refillView,
     icon: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>' },
+  { id: "social", label: T.tabSocial, view: socialView, wire: wireSocial,
+    icon: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>' },
 ];
 const ROUTES = ["story", ...TABS.map((tab) => tab.id)];
 const TOAST_MS = 3200;
@@ -79,6 +82,7 @@ function render() {
       <svg viewBox="0 0 24 24" aria-hidden="true">${x.icon}</svg><span>${t(x.label)}</span></a>`).join("");
   viewEl.innerHTML = tab.view(t, { bottle, collection: new Set(data.collection) }) + footer(route);
   viewEl.dataset.route = route;
+  tab.wire?.(viewEl);
   viewEl.scrollTo(0, 0);
 }
 

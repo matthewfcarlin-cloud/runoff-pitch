@@ -3,7 +3,7 @@ export default {
   T: {
     skip: "Laktawan", holding: "Hawak mo ang", introLine: "Napuntahan na ng tubig na ito ang lahat ng lugar. Tingnan kung saan na napunta ang sa iyo.",
     tapHint: "I-tap para magsimula", yourStop: "Nasa bote mo", finale: "Bawat patak ay may napuntahan na.", finaleSub: "Nilinis sa LA, at sinuri kaninang umaga.",
-    openApp: "Tingnan ang test ngayon", added: "Naidagdag sa koleksyon mo", tabBottle: "Bote", tabWater: "Tubig", tabCollection: "Koleksyon", tabRefill: "Refill",
+    openApp: "Tingnan ang test ngayon", added: "Naidagdag sa koleksyon mo", tabBottle: "Bote", tabWater: "Tubig", tabCollection: "Koleksyon", tabRefill: "Refill", tabSocial: "Ads", socialTitle: "Ang mga ad namin", socialSub: "Ang TikTok at Instagram ads ng kampanya, gaya ng makikita mo sa feed mo.",
     replay: "Panoorin ulit ang kuwento", share: "Ibahagi", copied: "Nakopya ang link", backLabel: "Kung saan na napunta ang patak na ito",
     launchNote: "Ang unang dalawang bote ng RUNOFF. Magsisimula ang serye ng walo sa susunod na season.", testTitle: "Pagsusuri ng tubig ngayon",
     passed: "Pasado · 6:00 am", sample: "Halimbawang resulta. Sa launch, live na datos ng planta ang makikita rito.",

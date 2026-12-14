@@ -27,6 +27,10 @@ const numbered = (items, cls) => `
     <li style="--i:${i}"><i class="n">${i + 1}</i><div><b>${esc(title)}</b><p>${esc(text)}</p></div></li>`).join("")}
   </ol>`;
 
+// Both social-ad slides carry a QR code to the app's Ads tab, where each ad plays the way it looks in its own app.
+const adsQr = `<figure class="ax-qr"><img src="assets/brand/ads-qr.svg" alt="QR code: watch the ads in the RUNOFF app">
+  <figcaption>Scan to watch both ads in the app</figcaption></figure>`;
+
 export const APPENDIX_LAYOUTS = {
   "ax-why": (b) => page(b, `
     <div class="ax-lead">${headline(b.text)}${sub(b.sub)}${numbered(b.reasons, "ax-num")}</div>
@@ -75,14 +79,14 @@ export const APPENDIX_LAYOUTS = {
       <p class="ax-note"><b>Where it runs:</b> ${esc(b.runs)}</p></div>`),
 
   "ax-tiktok": (b) => page(b, `
-    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}</div>
+    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}${adsQr}</div>
     <ol class="ax-film">${TIKTOK_SHOTS.map((s, i) => `
       <li style="--i:${i}"><div class="clip" style="background-image:url(${s.img})"></div><b>${esc(s.caption)}</b></li>`).join("")}
       <li style="--i:${TIKTOK_SHOTS.length}"><div class="clip end"><img src="${WORDMARK_SRC}" alt="RUNOFF"><p>“${esc(b.end)}”</p></div><b>End card</b></li>
     </ol>`),
 
   "ax-instagram": (b) => page(b, `
-    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}</div>
+    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}${adsQr}</div>
     <ol class="ax-ig">${IG_SLIDES.map((s, i) => `
       <li style="--i:${i}"><img src="${s.img}" alt="${esc(b.slides[i] ?? "")}"><span><i>${i + 1}</i>${esc(b.slides[i] ?? "")}</span></li>`).join("")}</ol>
     <p class="ax-igcap"><b>drinkrunoff</b> ${esc(b.caption)}</p>`),

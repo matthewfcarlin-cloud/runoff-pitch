@@ -38,7 +38,7 @@ h1 { font-size: clamp(30px, 8.6vw, 42px); }
 #view { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px var(--pad) 30px; }
 #view > section { animation: view-in 320ms var(--ease) both; }
 @keyframes view-in { from { opacity: 0; translate: 0 8px; } }
-#tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(var(--bottom) + 6px);
+#tabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px calc(var(--bottom) + 6px);
   background: rgb(255 253 248 / 0.92); backdrop-filter: blur(12px); border-top: 1px solid rgb(21 59 89 / 0.1); }
 #tabs a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; text-decoration: none; color: var(--muted);
   font: 700 11.5px var(--ui); border-radius: 12px; }
@@ -193,3 +193,74 @@ h1 { font-size: clamp(30px, 8.6vw, 42px); }
 :lang(ko) :is(h1, h2, .when, .tag, .eyebrow), :lang(zh-Hant) :is(h1, h2, .when, .tag, .eyebrow), :lang(hy) :is(h1, h2, .when, .tag, .eyebrow) {
   font-family: system-ui, "Apple SD Gothic Neo", "PingFang TC", "Noto Sans Armenian", sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0; }
 :lang(vi) :is(h1, h2) { line-height: 1.15; }
+
+/* ── Ads: the two social ads, dressed like TikTok and Instagram ── */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0 16px; padding: 4px; border-radius: 14px; background: rgb(21 59 89 / 0.1); }
+.seg button { min-height: 40px; border-radius: 11px; font: 800 15px var(--ui); color: var(--navy); }
+.seg button.on { background: var(--card); box-shadow: 0 1px 6px rgb(0 0 0 / 0.12); }
+
+/* TikTok: black, full-bleed vertical video, white overlay text, the action rail on the right. */
+.tt { --scene: 2.6s; position: relative; width: min(100%, 380px); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 18px;
+  overflow: hidden; background: #000; color: #fff; font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.35); cursor: pointer; user-select: none; }
+.tt-video, .tt-scene { position: absolute; inset: 0; margin: 0; }
+.tt-scene { opacity: 0; animation: tt-scene calc(var(--scene) * var(--n)) linear infinite; animation-delay: calc(var(--scene) * var(--i)); }
+.tt-scene img { width: 100%; height: 100%; object-fit: cover; }
+.tt-scene figcaption { position: absolute; top: 19%; left: 50%; translate: -50% 0; padding: 6px 10px; border-radius: 6px; background: #fff;
+  color: #111; font: 800 15px/1.2 inherit; white-space: nowrap; }
+.tt-end { display: grid; place-items: center; align-content: center; gap: 14px; background: #0f2b40; }
+.tt-end img { width: 70%; height: auto; }
+.tt-end figcaption { position: static; translate: none; background: none; color: #fff; font-size: 17px; white-space: normal; text-align: center; padding: 0 24px; }
+/* Six scenes (five shots + the end card), each on screen for a sixth of the loop with a quick cross-fade. */
+@keyframes tt-scene { 0% { opacity: 0; } 1.5% { opacity: 1; } 16.7% { opacity: 1; } 18.2% { opacity: 0; } 100% { opacity: 0; } }
+.tt-top { position: absolute; top: 4%; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; font: 700 15px inherit;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+.tt-top span { opacity: 0.7; }
+.tt-top b { border-bottom: 2px solid #fff; padding-bottom: 4px; }
+.tt-rail { position: absolute; right: 8px; bottom: 19%; display: grid; justify-items: center; gap: 14px; }
+.tt-rail span { display: grid; justify-items: center; gap: 2px; font: 700 11.5px inherit; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+.tt-rail svg { width: 32px; height: 32px; fill: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+.tt-rail span:nth-child(2) svg { fill: #fe2c55; }
+.tt-avatar { position: relative; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 50%; border: 2px solid #fff; background: var(--navy);
+  display: grid !important; place-items: center; }
+.tt-avatar img { width: 86%; }
+.tt-avatar i { position: absolute; bottom: -9px; width: 20px; height: 20px; border-radius: 50%; background: #fe2c55; color: #fff;
+  font: 800 15px/20px inherit; font-style: normal; text-align: center; }
+.tt-meta { position: absolute; left: 12px; right: 64px; bottom: 5%; display: grid; gap: 5px; font: 500 13.5px/1.35 inherit; text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+.tt-meta b { font-size: 15px; }
+.tt-sound { display: flex; align-items: center; gap: 6px; }
+.tt-sound svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2; }
+.tt-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / 0.25); }
+.tt-progress::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left;
+  animation: tt-progress calc(var(--scene) * var(--n)) linear infinite; }
+@keyframes tt-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tt-paused { position: absolute; inset: 0; display: none; place-items: center; font-size: 46px; color: rgb(255 255 255 / 0.85); }
+.tt.paused .tt-paused { display: grid; }
+.tt.paused .tt-scene, .tt.paused .tt-progress::after { animation-play-state: paused; }
+
+/* Instagram: a white post, the square carousel you swipe, the action row, likes and caption. */
+.ig { width: min(100%, 420px); margin: 0 auto; background: #fff; color: #000; border-radius: 14px; overflow: hidden;
+  font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); }
+.ig-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.ig-avatar { width: 34px; height: 34px; padding: 2px; border-radius: 50%; background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+.ig-avatar img { width: 100%; height: 100%; padding: 4px; border-radius: 50%; background: var(--navy); border: 2px solid #fff; object-fit: contain; }
+.ig-head p { display: grid; line-height: 1.2; font-size: 14px; }
+.ig-head small { font-size: 12px; color: #737373; }
+.ig-more { margin-left: auto; font-size: 12px; letter-spacing: 1px; }
+.ig-media { position: relative; }
+.ig-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ig-track::-webkit-scrollbar { display: none; }
+.ig-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 1; object-fit: cover; scroll-snap-align: start; }
+.ig-count { position: absolute; top: 12px; right: 12px; padding: 3px 9px; border-radius: 99px; background: rgb(0 0 0 / 0.65); color: #fff; font: 600 12px inherit; }
+.ig-actions { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 12px 4px; }
+.ig-actions svg { width: 26px; height: 26px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linejoin: round; }
+.ig-actions .ig-save { margin-left: auto; }
+.ig-dots { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 4px; }
+.ig-dots i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; }
+.ig-dots i.on { background: #0095f6; }
+.ig-likes { padding: 4px 12px 0; font: 600 14px inherit; }
+.ig-cap { padding: 4px 12px 0; font: 400 14px/1.35 inherit; }
+.ig-cap b { font-weight: 600; }
+.ig-more-c { padding: 6px 12px 0; font-size: 14px; color: #737373; }
+.ig-when { padding: 4px 12px 14px; font-size: 11px; color: #737373; text-transform: uppercase; letter-spacing: 0.02em; }
+@media (prefers-reduced-motion: reduce) { .tt-scene { animation: none; opacity: 0; } .tt-scene:first-child { opacity: 1; } .tt-progress::after { animation: none; } }

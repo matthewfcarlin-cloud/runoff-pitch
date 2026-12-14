@@ -236,3 +236,11 @@
 @media (prefers-reduced-motion: reduce) {
   .ax-tag, .ax-sub, .ax li, .ax figure, .ax article, .ax aside, .ax-names s::after, .ax-timeline::before, .ax-igcap { animation-duration: 1ms !important; }
 }
+
+/* QR to the app's Ads tab, under the copy on the two social-ad slides. */
+/* Right of the copy, level with its last line, so the frames below keep their room. */
+.ax-lead:has(.ax-qr) { position: relative; }
+.ax-qr { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: row-reverse; align-items: center; gap: 1.2vw; margin: 0; }
+.ax-qr img { width: 15vh; height: 15vh; padding: 0.8vh; background: #fff; border-radius: 1vh; box-shadow: 0 0.6vh 1.8vh rgb(0 0 0 / 0.15); }
+.ax-qr figcaption { max-width: 12vw; text-align: right; font: 400 clamp(14px, 1.3vw, 24px) / 1.2 var(--hand); color: var(--navy); }
+@media (orientation: portrait) { .ax-qr { position: static; display: flex; flex-direction: row; margin-top: 2vh; rotate: 0deg; } .ax-qr img { width: 12vh; height: 12vh; } .ax-qr figcaption { max-width: none; text-align: left; } }

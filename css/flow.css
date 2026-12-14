@@ -40,3 +40,8 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Everything on a slide arrives together: no word-by-word spraying, no cards or lines stepping in one
+   after another. Whatever a slide shows is there as the slide lands (loops like the poster sweep still run). */
+.beat, .beat * { animation-delay: 0s !important; }
+.beat .w { animation: none !important; }

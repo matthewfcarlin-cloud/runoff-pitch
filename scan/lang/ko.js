@@ -3,7 +3,7 @@ export default {
   T: {
     skip: "건너뛰기", holding: "지금 들고 있는 병", introLine: "이 물은 세상 모든 곳을 거쳐 왔어요. 당신의 물이 어디를 지나왔는지 보세요.",
     tapHint: "탭해서 시작", yourStop: "당신의 병", finale: "모든 물방울은 어딘가를 거쳐 왔어요.", finaleSub: "LA에서 정수하고, 오늘 아침 검사했어요.",
-    openApp: "오늘의 수질 검사 보기", added: "컬렉션에 추가됨", tabBottle: "병", tabWater: "물", tabCollection: "컬렉션", tabRefill: "리필",
+    openApp: "오늘의 수질 검사 보기", added: "컬렉션에 추가됨", tabBottle: "병", tabWater: "물", tabCollection: "컬렉션", tabRefill: "리필", tabSocial: "광고", socialTitle: "우리 광고", socialSub: "캠페인의 틱톡과 인스타그램 광고를 피드에서 보듯이 보세요.",
     replay: "이야기 다시 보기", share: "공유", copied: "링크 복사됨", backLabel: "이 물방울이 지나온 곳",
     launchNote: "RUNOFF의 첫 두 병이에요. 8가지 시리즈는 다음 시즌에 시작해요.", testTitle: "오늘의 수질 검사", passed: "통과 · 오전 6:00",
     sample: "샘플 결과예요. 출시 후에는 정수장의 실시간 데이터를 보여줘요.", howClean: "이렇게 깨끗해지는 과정",

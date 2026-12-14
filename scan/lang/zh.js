@@ -3,7 +3,7 @@ export default {
   T: {
     skip: "略過", holding: "你手上的是", introLine: "這些水走遍了世界各地。看看你這瓶水去過哪裡。",
     tapHint: "點一下開始", yourStop: "你的瓶子", finale: "每一滴水都曾去過某個地方。", finaleSub: "在洛杉磯淨化，今天早上檢測。",
-    openApp: "查看今天的水質檢測", added: "已加入你的收藏", tabBottle: "瓶子", tabWater: "水", tabCollection: "收藏", tabRefill: "補水",
+    openApp: "查看今天的水質檢測", added: "已加入你的收藏", tabBottle: "瓶子", tabWater: "水", tabCollection: "收藏", tabRefill: "補水", tabSocial: "廣告", socialTitle: "我們的廣告", socialSub: "活動的 TikTok 與 Instagram 廣告，就像在你的動態中看到的一樣。",
     replay: "重看故事", share: "分享", copied: "已複製連結", backLabel: "這滴水去過的地方",
     launchNote: "最早的兩款 RUNOFF 瓶子。八款系列將在下一季推出。", testTitle: "今天的水質檢測", passed: "合格 · 早上 6:00",
     sample: "範例結果。正式推出後會顯示水廠的即時資料。", howClean: "水是怎麼變乾淨的",

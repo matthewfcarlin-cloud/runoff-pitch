@@ -3,7 +3,7 @@ export default {
   T: {
     skip: "Bỏ qua", holding: "Bạn đang cầm", introLine: "Nước này đã đi khắp mọi nơi. Hãy xem nước của bạn đã từng ở đâu.",
     tapHint: "Chạm để bắt đầu", yourStop: "Trên chai của bạn", finale: "Mỗi giọt nước đều đã từng ở đâu đó.", finaleSub: "Được lọc sạch tại LA, và kiểm tra sáng nay.",
-    openApp: "Xem kết quả kiểm tra hôm nay", added: "Đã thêm vào bộ sưu tập", tabBottle: "Chai", tabWater: "Nước", tabCollection: "Bộ sưu tập", tabRefill: "Châm nước",
+    openApp: "Xem kết quả kiểm tra hôm nay", added: "Đã thêm vào bộ sưu tập", tabBottle: "Chai", tabWater: "Nước", tabCollection: "Bộ sưu tập", tabRefill: "Châm nước", tabSocial: "Quảng cáo", socialTitle: "Quảng cáo của chúng tôi", socialSub: "Quảng cáo TikTok và Instagram của chiến dịch, như bạn thấy trên bảng tin.",
     replay: "Xem lại câu chuyện", share: "Chia sẻ", copied: "Đã sao chép liên kết", backLabel: "Nơi giọt nước này đã đi qua",
     launchNote: "Hai chai RUNOFF đầu tiên. Bộ tám chai sẽ bắt đầu vào mùa tới.", testTitle: "Kiểm tra nước hôm nay", passed: "Đạt · 6:00 sáng",
     sample: "Kết quả mẫu. Khi ra mắt, mục này sẽ hiển thị dữ liệu trực tiếp từ nhà máy.", howClean: "Nước được làm sạch như thế nào",
