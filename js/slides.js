@@ -52,12 +52,7 @@ const LAYOUTS = {
   // Opening: the name sprayed over water going round, the loop every drop is on.
   intro: () => `${wall()}
     <div class="intro">
-      <svg class="cycle" viewBox="0 0 400 400" aria-hidden="true">
-        <path id="cycle-loop" d="M200.0,40.0 A160,160 0 1 1 199.7,40.0" fill="none"/>
-        <path class="arc" pathLength="1" d="M49.6,145.3 A160,160 0 0 1 338.6,120.0"/><path class="flow" d="M49.6,145.3 A160,160 0 0 1 338.6,120.0"/><path class="arc" pathLength="1" d="M350.4,254.7 A160,160 0 0 1 61.4,280.0"/><path class="flow" d="M350.4,254.7 A160,160 0 0 1 61.4,280.0"/>
-        <path class="tip" d="M319.5,131.0 L353.6,146.0 L357.6,109.0 Z"/><path class="tip" d="M80.5,269.0 L46.4,254.0 L42.4,291.0 Z"/>
-        <path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-0.0s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-1.4s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-2.8s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-4.2s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-5.6s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path>
-      </svg>
+      <i class="haze" aria-hidden="true"></i>
       ${WORDMARK("intro-mark")}
       ${drips([[34, 22, 1.2], [49, 32, 1.35], [63, 18, 1.5]])}
       <p class="intro-sub">Group 4 · reclaimed drinking water</p>

@@ -192,30 +192,28 @@ body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; poin
 .placard i { opacity: 0.75; }
 .placard em { font-style: normal; font-weight: 700; color: var(--teal); margin-top: 4px; }
 
-/* ── Opening: RUNOFF sprayed over water going round in a loop ── */
-.intro { position: absolute; inset: 0; display: grid; place-items: center; }
+/* ── Opening: RUNOFF tagged over a soft dusting of teal spray paint ── */
+.intro { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .intro > * { grid-area: 1 / 1; }
-.cycle { width: min(98vh, 80vw); height: auto; overflow: visible; animation: cycle-turn 40s linear infinite; }
-@keyframes cycle-turn { to { rotate: 1turn; } }
-.cycle .arc { fill: none; stroke: var(--teal); stroke-width: 26; stroke-linecap: round; filter: url(#spray);
-  stroke-dasharray: 1; stroke-dashoffset: 1; animation: arc-on 1.1s cubic-bezier(.5, 0, .3, 1) 0.15s forwards; }
-.cycle .flow { fill: none; stroke: #bfe6e4; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 3 22; opacity: 0;
-  animation: flow 1.2s linear infinite, fade-in 400ms 1.2s forwards; }
-.cycle .tip { fill: var(--teal); filter: url(#spray); opacity: 0; animation: fade-in 300ms 1.15s forwards; }
-.cycle .drop { fill: var(--navy); stroke: #fff; stroke-width: 2; opacity: 0; animation: fade-in 400ms 1.4s forwards; }
-@keyframes arc-on { to { stroke-dashoffset: 0; } }
-@keyframes flow { to { stroke-dashoffset: -25; } }
+/* Overlapping soft blots, the way a can's overspray builds up on a wall. It settles in once, then holds still. */
+.haze { width: min(78vw, 150vh); height: min(56vh, 40vw); border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 38% 52%, rgb(22 140 145 / 0.6), rgb(22 140 145 / 0.24) 62%, transparent),
+    radial-gradient(closest-side at 64% 46%, rgb(22 140 145 / 0.5), rgb(22 140 145 / 0.18) 60%, transparent),
+    radial-gradient(closest-side at 52% 62%, rgb(21 59 89 / 0.16), transparent 75%);
+  filter: url(#spray) blur(1.2vh); opacity: 0; scale: 0.82; animation: haze-on 900ms cubic-bezier(.2, .7, .2, 1) 0.1s forwards; }
+@keyframes haze-on { to { opacity: 1; scale: 1; } }
 @keyframes fade-in { to { opacity: 1; } }
 .intro .wordmark.intro-mark { width: min(50vw, 96vh); filter: drop-shadow(0 1.2vh 1.6vh rgb(20 30 40 / 0.35)); }
 .intro .drips { position: relative; left: auto; top: auto; transform: none; width: min(50vw, 96vh); height: 16vh; margin-top: 28vh; }
 .intro-sub { align-self: end; margin: 0 0 9vh; font: 400 clamp(18px, 2vw, 38px) "Permanent Marker", cursive; color: var(--navy);
   rotate: -2deg; opacity: 0; animation: fade-in 500ms 1.6s forwards; }
 @media (orientation: portrait) {
-  .cycle { width: 92vw; }
-  .intro .wordmark.intro-mark { width: 88vw; }
-  .intro .drips { width: 88vw; margin-top: 18vh; }
+  .haze { width: 96vw; height: 40vh; }
+  .intro .wordmark.intro-mark { width: 84vw; }
+  .intro .drips { width: 84vw; margin-top: 18vh; }
 }
-@media (prefers-reduced-motion: reduce) { .cycle, .cycle .flow { animation: none; } .cycle .flow, .cycle .tip, .cycle .drop, .intro-sub { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .haze, .intro-sub { animation: none; opacity: 1; scale: 1; } }
 
 /* Text over a mural sits on a pasted-up paper bill, so it never blends into the paint. */
 .k-mural .left { padding: 3.4vh 3vw 3.8vh; max-width: 40vw; background: #f4ecdb; rotate: -1.5deg;
