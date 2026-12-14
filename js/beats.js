@@ -81,8 +81,8 @@ export const BEATS = [
     text: "Pop-up Museum of Water", sub: "Hosted by neighbors, not agencies." },
 
   // ── Close ───────────────────────────────────────────────────
-  { id: "close", kind: "close", in: "spray", say: "Brian", vo: "RUNOFF. You're already drinking a rerun.", hold: 0.8,
-    text: "You're already drinking a rerun." },
+  { id: "close", kind: "close", in: "spray", say: "Brian", vo: "RUNOFF. All water is runoff. Ours is clean.", hold: 0.8,
+    text: "All water is runoff. Ours is clean." },
 
   // ── After the pitch: not timed, the run stops before it ─────
   { id: "spec", kind: "spec", extra: true, text: "Appendix: the bottle." },
