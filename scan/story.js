@@ -2,6 +2,7 @@
 // sorted into the timeline), then a hand-off into the app. Tap right for next, left for back,
 // press and hold to pause, like the stories people already know.
 import { HISTORY, T } from "./data.js";
+import { langOptions } from "./util.js";
 
 const AUTO_MS = 5200;
 const TAP_BACK_SHARE = 0.3;
@@ -45,7 +46,7 @@ const render = {
 
 // Plays the story into `root`. getT() returns the current translator, so a language switch can refresh().
 // Calls onDone(target) with "bottle" (finished or skipped) or "water".
-export function playStory(root, { bottle, getT, onLang, onDone }) {
+export function playStory(root, { bottle, getT, langs, onLang, onDone }) {
   const cards = storyCards(bottle);
   let index = 0;
   let timer = 0;
@@ -57,7 +58,7 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
   root.innerHTML = `
     <section class="story" aria-roledescription="story">
       <ol class="bars" aria-hidden="true">${cards.map(() => "<li></li>").join("")}</ol>
-      <div class="s-top"><button type="button" class="chip lang" data-act="lang"></button>
+      <div class="s-top"><label class="chip lang-pick"><span class="sr">Language</span><select class="lang"></select></label>
         <button type="button" class="chip skip" data-act="skip"></button></div>
       <div class="card" aria-live="polite"></div>
     </section>`;
@@ -91,7 +92,10 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
   function paintCard() {
     cardEl.innerHTML = render[cards[index].kind](cards[index], bottle, t);
     storyEl.querySelector(".skip").innerHTML = t(T.skip);
-    storyEl.querySelector(".lang").innerHTML = t(T.otherLang);
+    const { list, current } = langs();
+    const picker = storyEl.querySelector(".lang");
+    picker.innerHTML = langOptions(list, current);
+    picker.setAttribute("aria-label", t(T.language));
   }
 
   function preload(card) {
@@ -118,7 +122,7 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
   }
 
   const onDown = (event) => {
-    if (event.target.closest("button")) return;
+    if (event.target.closest("button, label")) return;
     pressAt = performance.now();
     setTimeout(() => { if (pressAt) setPaused(true); }, HOLD_MS);
   };
@@ -127,7 +131,7 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
     const held = performance.now() - pressAt > HOLD_MS;
     pressAt = 0;
     if (held) return setPaused(false);
-    if (event.target.closest("button")) return;
+    if (event.target.closest("button, label")) return;
     go(index + (event.clientX < window.innerWidth * TAP_BACK_SHARE ? -1 : 1));
   };
   const onCancel = () => { pressAt = 0; setPaused(false); };
@@ -135,9 +139,14 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
     const act = event.target.closest("[data-act]")?.dataset.act;
     if (act === "skip") finish("bottle");
     if (act === "water") finish("water");
-    if (act === "lang") { onLang(); paintCard(); }
+  };
+  const onLangChange = (event) => {
+    if (!event.target.matches(".lang")) return;
+    onLang(event.target.value);
+    paintCard();
   };
   const onKey = (event) => {
+    if (event.target.closest?.("select")) return;
     if (event.key === "ArrowRight" || event.key === " ") go(index + 1);
     if (event.key === "ArrowLeft") go(index - 1);
     if (event.key === "Escape") finish("bottle");
@@ -148,6 +157,7 @@ export function playStory(root, { bottle, getT, onLang, onDone }) {
   storyEl.addEventListener("pointerup", onUp);
   storyEl.addEventListener("pointercancel", onCancel);
   storyEl.addEventListener("click", onClick);
+  storyEl.addEventListener("change", onLangChange);
   document.addEventListener("keydown", onKey);
   document.addEventListener("visibilitychange", onHide);
   function cleanup() {

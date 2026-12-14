@@ -1,9 +1,10 @@
 // Offline support for the scan app. The app shell is cached on install; pages and code are fetched fresh
 // when online (falling back to the cache), images come from the cache first.
-const VERSION = "runoff-scan-v2";   // bump on every release so phones drop the old cache
+const VERSION = "runoff-scan-v3";   // bump on every release so phones drop the old cache
 const SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./story.js", "./views.js", "./data.js", "./store.js", "./util.js",
   "./manifest.webmanifest", "./icons/icon-192.png",
+  ...["index", "ko", "zh", "tl", "vi", "hy"].map((code) => `./lang/${code}.js`),
   "../js/beats.js", "../js/lamap.js",
   "../assets/brand/wordmark.webp", "../assets/bottle/front_a.jpg", "../assets/bottle/front_b.jpg",
   "../assets/murals/trex.jpg", "../assets/murals/nile.jpg", "../assets/social/wave.jpg",

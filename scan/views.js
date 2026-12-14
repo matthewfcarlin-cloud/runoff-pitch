@@ -1,6 +1,6 @@
 // The app's four tabs. Each takes the translator, the app state and the current bottle, and returns HTML.
 import { mapSvg, STOPS } from "../js/lamap.js";
-import { HISTORY, SERIES, STEPS, T, TEST_RESULTS } from "./data.js";
+import { HISTORY, SERIES, STEPS, T, TESTS } from "./data.js";
 import { esc } from "./util.js";
 
 // The deck's placards date each frame ("MacArthur Park, 2027"); in the app only the place matters.
@@ -26,19 +26,19 @@ export function bottleView(t, { bottle }) {
     </section>`;
 }
 
-export function waterView(t, { lang }) {
+export function waterView(t) {
   return `
     <section class="v-water">
       <h1>${t(T.testTitle)}</h1>
       <div class="test-card">
         <p class="pass"><span class="dot" aria-hidden="true"></span>${t(T.passed)}</p>
-        <ul>${TEST_RESULTS.map((r, i) => `
-          <li style="--i:${i}"><span>${esc(r[lang])}</span><b>${esc(r.result[lang])}</b></li>`).join("")}</ul>
+        <ul>${TESTS.map((r, i) => `
+          <li style="--i:${i}"><span>${t(r.name)}</span><b>${t(r.result)}</b></li>`).join("")}</ul>
       </div>
       <p class="fine">${t(T.sample)}</p>
       <h2 class="section">${t(T.howClean)}</h2>
       <ol class="steps">${STEPS.map((s, i) => `
-        <li style="--i:${i}"><b>${esc(s[lang])}</b><span>${t(s.note)}</span></li>`).join("")}</ol>
+        <li style="--i:${i}"><b>${t(s.name)}</b><span>${t(s.note)}</span></li>`).join("")}</ol>
       <p class="note">${t(T.tours)}</p>
     </section>`;
 }
@@ -47,7 +47,7 @@ export function collectionView(t, { collection, bottle }) {
   const have = SERIES.filter((s) => collection.has(s.id)).length;
   return `
     <section class="v-collection">
-      <h1>${have} <small>${t(T.of)} ${SERIES.length} ${t(T.collected)}</small></h1>
+      <h1>${have} <small>${t(T.collectedOf).replace("{total}", SERIES.length)}</small></h1>
       <div class="meter" style="--p:${have / SERIES.length}" role="progressbar" aria-valuemin="0"
         aria-valuemax="${SERIES.length}" aria-valuenow="${have}"><span></span></div>
       <p class="lede">${t(T.newSeason)}</p>

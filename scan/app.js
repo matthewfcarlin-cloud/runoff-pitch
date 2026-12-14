@@ -3,7 +3,8 @@
 import { BOTTLES, DEFAULT_BOTTLE, SERIES, T, bottleById } from "./data.js";
 import { playStory } from "./story.js";
 import { load, save, withLang, withScan, withSeen } from "./store.js";
-import { translator } from "./util.js";
+import { LANGS, phoneLanguage } from "./lang/index.js";
+import { langOptions, translator } from "./util.js";
 import { bottleView, collectionView, refillView, waterView } from "./views.js";
 
 const TABS = [
@@ -27,8 +28,9 @@ const storyRoot = document.getElementById("story-root");
 const toastEl = document.getElementById("toast");
 
 let data = load();
-const phoneLang = (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
-const lang = () => data.lang ?? phoneLang;
+const phoneLang = phoneLanguage();
+const lang = () => (LANGS.some((l) => l.code === data.lang) ? data.lang : phoneLang);
+const htmlLang = () => LANGS.find((l) => l.code === lang()).html;
 const t = (pair) => translator(lang())(pair);
 
 // Which bottle: the one just scanned, else the last one scanned here, else launch edition A.
@@ -63,18 +65,19 @@ const currentRoute = () => {
 
 function render() {
   const route = currentRoute();
-  document.documentElement.lang = lang();
+  document.documentElement.lang = htmlLang();
   stopStory?.();
   stopStory = null;
   if (route === "story") return showStory();
   storyRoot.hidden = true;
   appEl.hidden = false;
   const tab = TABS.find((x) => x.id === route);
-  langEl.innerHTML = t(T.otherLang);
+  langEl.innerHTML = langOptions(LANGS, lang());
+  langEl.setAttribute("aria-label", translator(lang())(T.language));
   tabsEl.innerHTML = TABS.map((x) => `
     <a href="#${x.id}" class="${x.id === route ? "on" : ""}" ${x.id === route ? 'aria-current="page"' : ""}>
       <svg viewBox="0 0 24 24" aria-hidden="true">${x.icon}</svg><span>${t(x.label)}</span></a>`).join("");
-  viewEl.innerHTML = tab.view(t, { bottle, lang: lang(), collection: new Set(data.collection) }) + footer(route);
+  viewEl.innerHTML = tab.view(t, { bottle, collection: new Set(data.collection) }) + footer(route);
   viewEl.dataset.route = route;
   viewEl.scrollTo(0, 0);
 }
@@ -91,7 +94,8 @@ function showStory() {
   stopStory = playStory(storyRoot, {
     bottle,
     getT: () => t,
-    onLang: () => commit(withLang(data, lang() === "en" ? "es" : "en")),
+    langs: () => ({ list: LANGS, current: lang() }),
+    onLang: (code) => { commit(withLang(data, code)); document.documentElement.lang = htmlLang(); },
     onDone: (target) => {
       commit(withSeen(data, bottle.id));
       location.replace(`#${target}`);
@@ -119,8 +123,8 @@ viewEl.addEventListener("click", (event) => {
   if (act === "story") location.hash = "story";
   if (act === "share") share();
 });
-langEl.addEventListener("click", () => {
-  commit(withLang(data, lang() === "en" ? "es" : "en"));
+langEl.addEventListener("change", () => {
+  commit(withLang(data, langEl.value));
   render();
 });
 window.addEventListener("hashchange", render);

@@ -175,3 +175,21 @@ h1 { font-size: clamp(30px, 8.6vw, 42px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
 }
+
+/* ── Language picker: a native select dressed as the cream chip ── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lang-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0; cursor: pointer; }
+.lang-pick::before { content: ""; position: absolute; left: 11px; width: 14px; height: 14px; pointer-events: none;
+  background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lang-pick::after { content: ""; position: absolute; right: 12px; width: 7px; height: 7px; margin-top: -4px; pointer-events: none;
+  border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.lang-pick select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+  padding: 7px 28px 7px 30px; border-radius: 99px; max-width: 46vw; text-overflow: ellipsis; }
+.lang-pick:focus-within { outline: 3px solid var(--sun); outline-offset: 2px; }
+.lang-pick select:focus-visible { outline: none; }
+
+/* Korean, Chinese and Armenian have no glyphs in the display and marker fonts: use a heavy system face instead,
+   with a little more line height so stacked characters don't collide. */
+:lang(ko) :is(h1, h2, .when, .tag, .eyebrow), :lang(zh-Hant) :is(h1, h2, .when, .tag, .eyebrow), :lang(hy) :is(h1, h2, .when, .tag, .eyebrow) {
+  font-family: system-ui, "Apple SD Gothic Neo", "PingFang TC", "Noto Sans Armenian", sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0; }
+:lang(vi) :is(h1, h2) { line-height: 1.15; }
