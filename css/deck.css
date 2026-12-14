@@ -27,14 +27,14 @@ body {
 /* ── Layers ─────────────────────────────────────────────── */
 /* The bottle photos (js/shots.js): a studio backdrop that matches the photos, under the slides. */
 /* Fades out slower than in, so a backdrop arriving over it never lets the bare wall show through. */
-#shot { position: fixed; inset: 0; background: var(--studio); opacity: 0; transition: opacity 1100ms ease; }
-#shot.on { opacity: 1; transition-duration: 350ms; }
+#shot { position: fixed; inset: 0; background: var(--studio); opacity: 0; transition: opacity 280ms ease; }
+#shot.on { opacity: 1; transition-duration: 200ms; }
 .shot-frame { position: absolute; margin: 0; left: calc(50% + var(--x, 0) * 100vw); top: 50%;
   height: calc(var(--size, 0.94) * 100vh); aspect-ratio: 1122 / 1402; transform: translate(-50%, -50%);
-  transition: left 900ms var(--ease), height 900ms var(--ease); animation: shot-float 5s ease-in-out infinite alternate; }
+  transition: left 300ms var(--ease), height 300ms var(--ease); animation: shot-float 5s ease-in-out infinite alternate; }
 @keyframes shot-float { from { translate: 0 -0.5vh; } to { translate: 0 0.5vh; } }
 /* Edges fade into the backdrop so the photo has no visible border. */
-.shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: shot-in 700ms ease both;
+.shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: shot-in 240ms ease both;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%); }
 @keyframes shot-in { from { opacity: 0; } }
@@ -52,10 +52,10 @@ body {
    dissolves into the next wall and a mural into the next mural. "spray" (two hero moments) opens the
    new slide from the centre with a soft edge; "cut" is a hard cut. */
 .beat.in-fade, .beat.in-spray { z-index: 2; }
-.beat.in-fade { animation: dissolve-in 400ms cubic-bezier(0.25, 0.1, 0.25, 1) 60ms both; }
+.beat.in-fade { animation: dissolve-in 200ms cubic-bezier(0.25, 0.1, 0.25, 1) 40ms both; }
 @keyframes dissolve-in { from { opacity: 0; } }
-.beat.out-fade > :not(.bg), .beat.out-spray > :not(.bg) { animation: words-out 150ms ease-in both; }
-.beat.out-fade > .bg { animation: words-out 460ms linear both; }
+.beat.out-fade > :not(.bg), .beat.out-spray > :not(.bg) { animation: words-out 120ms ease-in both; }
+.beat.out-fade > .bg { animation: words-out 240ms linear both; }
 @keyframes words-out { to { opacity: 0; } }
 .beat.in-spray {
   -webkit-mask: radial-gradient(circle at 50% 55%, #000 58%, transparent 72%) 50% 55% / 0% 0% no-repeat;

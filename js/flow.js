@@ -18,7 +18,7 @@ const CARRY = [".head", ".sub", ".chip"];
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // A change waits at most this long for the next slide's pictures, so the glide never blends into a blank.
-const IMAGE_WAIT_MS = 320;
+const IMAGE_WAIT_MS = 120;
 const BG_URL = /url\(["']?([^"')]+)["']?\)/g;
 const decoded = new Map();
 

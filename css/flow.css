@@ -5,7 +5,7 @@
      slide     everything else on the slide: old fades out as new fades in
    On top, the yellow bar and the wordmark travel from where they were to where they land.
    Only opacity and position animate (no blur), so it stays smooth on any laptop. */
-:root { --flow-ms: 760ms; --flow-ease: cubic-bezier(0.4, 0, 0.2, 1); view-transition-name: none; }
+:root { --flow-ms: 240ms; --flow-ease: cubic-bezier(0.4, 0, 0.2, 1); view-transition-name: none; }
 :root::view-transition { pointer-events: none; }
 
 #shot { view-transition-name: shot; }
@@ -23,12 +23,12 @@
 ::view-transition-old(backdrop):only-child { animation: flow-out var(--flow-ms) var(--flow-ease) both; }
 ::view-transition-new(backdrop):only-child { animation: flow-in var(--flow-ms) var(--flow-ease) both; }
 
-/* The slide's contents: the old words are gone before the new ones are readable. */
-::view-transition-old(slide) { animation: flow-out 380ms ease-in both; }
-::view-transition-new(slide) { animation: flow-in 560ms var(--flow-ease) 140ms both; }
+/* The slide's contents: a quick swap, about a quarter of a second, so it feels like a slide change. */
+::view-transition-old(slide) { animation: flow-out 140ms ease-in both; }
+::view-transition-new(slide) { animation: flow-in 200ms var(--flow-ease) 40ms both; }
 
 /* Bar and wordmark: glide from old place to new; if only one slide has it, it fades with the slide. */
-::view-transition-old(bar):only-child, ::view-transition-old(wordmark):only-child { animation: flow-out 380ms ease-in both; }
+::view-transition-old(bar):only-child, ::view-transition-old(wordmark):only-child { animation: flow-out 140ms ease-in both; }
 ::view-transition-new(bar):only-child, ::view-transition-new(wordmark):only-child { animation: none; }
 
 @keyframes flow-out { to { opacity: 0; } }

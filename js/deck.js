@@ -12,7 +12,7 @@ import { startReview } from "./review.js";
 import { canFlow, clearParts, pairParts, preloadSlides, whenPicturesReady } from "./flow.js";
 
 // How long the outgoing slide stays in the DOM: its own transition plus a frame or two.
-const OUT_MS = { cut: 0, fade: 500, spray: 660 };
+const OUT_MS = { cut: 0, fade: 280, spray: 660 };
 const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
 const NOTES_WINDOW = "width=1200,height=760";

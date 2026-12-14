@@ -4,7 +4,7 @@
 // every slide. The label callouts (widgets.js) sit in the same frame, so they move with it.
 
 const SHOT_FOLDER = "assets/bottle";
-const FADE_MS = 700;
+const FADE_MS = 260;
 
 export function createShots(root) {
   const frame = root.querySelector(".shot-frame");
