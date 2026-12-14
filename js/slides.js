@@ -56,7 +56,7 @@ const LAYOUTS = {
       <i class="haze" aria-hidden="true"></i>
       ${WORDMARK("intro-mark")}
       ${drips([[34, 22, 1.2], [49, 32, 1.35], [63, 18, 1.5]])}
-      <p class="intro-sub">Group 4 · reclaimed drinking water</p>
+      <p class="intro-sub">Group 4 · Beatrice · Matthew · Jessy · Thomas · Brian</p>
     </div>`,
 
   tag: (b) => `${wall()}
