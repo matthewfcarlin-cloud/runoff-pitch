@@ -28,6 +28,15 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      # Browsers keep GitHub Pages files for 10 minutes, so a reload could mix old and new scripts.
+      # Tag every script and stylesheet with this commit, so each deploy loads fresh files.
+      - name: Stamp file versions
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i -E "s#(from \"\.{1,2}/[^\"?]+\.js)\"#\1?v=$v\"#g" js/*.js scan/*.js
+          sed -i -E "s#(href=\"css/[^\"?]+\.css)\"#\1?v=$v\"#g; s#(src=\"js/deck\.js)\"#\1?v=$v\"#" index.html
+          sed -i -E "s#(href=\"app\.css)\"#\1?v=$v\"#; s#(src=\"app\.js)\"#\1?v=$v\"#" scan/index.html
+          grep -c "?v=$v" index.html js/deck.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

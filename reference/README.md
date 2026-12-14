@@ -84,7 +84,7 @@ scenes are drawn as one-colour stencils (navy or teal) on cream.
 - Then/Now bus-shelter poster: one LA place, then and now, split by a sweeping line
 - TikTok and Instagram carousel: "Previously on…" the drop's history, ending on you
 - Gold-framed public fountains with a museum placard ("Water, about 4 billion years old")
-- The trust screen: scan the QR, see the day's test results in English and Spanish
+- The trust screen: scan the QR, see the day's test results in English and every language LA speaks
 - Map of where to find it
 
 ## Rules for new work

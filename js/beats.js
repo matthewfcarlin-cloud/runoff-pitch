@@ -7,7 +7,7 @@
 //   in     how the beat arrives: "swipe" (default), "cut", "spray" or "brush" (paint strokes wipe the screen; used to open a section)
 //   shot   the bottle photo to show (assets/bottle/<img>.jpg), x = sideways shift as a fraction of the
 //          screen width (0 = centre), size = its height as a fraction of the screen height
-//   deliverable  which of the prompt's required pieces the beat shows (a small tag, top left)
+//   deliverable  which of the prompt's required pieces the beat shows (listed on the checklist slide)
 //   widget motion that plays on the beat by itself, e.g. "label" for numbered callouts on the bottle
 //   spots  with widget "label": which of that photo's LABEL_SPOTS to call out, in order (default: all)
 //   extra  shown after the pitch: not timed, and the run stops before it
@@ -19,8 +19,7 @@ export const MIN_BEAT_SECONDS = 1.3;
 
 export const BEATS = [
   // ── Who we are ──────────────────────────────────────────────
-  { id: "team", kind: "tag", say: "Matthew", vo: "Hi everyone, we're Group 4:",
-    text: "GROUP 4" },
+  { id: "team", kind: "intro", say: "Matthew", vo: "Hi everyone, we're Group 4:" },
   { id: "names", kind: "names", say: "Matthew", vo: "Beatrice, Matthew, Jesse, Thomas, and Brian.",
     names: ["Beatrice", "Matthew", "Jesse", "Thomas", "Brian"] },
 
@@ -52,9 +51,9 @@ export const BEATS = [
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
     text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
     shot: { img: "front_a", x: 0.2, size: 0.98 } },
-  { id: "history", kind: "series", say: "Jesse", vo: "It holds an artwork from history, from Egyptian farmers on the Nile",
+  { id: "history", kind: "series", say: "Jesse", vo: "Each edition holds a different era, from Ice Age cave paintings",
     text: "Collect the series.", deliverable: "Label", hold: 1.2 },
-  { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos photographed in their own neighborhoods,",
+  { id: "neighbors", kind: "stage", say: "Jesse", vo: "to Angelenos on their own block,",
     text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [2, 3],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "back", kind: "stage", say: "Jesse", vo: "and the back shows where that drop has been.",
@@ -65,13 +64,13 @@ export const BEATS = [
   // ── The campaign ────────────────────────────────────────────
   { id: "poster", kind: "poster", in: "brush", say: "Thomas", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
     text: "Different generations. Same water." },
-  { id: "tiktok", kind: "social", say: "Thomas", vo: "a TikTok and an Instagram series that follow one drop through art history,",
+  { id: "tiktok", kind: "social", say: "Thomas", vo: "a TikTok that runs one bottle back through time, an Instagram series on nature's own filters,",
     deliverable: "Social ads × 2" },
   { id: "fountain", kind: "map", say: "Thomas", vo: "and gold frames around drinking fountains across LA",
     text: "Gold frames across LA.", deliverable: "Guerrilla" },
   { id: "line", kind: "wall", say: "Thomas", vo: "all carry one line:", text: "One line." },
   { id: "everydrop", kind: "spray", in: "spray", say: "Thomas", vo: "Every drop has been somewhere.", hold: 0.5,
-    text: "Every drop has been somewhere." },
+    text: "“Every drop has been somewhere.”" },
 
   // ── Trust ───────────────────────────────────────────────────
   { id: "trust", kind: "wall", in: "brush", say: "Beatrice", vo: "We know trust has to be earned, especially in communities that public agencies have let down.",
@@ -94,7 +93,7 @@ export const BEATS = [
 export const FRAME_STOPS = [
   { id: "macarthur", lat: 34.058, lon: -118.278, img: "assets/murals/fountain.jpg",
     title: "Drinking Fountain", place: "MacArthur Park, 2027", medium: "Water, about 4 billion years old",
-    reaches: "Westlake families, in English and Spanish" },
+    reaches: "Westlake families, in whatever language they speak at home" },
   { id: "union", lat: 34.056, lon: -118.236, img: "assets/frames/metro.jpg",
     title: "Station Tap", place: "Union Station, 2027", medium: "Water, recently a cloud",
     reaches: "Everyone passing through on Metro" },
@@ -106,7 +105,7 @@ export const FRAME_STOPS = [
     reaches: "Jayden, 19, South LA: films it for #FrameYourWater" },
   { id: "mariachi", lat: 34.047, lon: -118.219, img: "assets/frames/museum.jpg",
     title: "Pop-up Museum of Water", place: "Mariachi Plaza, Boyle Heights", medium: "Tasting station, today's test results",
-    reaches: "Rosa, 44, Boyle Heights: hosted by neighbors, in Spanish" },
+    reaches: "Rosa, 44, Boyle Heights: hosted by neighbors, in her own language" },
 ];
 
 // Then/Now poster pairings: each neighborhood gets people who live there.
@@ -160,10 +159,10 @@ export const LABEL_SPOTS = {
   ],
   back: [
     { x: 0.5, y: 0.27, title: "Where this drop has been", meta: "Spray paint and marker", text: "Every back tells the same drop's story." },
-    { x: 0.32, y: 0.41, title: "Rain on a T. rex", meta: "Stop 1 · 65 million years ago", text: "Where the timeline starts." },
-    { x: 0.35, y: 0.54, title: "A wave off Kanagawa", meta: "Stop 3 · 1831", text: "The wave from the cap, back in Japan." },
-    { x: 0.33, y: 0.68, title: "Today: you", meta: "Last stop", text: "Whoever is holding the bottle." },
-    { x: 0.42, y: 0.78, title: "Today's water test", meta: "Scan the QR code", text: "That day's results from the plant." },
+    { x: 0.67, y: 0.385, title: "Rain on a T. rex", meta: "Stop 1 · 65 million years ago", text: "Where the timeline starts." },
+    { x: 0.6, y: 0.545, title: "A wave off Kanagawa", meta: "Stop 3 · 1831", text: "The wave from the cap, back in Japan." },
+    { x: 0.6, y: 0.7, title: "Today: you", meta: "Last stop", text: "Whoever is holding the bottle." },
+    { x: 0.43, y: 0.785, title: "Today's water test", meta: "Scan the QR code", text: "That day's results from the plant." },
     { x: 0.5, y: 0.83, title: "Made here", meta: "Purified in LA", text: "In a 100% recycled bottle." },
   ],
 };

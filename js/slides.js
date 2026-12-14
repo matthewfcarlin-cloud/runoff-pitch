@@ -2,7 +2,7 @@
 import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
 import { checklist, esc, labelPanel, linkSheet, posterAd, seriesShelf, scanDemo, socialAds, specSheet } from "./campaign.js";
-import { arrow, ring, ticks, underline } from "./doodles.js";
+import { ring, ticks, underline } from "./doodles.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
 const sprayWords = (text, startDelay = 0.05, step = 0.07) =>
@@ -35,8 +35,6 @@ const drips = (spots) =>
 export const WORDMARK = (cls = "") => `
   <div class="wordmark ${cls}"><img src="assets/brand/wordmark.webp" alt="RUNOFF" draggable="false"></div>`;
 
-// Which of the prompt's required pieces this beat shows, as a stencilled tag.
-const deliverable = (name) => (name ? `<p class="deliverable"><b>Prompt</b>${esc(name)}</p>` : "");
 
 const stopCard = (s) => `
   <figure class="stop-card" data-stop="${s.id}">
@@ -50,6 +48,20 @@ const stopCard = (s) => `
   </figure>`;
 
 const LAYOUTS = {
+  // Opening: the name sprayed over water going round, the loop every drop is on.
+  intro: () => `${wall()}
+    <div class="intro">
+      <svg class="cycle" viewBox="0 0 400 400" aria-hidden="true">
+        <path id="cycle-loop" d="M200.0,40.0 A160,160 0 1 1 199.7,40.0" fill="none"/>
+        <path class="arc" pathLength="1" d="M49.6,145.3 A160,160 0 0 1 338.6,120.0"/><path class="flow" d="M49.6,145.3 A160,160 0 0 1 338.6,120.0"/><path class="arc" pathLength="1" d="M350.4,254.7 A160,160 0 0 1 61.4,280.0"/><path class="flow" d="M350.4,254.7 A160,160 0 0 1 61.4,280.0"/>
+        <path class="tip" d="M319.5,131.0 L353.6,146.0 L357.6,109.0 Z"/><path class="tip" d="M80.5,269.0 L46.4,254.0 L42.4,291.0 Z"/>
+        <path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-0.0s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-1.4s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-2.8s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-4.2s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path><path class="drop" d="M0,-11 C6,-3 7,2 0,7 C-7,2 -6,-3 0,-11Z"><animateMotion dur="7s" begin="-5.6s" repeatCount="indefinite"><mpath href="#cycle-loop"/></animateMotion></path>
+      </svg>
+      ${WORDMARK("intro-mark")}
+      ${drips([[34, 22, 1.2], [49, 32, 1.35], [63, 18, 1.5]])}
+      <p class="intro-sub">Group 4 · reclaimed drinking water</p>
+    </div>`,
+
   tag: (b) => `${wall()}
     <div class="center">
       <p class="stencil big">${sprayWords(b.text, 0.05, 0.12)}</p>
@@ -69,8 +81,7 @@ const LAYOUTS = {
 
   photo: (b) => `${mural(b.img)}${chip(b.tag)}`,
 
-  // Without callouts, an arrow points from the words to the bottle; with them, the callouts lead the eye.
-  stage: (b) => `${b.text ? `<div class="left narrow${b.widget === "label" ? " up" : ""}">${headline(b.text)}${b.widget ? "" : arrow()}</div>` : ""}${b.widget === "label" ? labelPanel(b) : ""}`,
+  stage: (b) => `${b.text ? `<div class="left narrow${b.widget === "label" ? " up" : ""}">${headline(b.text)}</div>` : ""}${b.widget === "label" ? labelPanel(b) : ""}`,
 
   wordmark: () => `<div class="left wm">${WORDMARK()}</div>`,
 
@@ -94,7 +105,7 @@ const LAYOUTS = {
   spray: (b) => `${wall()}<div class="center"><p class="stencil huge">${sprayWords(b.text, 0.05, 0.1)}</p></div>`,
 
   qr: (b) => `<div class="bg" style="background:var(--studio)"></div>
-    <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and Spanish.</p>
+    <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and every language LA speaks.</p>
 </div>
     ${scanDemo()}`,
 
@@ -116,7 +127,6 @@ export function renderBeat(beat) {
   el.className = `beat k-${beat.kind}`;
   el.dataset.id = beat.id;
   const layout = LAYOUTS[beat.kind];
-  el.innerHTML = (layout ? layout(beat) : `${wall()}<div class="left">${headline(beat.text ?? beat.id)}</div>`)
-    + deliverable(beat.deliverable);
+  el.innerHTML = layout ? layout(beat) : `${wall()}<div class="left">${headline(beat.text ?? beat.id)}</div>`;
   return el;
 }
