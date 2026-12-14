@@ -16,7 +16,7 @@
 /* List items settle in one after another. */
 .ax li, .ax figure, .ax article, .ax aside { animation: fade-up 520ms var(--ease) both; animation-delay: calc(0.4s + var(--i, 0) * 90ms); }
 
-/* Marker-style numbers, shared by the contents, the reasons and the trust commitments. */
+/* Marker-style numbers, shared by the reasons, the museum notes and the trust commitments. */
 .ax .n { font: 400 clamp(20px, 2vw, 40px)/1 var(--hand); font-style: normal; color: var(--teal); }
 .ax-num { list-style: none; margin: 3.4vh 0 0; padding: 0; display: grid; gap: 2vh; }
 .ax-num li { display: grid; grid-template-columns: clamp(26px, 2.6vw, 50px) 1fr; align-items: baseline; }
@@ -24,21 +24,6 @@
 .ax-num p { margin: 0.5vh 0 0; font: 500 clamp(13px, 1.08vw, 21px)/1.4 var(--ui); color: var(--ink); }
 .ax-num.tight { gap: 1.5vh; margin-top: 3vh; }
 .ax-num.tight p { margin-top: 0.3vh; }
-
-/* ── Contents: each section links to its slide ─────────────── */
-.k-ax-contents .ax { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 5vw; align-items: center; }
-.k-ax-contents .ax .head h2 { font-size: clamp(30px, 4.4vw, 90px); }
-.ax-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6vh; }
-.ax-toc a { display: grid; grid-template-columns: clamp(26px, 2.6vw, 50px) 1fr auto; column-gap: 1vw; align-items: baseline;
-  padding: 1.3vh 1.2vw 1.3vh 0.8vw; border-radius: 6px; color: inherit; text-decoration: none; border-top: 2px solid rgb(21 59 89 / 0.15);
-  transition: background 160ms; }
-.ax-toc a:hover, .ax-toc a:focus-visible { background: rgb(243 239 229 / 0.85); outline: none; }
-.ax-toc .n { grid-row: span 2; }
-.ax-toc b { font: 800 clamp(15px, 1.4vw, 28px)/1.2 var(--ui); color: var(--navy); }
-.ax-toc span { grid-column: 2; font: 500 clamp(12px, 1.02vw, 20px)/1.35 var(--ui); color: var(--ink); }
-.ax-toc em { grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 400 clamp(13px, 1.15vw, 22px)/1 var(--hand); font-style: normal;
-  color: var(--navy); background: var(--sun); padding: 0.45em 0.7em; border-radius: 3px; rotate: -2deg; }
-.ax-toc li:last-child a { border-top-style: dashed; }
 
 /* ── 1 · Why RUNOFF: three reasons, and the question everyone asks ── */
 .k-ax-why .ax { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 4.5vw; align-items: center; }
@@ -200,10 +185,7 @@
   .ax .head .doodle.underline { width: 60vw; }
   .ax-sub { font-size: 15px; }
   .ax-num b { font-size: 16px; }
-  .ax-num p, .ax-toc span, .ax-points li, .ax-people dd, .ax-names p, .ax-timeline p { font-size: 14px; }
-  .ax-toc a { grid-template-columns: 9vw 1fr auto; padding: 1.4vh 2vw; }
-  .ax-toc b { font-size: 16px; }
-  .ax-toc em { font-size: 13px; }
+  .ax-num p, .ax-points li, .ax-people dd, .ax-names p, .ax-timeline p { font-size: 14px; }
   .ax-qa { padding: 3vh 5vw; border-left-width: 2vw; rotate: 0deg; }
   .ax-qa .q { font-size: 24px; }
   .ax-qa p { font-size: 15px; }

@@ -7,18 +7,6 @@
 //   text     the headline; sub = the line under it
 
 export const APPENDIX_BEATS = [
-  { id: "ax-contents", kind: "ax-contents", extra: true, section: "After the pitch",
-    text: "The rest of the story.", sub: "What one minute couldn't fit. Tap a section to jump to it.",
-    contents: [
-      ["Why RUNOFF", "The name, and the ones we passed on.", "ax-why"],
-      ["Who it's for", "Rosa in Boyle Heights, Ethan in Silver Lake, Jayden in South LA.", "ax-people"],
-      ["Every piece, up close", "Title, label, poster, TikTok, Instagram and the gold frames.", "ax-title"],
-      ["Building trust", "Local hosts, daily test results, open plant tours, seven languages.", "ax-trust"],
-      ["The rollout", "From World Water Day 2027 to Pure Water in 2032.", "ax-rollout"],
-      ["The bottle", "Specs and every angle.", "spec"],
-      ["Take it with you", "QR codes for the whole pitch and the bottle app.", "links"],
-    ] },
-
   // ── 1 · The name ────────────────────────────────────────────
   { id: "ax-why", kind: "ax-why", extra: true, section: "1 · The name", text: "Why RUNOFF",
     sub: "The prompt offered Nasty Water, Sewer Water, Mud Water, or a name of our own. We made our own.",

@@ -115,7 +115,6 @@ function wireInput() {
   });
 
   stageEl.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;    // a link on a slide (the appendix contents) jumps instead of stepping
     go(e.clientX < window.innerWidth / 3 ? -1 : 1);
   });
 

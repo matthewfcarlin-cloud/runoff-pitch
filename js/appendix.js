@@ -1,7 +1,7 @@
 // Layouts for the appendix slides (words in js/appendix-words.js, styles in css/appendix.css).
 // Each slide is a small page: a yellow "Appendix" tag, a headline, and one focal piece. Nothing here
-// is clicked except the contents slide's links; widgets.js plays the reused poster on its own.
-import { BEATS, FRAME_STOPS, IG_SLIDES, MURALS, POSTER_PAIRS, TIKTOK_SHOTS } from "./beats.js";
+// is clicked; widgets.js plays the reused poster on its own.
+import { FRAME_STOPS, IG_SLIDES, MURALS, POSTER_PAIRS, TIKTOK_SHOTS } from "./beats.js";
 import { esc, posterAd } from "./campaign.js";
 import { underline } from "./doodles.js";
 
@@ -9,9 +9,6 @@ const WORDMARK_SRC = "assets/brand/wordmark.webp";
 
 const wall = () => `<div class="bg wall" style="background-image:url(${MURALS.wall})"></div>`;
 const studio = () => `<div class="bg" style="background:var(--studio)"></div>`;
-
-// The slide number a beat lands on, for the contents links ("#27").
-const slideOf = (id) => BEATS.findIndex((b) => b.id === id) + 1;
 
 const sprayWords = (text) =>
   esc(text).split(" ").map((w, i) => `<span class="w" style="--d:${(0.05 + i * 0.06).toFixed(2)}s">${w}</span>`).join(" ");
@@ -31,14 +28,6 @@ const numbered = (items, cls) => `
   </ol>`;
 
 export const APPENDIX_LAYOUTS = {
-  "ax-contents": (b) => page(b, `
-    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}</div>
-    <ol class="ax-toc">${b.contents.map(([title, text, id], i) => {
-      const n = slideOf(id);
-      return `<li style="--i:${i}"><a href="#${n}"><i class="n">${i < 6 ? i + 1 : "→"}</i>
-        <b>${esc(title)}</b><span>${esc(text)}</span><em>Slide ${n}</em></a></li>`;
-    }).join("")}</ol>`),
-
   "ax-why": (b) => page(b, `
     <div class="ax-lead">${headline(b.text)}${sub(b.sub)}${numbered(b.reasons, "ax-num")}</div>
     <aside class="ax-qa"><p class="q">“${esc(b.question)}”</p><p>${esc(b.answer)}</p></aside>`),
