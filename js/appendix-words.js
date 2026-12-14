@@ -12,7 +12,7 @@ export const APPENDIX_BEATS = [
     sub: "The prompt offered Nasty Water, Sewer Water, Mud Water, or a name of our own. We made our own.",
     reasons: [
       ["It names the journey, not the toilet.", "Runoff is water that ran off something and kept going: a T. rex, the Nile, the LA River, and now you."],
-      ["It's short, and it sounds like LA.", "One word, tagged like graffiti. It looks at home on a wall, a bus shelter and a bottle, and it sets up our close: \"All water is runoff. Ours is clean.\""],
+      ["It's short, and it sounds like LA.", "One word, tagged like graffiti. It looks at home on a wall, a bus shelter and a bottle, and it sets up our close: \"RUNOFF, you're part of the history.\""],
       ["It starts the conversation we want.", "People raise an eyebrow, and every bottle answers it the same way: here's where this drop has been, and here's today's test."],
     ],
     question: "Isn't runoff dirty?",

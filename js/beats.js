@@ -21,41 +21,41 @@ export const MIN_BEAT_SECONDS = 1.3;
 
 export const BEATS = [
   // ── Who we are ──────────────────────────────────────────────
-  { id: "team", kind: "intro", say: "Matthew", vo: "Hi everyone, we're Group 4:" },
-  { id: "names", kind: "names", say: "Matthew", vo: "Beatrice, Matthew, Jessy, Thomas, and Brian.",
+  { id: "team", kind: "intro", say: "Beatrice", vo: "Hi everyone, we're Group 4:" },
+  { id: "names", kind: "names", say: "Beatrice", vo: "Beatrice, Matthew, Jessy, Thomas, and Brian.",
     names: ["Beatrice", "Matthew", "Jessy", "Thomas", "Brian"] },
 
   // ── Water has been everywhere ───────────────────────────────
-  { id: "oldest", kind: "wall", say: "Matthew", vo: "Water is the oldest thing we share.",
+  { id: "oldest", kind: "wall", say: "Beatrice", vo: "Water is the oldest thing we share.",
     text: "Water is the oldest thing we share." },
-  { id: "trex", kind: "mural", img: "trex", say: "Matthew", vo: "The same water has moved through dinosaurs,",
+  { id: "trex", kind: "mural", img: "trex", say: "Beatrice", vo: "The same water has moved through dinosaurs,",
     tag: "65 million years ago" },
-  { id: "nile", kind: "mural", img: "nile", say: "Matthew", vo: "ancient cities,",
+  { id: "nile", kind: "mural", img: "nile", say: "Beatrice", vo: "ancient cities,",
     tag: "1450 BC" },
-  { id: "la1930", kind: "mural", img: "la1930", say: "Matthew", vo: "and every generation of Angelenos,",
+  { id: "la1930", kind: "mural", img: "la1930", say: "Beatrice", vo: "and every generation of Angelenos,",
     tag: "LA River, 1931" },
-  { id: "today", kind: "mural", img: "today", still: true, say: "Matthew", vo: "and it's still here.",
+  { id: "today", kind: "mural", img: "today", still: true, say: "Beatrice", vo: "and it's still here.",
     tag: "Today" },
 
   // ── The wall becomes the bottle ─────────────────────────────
-  { id: "wrap", kind: "stage", in: "cut", say: "Jessy", vo: "That's the idea behind RUNOFF,", hold: 0.4,
+  { id: "wrap", kind: "stage", in: "cut", say: "Matthew", vo: "That's the idea behind RUNOFF,", hold: 0.4,
     shot: { img: "front_a", x: 0, size: 0.96 } },
-  { id: "name", kind: "wordmark", say: "Jessy", vo: "our reclaimed drinking water,", deliverable: "Title treatment",
+  { id: "name", kind: "wordmark", say: "Matthew", vo: "our reclaimed drinking water", deliverable: "Title treatment",
     shot: { img: "threequarter", x: 0.24, size: 0.94 } },
-  { id: "chapter", kind: "stage", say: "Jessy", vo: "and the newest chapter in water's story.",
+  { id: "chapter", kind: "stage", say: "Matthew", vo: "and the newest chapter in water's story.",
     text: "The newest chapter.",
     shot: { img: "cap", x: 0.25, size: 0.92 } },
 
   // ── The bottle ──────────────────────────────────────────────
-  { id: "museum", kind: "stage", say: "Jessy", vo: "Our campaign borrows from museum design.",
-    text: "A museum you can drink.",
+  { id: "museum", kind: "stage", say: "Matthew", vo: "We tell it the way LA tells its own stories: in spray paint, on its walls.",
+    text: "LA tells its stories on walls.",
     shot: { img: "front_a", x: 0.2, size: 0.94 } },
-  { id: "frame", kind: "stage", say: "Jessy", vo: "Every bottle works like a small gallery frame.",
-    text: "Every bottle is a frame.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
+  { id: "frame", kind: "stage", say: "Matthew", vo: "Every bottle is a piece of street art.",
+    text: "Every bottle is street art.", deliverable: "Label", widget: "label", spots: [4, 0, 5],
     shot: { img: "front_a", x: 0.2, size: 0.98 } },
-  { id: "history", kind: "series", say: "Jessy", vo: "Each edition holds a different era, from Ice Age cave paintings",
+  { id: "history", kind: "series", say: "Jessy", vo: "It holds an artwork from history,",
     text: "Collect the series.", deliverable: "Label", hold: 1.2 },
-  { id: "neighbors", kind: "stage", say: "Jessy", vo: "to Angelenos on their own block,",
+  { id: "neighbors", kind: "stage", say: "Jessy", vo: "from Egyptian farmers on the Nile to Angelenos photographed in their own neighborhoods,",
     text: "From the Nile to your block.", deliverable: "Label", widget: "label", spots: [2, 3],
     shot: { img: "front_b", x: 0.2, size: 0.98 } },
   { id: "back", kind: "stage", say: "Jessy", vo: "and the back shows where that drop has been.",
@@ -64,27 +64,27 @@ export const BEATS = [
     shot: { img: "back", x: 0.2, size: 0.98 } },
 
   // ── The campaign ────────────────────────────────────────────
-  { id: "poster", kind: "poster", say: "Thomas", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
+  { id: "poster", kind: "poster", say: "Brian", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
     text: "Different generations. Same water." },
-  { id: "tiktok", kind: "social", say: "Thomas", vo: "a TikTok that runs one bottle back through time, an Instagram series on nature's own filters,",
+  { id: "tiktok", kind: "social", say: "Brian", vo: "a TikTok that follows one drop through art history,",
     deliverable: "Social ads × 2" },
-  { id: "fountain", kind: "map", say: "Thomas", vo: "and gold frames around drinking fountains across LA",
+  { id: "fountain", kind: "map", say: "Brian", vo: "and gold frames around drinking fountains across LA",
     text: "Gold frames across LA.", deliverable: "Guerrilla" },
-  { id: "line", kind: "wall", say: "Thomas", vo: "all carry one line:", text: "One line." },
-  { id: "everydrop", kind: "spray", in: "spray", say: "Thomas", vo: "Every drop has been somewhere.", hold: 0.5,
+  { id: "line", kind: "wall", say: "Brian", vo: "all carry one line:", text: "One line." },
+  { id: "everydrop", kind: "spray", in: "spray", say: "Brian", vo: "every drop has been somewhere.", hold: 0.5,
     text: "“Every drop has been somewhere.”" },
 
   // ── Trust ───────────────────────────────────────────────────
-  { id: "trust", kind: "wall", say: "Beatrice", vo: "We know trust has to be earned, especially in communities that public agencies have let down.",
+  { id: "trust", kind: "wall", say: "Thomas", vo: "We know trust has to be earned, especially in communities that public agencies have let down.",
     text: "Trust is earned." },
-  { id: "tests", kind: "qr", say: "Beatrice", vo: "So every bottle links to live test results,",
+  { id: "tests", kind: "qr", say: "Thomas", vo: "So every bottle links to live test results,",
     text: "Scan it. See today's test.", deliverable: "Trust" },
-  { id: "popup", kind: "mural", img: "la1930", say: "Beatrice", vo: "and local leaders host our pop-up Museum of Water.",
+  { id: "popup", kind: "mural", img: "la1930", say: "Thomas", vo: "and local leaders host our pop-up Museum of Water.",
     text: "Pop-up Museum of Water", sub: "Hosted by neighbors, not agencies." },
 
   // ── Close ───────────────────────────────────────────────────
-  { id: "close", kind: "close", in: "spray", say: "Brian", vo: "RUNOFF. All water is runoff. Ours is clean.", hold: 0.8,
-    text: "All water is runoff. Ours is clean." },
+  { id: "close", kind: "close", in: "spray", say: "All", vo: "RUNOFF, you're part of the history.", hold: 0.8,
+    text: "You're part of the history." },
 
   // ── After the pitch: not timed, the run stops before it ─────
   ...APPENDIX_BEATS,                                      // js/appendix-words.js: sections 1 to 5
