@@ -31,10 +31,42 @@ const numbered = (items, cls) => `
 const adsQr = `<figure class="ax-qr"><img src="assets/brand/ads-qr.svg" alt="QR code: watch the ads in the RUNOFF app">
   <figcaption>Scan to watch both ads in the app</figcaption></figure>`;
 
+// The loop the name is about: stops round a circle, arrows from each to the next, the bottle in the middle.
+const LOOP_RADIUS = 40;          // % of the figure, to the centre of each stop
+const ARC_GAP_DEG = 17;          // keeps each arrow clear of the labels at both ends
+function waterLoop(stops, hub) {
+  const step = 360 / stops.length;
+  const at = (deg, r = LOOP_RADIUS) => {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    return [50 + r * Math.cos(rad), 50 + r * Math.sin(rad)];
+  };
+  const arcs = stops.map((_, i) => {
+    const [x1, y1] = at(i * step + ARC_GAP_DEG);
+    const [x2, y2] = at((i + 1) * step - ARC_GAP_DEG);
+    return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)} A${LOOP_RADIUS} ${LOOP_RADIUS} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" marker-end="url(#loop-arrow)"/>`;
+  }).join("");
+  const labels = stops.map((text, i) => {
+    const [x, y] = at(i * step);
+    return `<li style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><i>${i + 1}</i>${esc(text)}</li>`;
+  }).join("");
+  return `
+    <figure class="ax-loop">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 1 L9 5 L0 9 z"/></marker></defs>${arcs}</svg>
+      <div class="hub"><img src="assets/bottle/front_a.jpg" alt="A RUNOFF bottle"><p>${esc(hub)}</p></div>
+      <ol>${labels}</ol>
+    </figure>`;
+}
+
 export const APPENDIX_LAYOUTS = {
   "ax-why": (b) => page(b, `
-    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}${numbered(b.reasons, "ax-num")}</div>
-    <aside class="ax-qa"><p class="q">“${esc(b.question)}”</p><p>${esc(b.answer)}</p></aside>`),
+    <div class="ax-lead">${headline(b.text)}${sub(b.sub)}
+      <div class="ax-means">${b.meanings.map(([title, text], i) => `
+        <article style="--i:${i}"><b>${esc(title)}</b><p>${esc(text)}</p></article>`).join("")}</div>
+      <aside class="ax-qa"><p class="q">“${esc(b.question)}”</p><p>${esc(b.answer)}</p></aside>
+    </div>
+    ${waterLoop(b.loop, b.hub)}`),
 
   "ax-names": (b) => page(b, `
     ${headline(b.text)}

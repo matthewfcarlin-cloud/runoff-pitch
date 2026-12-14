@@ -25,12 +25,30 @@
 .ax-num.tight { gap: 1.5vh; margin-top: 3vh; }
 .ax-num.tight p { margin-top: 0.3vh; }
 
-/* ── 1 · Why RUNOFF: three reasons, and the question everyone asks ── */
-.k-ax-why .ax { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 4.5vw; align-items: center; }
-.ax-qa { padding: 4.4vh 2.4vw 4.8vh; background: var(--navy); border-left: 0.6vw solid var(--sun); color: var(--cream); rotate: 1.2deg;
+/* ── 1 · Why RUNOFF: the two meanings, the question everyone asks, and the loop the water travels ── */
+.k-ax-why .ax { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 4vw; align-items: center; }
+.ax-means { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4vw; margin-top: 3.4vh; }
+.ax-means article { padding: 2.2vh 1.2vw 2.4vh; background: var(--cream); border-top: 0.5vh solid var(--teal);
+  box-shadow: 0 10px 22px -8px rgb(40 30 20 / 0.4); }
+.ax-means article + article { border-top-color: var(--sun); }
+.ax-means b { display: block; font: 400 clamp(17px, 1.6vw, 32px)/1.1 var(--hand); color: var(--navy); }
+.ax-means p { margin: 1vh 0 0; font: 500 clamp(12px, 1.02vw, 20px)/1.4 var(--ui); color: var(--ink); }
+.ax-qa { margin-top: 3vh; padding: 2.4vh 1.6vw 2.6vh; background: var(--navy); border-left: 0.6vw solid var(--sun); color: var(--cream);
   box-shadow: 0 16px 32px rgb(0 0 0 / 0.25); }
-.ax-qa .q { margin: 0 0 2.2vh; font: 400 clamp(22px, 2.4vw, 48px)/1.1 var(--hand); color: var(--sun); }
-.ax-qa p { margin: 0; font: 500 clamp(14px, 1.22vw, 24px)/1.45 var(--ui); }
+.ax-qa .q { margin: 0 0 1vh; font: 400 clamp(18px, 1.8vw, 36px)/1.1 var(--hand); color: var(--sun); }
+.ax-qa p { margin: 0; font: 500 clamp(12px, 1.05vw, 21px)/1.4 var(--ui); }
+
+.ax-loop { position: relative; width: min(100%, 68vh); aspect-ratio: 1; margin: 0 auto; }
+.ax-loop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ax-loop svg path { fill: none; stroke: var(--teal); stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 2.2 1.6; }
+.ax-loop marker path { fill: var(--teal); stroke: none; }
+.ax-loop .hub { position: absolute; left: 50%; top: 50%; width: 38%; translate: -50% -50%; display: grid; justify-items: center; gap: 1vh; text-align: center; }
+.ax-loop .hub img { width: 62%; border-radius: 1vh; box-shadow: 0 12px 26px -10px rgb(0 0 0 / 0.45); }
+.ax-loop .hub p { margin: 0; font: 400 clamp(12px, 1.05vw, 20px)/1.2 var(--hand); color: var(--navy); }
+.ax-loop ol { list-style: none; margin: 0; padding: 0; }
+.ax-loop li { position: absolute; translate: -50% -50%; width: 9.5vw; padding: 0.9vh 0.7vw; border-radius: 1vh; background: var(--cream);
+  text-align: center; font: 800 clamp(11px, 0.95vw, 18px)/1.2 var(--ui); color: var(--navy); box-shadow: 0 6px 14px -6px rgb(40 30 20 / 0.45); }
+.ax-loop li i { display: block; font: 400 clamp(13px, 1.1vw, 22px)/1 var(--hand); font-style: normal; color: var(--teal); }
 
 /* ── 1 · The names we passed on: crossed out one by one, then the keeper ── */
 .k-ax-names .ax { align-content: center; gap: 5vh; }
@@ -186,7 +204,11 @@
   .ax-sub { font-size: 15px; }
   .ax-num b { font-size: 16px; }
   .ax-num p, .ax-points li, .ax-people dd, .ax-names p, .ax-timeline p { font-size: 14px; }
-  .ax-qa { padding: 3vh 5vw; border-left-width: 2vw; rotate: 0deg; }
+  .ax-qa { padding: 3vh 5vw; border-left-width: 2vw; }
+  .k-ax-why .ax { grid-template-columns: 1fr; }
+  .ax-means { grid-template-columns: 1fr; gap: 2vh; }
+  .ax-loop { width: min(100%, 90vw); }
+  .ax-loop li { width: 26vw; }
   .ax-qa .q { font-size: 24px; }
   .ax-qa p { font-size: 15px; }
   .ax-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vw; }

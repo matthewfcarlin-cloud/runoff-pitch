@@ -9,14 +9,15 @@
 export const APPENDIX_BEATS = [
   // ── 1 · The name ────────────────────────────────────────────
   { id: "ax-why", kind: "ax-why", extra: true, section: "1 · The name", text: "Why RUNOFF",
-    sub: "The prompt offered Nasty Water, Sewer Water, Mud Water, or a name of our own. We made our own.",
-    reasons: [
-      ["It names the journey, not the toilet.", "Runoff is water that ran off something and kept going: a T. rex, the Nile, the LA River, and now you."],
-      ["It's short, and it sounds like LA.", "One word, tagged like graffiti. It looks at home on a wall, a bus shelter and a bottle, and it sets up our close: \"RUNOFF, you're part of the history.\""],
-      ["It starts the conversation we want.", "People raise an eyebrow, and every bottle answers it the same way: here's where this drop has been, and here's today's test."],
+    sub: "Runoff is water that hits something and keeps moving. That's the whole idea: one word for water that never stops, and for the art it's painted in.",
+    meanings: [
+      ["On the street", "Rain runs off roofs and sidewalks, into the LA River and out to sea. It's the water nobody thinks about, and it's been moving since the first rain."],
+      ["On the wall", "In paint, a run is paint that keeps moving after it lands. Our wordmark drips on purpose. Every bottle is street art, so the name is too."],
     ],
+    loop: ["Rain falls", "Runs off the streets", "Down the LA River", "Through every tap and drain", "Cleaned at the plant", "Back in your hand"],
+    hub: "Same water, round again. 4\u00a0billion years and counting.",
     question: "Isn't runoff dirty?",
-    answer: "That's the reaction we turn around. RUNOFF is purified recycled water, and every bottle links to that day's test results from the plant. The answer is never \"trust us\". It's \"scan it and see.\"" },
+    answer: "That's the reaction we turn around. Every bottle links to that day's test from the plant. Not \"trust us\": scan it and see." },
 
   { id: "ax-names", kind: "ax-names", extra: true, section: "1 · The name", text: "The names we passed on",
     names: [
