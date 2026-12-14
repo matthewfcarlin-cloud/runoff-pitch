@@ -49,11 +49,10 @@ const tiktok = () => `
 const instagram = () => `
   <figure class="device insta">
     <div class="screen">
-      <p class="ig-top"><b>drinkrunoff</b> · The Collection</p>
+      <p class="ig-top"><b>drinkrunoff</b> · Nature did it first</p>
       <div class="ig-track">${IG_SLIDES.map((s) => `
         <div class="ig-slide">
           <div class="ig-img" style="background-image:url(${s.img})"></div>
-          <div class="ig-label"><b>${esc(s.collection)}</b><span>${esc(s.label)}</span></div>
         </div>`).join("")}</div>
       <div class="ig-dots">${IG_SLIDES.map(() => "<i></i>").join("")}</div>
     </div>
@@ -110,3 +109,15 @@ export const seriesShelf = () => `
       <em class="era-tick"></em><b>${esc(e.year)}</b><span>${esc(e.name)}</span><i>${esc(e.style)}</i>
     </li>`).join("")}
   </ol>`;
+
+// Appendix: QR codes to take the deck and the bottle app home.
+export const linkSheet = (b) => `
+  <div class="links">
+    <h2 class="links-head">${esc(b.text)}</h2>
+    <div class="links-row">
+      <figure class="link-card big"><img src="assets/brand/deck-qr.svg" alt="QR code for the RUNOFF pitch">
+        <figcaption><b>The whole pitch</b><span>matthewfcarlin-cloud.github.io/runoff-pitch</span></figcaption></figure>
+      <figure class="link-card"><img src="assets/brand/scan-qr.svg" alt="QR code for the RUNOFF bottle app">
+        <figcaption><b>The bottle app</b><span>What you get when you scan a bottle</span></figcaption></figure>
+    </div>
+  </div>`;

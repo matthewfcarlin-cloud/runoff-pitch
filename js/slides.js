@@ -1,7 +1,7 @@
 // Draws one beat as a DOM layer. Every layout is a small function of the beat's data.
 import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
-import { checklist, esc, labelPanel, posterAd, seriesShelf, socialAds, specSheet, testScreen } from "./campaign.js";
+import { checklist, esc, labelPanel, linkSheet, posterAd, seriesShelf, socialAds, specSheet, testScreen } from "./campaign.js";
 import { arrow, ring, ticks, underline } from "./doodles.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
@@ -104,6 +104,7 @@ const LAYOUTS = {
     <div class="series-head">${headline(b.text)}<p class="sub">One drop, eight eras. A new edition every season.</p></div>${seriesShelf()}`,
 
   spec: (b) => `<div class="bg" style="background:var(--studio)"></div>${specSheet(b)}`,
+  links: (b) => `<div class="bg" style="background:var(--studio)"></div>${linkSheet(b)}`,
 
   close: (b) => `${wall()}
     <div class="center col">${WORDMARK("big")}<p class="tagline">${sprayWords(b.text, 0.9, 0.08)}</p></div>

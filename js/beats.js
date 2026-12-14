@@ -88,6 +88,7 @@ export const BEATS = [
   // ── After the pitch: not timed, the run stops before it ─────
   { id: "checklist", kind: "checklist", extra: true, text: "Everything the prompt asks for." },
   { id: "spec", kind: "spec", extra: true, text: "Appendix: the bottle." },
+  { id: "links", kind: "links", extra: true, text: "Take the whole thing with you." },
 ];
 
 // The guerrilla stops on the "fountain" beat's map. lat/lon place the pin; reaches = who that stop is for.
@@ -119,23 +120,17 @@ export const POSTER_PAIRS = [
     now: "assets/murals/fountain.jpg", nowCaption: "MacArthur Park fountain, today" },
 ];
 
-// TikTok: one drop through art history, one caption per shot.
+// TikTok: frames from the team's video, one bottle travelling back through time.
 export const TIKTOK_SHOTS = [
-  { img: "assets/murals/trex.jpg", caption: "65 million years ago: a T. rex drinks" },
-  { img: "assets/murals/nile.jpg", caption: "1450 BC: farmers lift it from the Nile" },
-  { img: "assets/social/wave.jpg", caption: "1831: a wave off Kanagawa" },
-  { img: "assets/murals/la1930.jpg", caption: "1931: the LA River" },
-  { img: "assets/frames/splash.jpg", caption: "Today: Leimert Park" },
+  { img: "assets/tiktok/tt1.jpg", caption: "Tonight: LA" },
+  { img: "assets/tiktok/tt2.jpg", caption: "1950s: down the boulevard" },
+  { img: "assets/tiktok/tt3.jpg", caption: "1849: panning for gold" },
+  { img: "assets/tiktok/tt4.jpg", caption: "65 million years ago" },
+  { img: "assets/tiktok/tt5.jpg", caption: "Before all of it: the first rain" },
 ];
 
-// Instagram carousel "The Collection": five museum wall labels.
-export const IG_SLIDES = [
-  { img: "assets/murals/trex.jpg", collection: "The Natural World", label: "Rain on a T. rex, 65 million years ago" },
-  { img: "assets/murals/nile.jpg", collection: "The Civilizations", label: "Shadoof farmers on the Nile, c. 1450 BC" },
-  { img: "assets/social/wave.jpg", collection: "The Masters", label: "A wave off Kanagawa, after Hokusai, 1831" },
-  { img: "assets/murals/la1930.jpg", collection: "The People", label: "The LA River, 1931" },
-  { img: "assets/frames/splash.jpg", collection: "The Next Chapter", label: "The oldest thing we share. Cleaned for the next chapter." },
-];
+// Instagram carousel: the team's five-page Canva post (the text is in the art).
+export const IG_SLIDES = [1, 2, 3, 4, 5].map((n) => ({ img: `assets/instagram/ig${n}.jpg` }));
 
 // The trust screen. SAMPLE values for the pitch: the real screen shows each day's plant results.
 export const TEST_RESULTS = [
