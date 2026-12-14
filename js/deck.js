@@ -9,6 +9,7 @@ import { renderBeat } from "./slides.js";
 import { createShots } from "./shots.js";
 import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
+import { canFlow, pairParts, preloadSlides, whenPicturesReady } from "./flow.js";
 
 // How long the outgoing slide stays in the DOM: its own transition plus a frame or two.
 const OUT_MS = { cut: 0, fade: 500, spray: 660 };
@@ -43,10 +44,40 @@ function showCaption(beat) {
   captionEl.append(who, document.createTextNode(beat.vo ?? ""));
 }
 
+// Shared parts glide into place and the rest cross-fades (js/flow.js). If steps come faster than the
+// glide, the running one jumps to its end and the next starts from there, so slides never pile up.
+let flowing = null;
+
+function flowTo(incoming, beat) {
+  currentEl = incoming;
+  whenPicturesReady(incoming).then(() => {
+    if (currentEl !== incoming) return;            // a newer step came in while this one waited
+    flowing?.skipTransition();
+    pairParts(stageEl.firstElementChild, incoming);
+    flowing = document.startViewTransition(() => {
+      if (currentEl !== incoming) return;
+      stageEl.replaceChildren(incoming);
+      shots.show(beat.shot);
+    });
+  });
+}
+
 function show(next, direction) {
   index = next;
   const beat = BEATS[index];
   const incoming = renderBeat(beat);
+  if (currentEl && canFlow() && document.visibilityState === "visible") flowTo(incoming, beat);
+  else dissolveTo(incoming, beat, direction);
+  showCaption(beat);
+  beatStart = performance.now();
+  pausedAt = 0;
+  history.replaceState(null, "", `${location.search}#${index + 1}`);
+  document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
+  channel?.postMessage({ type: "at", index });
+}
+
+// Without View Transitions: one quiet dissolve (or the beat's own "spray" / "cut").
+function dissolveTo(incoming, beat, direction) {
   // Stepping back always dissolves; forward uses the beat's own entrance (fade unless it says spray or cut).
   const style = direction < 0 ? "fade" : (beat.in in OUT_MS ? beat.in : "fade");
   incoming.classList.add(`in-${style}`);
@@ -62,14 +93,7 @@ function show(next, direction) {
   }
   stageEl.append(incoming);
   currentEl = incoming;
-
   shots.show(beat.shot);
-  showCaption(beat);
-  beatStart = performance.now();
-  pausedAt = 0;
-  history.replaceState(null, "", `${location.search}#${index + 1}`);
-  document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
-  channel?.postMessage({ type: "at", index });
 }
 
 function openNotes() {
@@ -175,6 +199,7 @@ async function boot() {
   await document.fonts.ready;
   show(index, 1);
   document.body.classList.add("ready");
+  preloadSlides(BEATS.map(renderBeat));
   if (IS_EMBED) return;
   setTimeout(() => document.body.classList.add("hint-gone"), HINT_MS);
   startReview();

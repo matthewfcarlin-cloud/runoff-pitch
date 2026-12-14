@@ -4,7 +4,8 @@
 //   vo     what the speaker says during this beat; the beat lasts as long as these words take
 //   say    who says it (shown in the rehearsal captions and the review bar)
 //   hold   extra seconds to stay after the words, or a fixed length when there are no words
-//   in     how the beat arrives: a quick dissolve (default), "spray" (soft reveal from the centre, for hero lines) or "cut"
+//   in     only in browsers without View Transitions: a quick dissolve (default), "spray" or "cut".
+//          Everywhere else beats flow into each other (js/flow.js).
 //   shot   the bottle photo to show (assets/bottle/<img>.jpg), x = sideways shift as a fraction of the
 //          screen width (0 = centre), size = its height as a fraction of the screen height
 //   deliverable  which of the prompt's required pieces the beat shows (listed on the checklist slide)
