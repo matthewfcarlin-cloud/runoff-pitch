@@ -3,8 +3,8 @@
 import { BEATS, POSTER_PAIRS } from "./beats.js";
 
 // Each piece holds long enough to read: one thing changes at a time, about every two seconds.
-const MAP_FIRST_MS = 900;
-const MAP_STEP_MS = 2600;
+const MAP_FIRST_MS = 0;     // first fountain shows at once; all five fit inside the 2.9 s line
+const MAP_STEP_MS = 580;      // 5 × 580 = 2.9 s, so it ends on the last fountain, not back on the first
 const SHOT_MS = 2200;
 const IG_STEP_MS = 2200;
 const IG_OFFSET_MS = 1100;             // the carousel moves between TikTok cuts, never on the same beat

@@ -182,7 +182,7 @@ body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; poin
 
 .stop-cards { position: relative; margin-top: 3vh; height: 46vh; }
 .stop-card { position: absolute; left: 0; top: 0; width: min(100%, 52vh); margin: 0; opacity: 0;
-  transform: translateY(12px) rotate(-1.5deg); transition: opacity 260ms, transform 320ms cubic-bezier(.2, .9, .3, 1); }
+  transform: translateY(8px) rotate(-1.5deg); transition: opacity 180ms, transform 240ms cubic-bezier(.2, .9, .3, 1); }
 .stop-card.on { opacity: 1; transform: rotate(-1deg); }
 .frame-photo { aspect-ratio: 4 / 3; background: center / cover; border: clamp(6px, 0.7vw, 12px) solid #c3a064;
   outline: 2px solid #8a6d3b; box-shadow: 0 14px 30px rgb(0 0 0 / 0.3); }
