@@ -1,49 +1,41 @@
 /* ── Flowing slide changes (js/flow.js) ──────────────────────────────────────
-   Shared parts glide from slide to slide; the rest cross-fades. One easing everywhere so it reads
-   as one continuous move. Clicks pass straight through while a change is running. */
-:root { --flow-ms: 820ms; --flow-ease: cubic-bezier(0.45, 0, 0.15, 1); }
+   Three layers blend separately, bottom to top, so nothing ever dips through to the bare wall:
+     shot      the bottle photos: a live layer that glides on its own (js/shots.js)
+     backdrop  the slide's wall / mural / studio colour: old and new blend into each other
+     slide     everything else on the slide: old fades out as new fades in
+   On top, the yellow bar and the wordmark travel from where they were to where they land.
+   Only opacity and position animate (no blur), so it stays smooth on any laptop. */
+:root { --flow-ms: 760ms; --flow-ease: cubic-bezier(0.4, 0, 0.2, 1); view-transition-name: none; }
 :root::view-transition { pointer-events: none; }
-::view-transition-group(*) { animation-duration: var(--flow-ms); animation-timing-function: var(--flow-ease); }
 
-/* Everything that isn't a named part: a soft cross-fade, the new slide slightly behind the old one leaving. */
-::view-transition-old(root) { animation: flow-out 420ms ease-in both; }
-::view-transition-new(root) { animation: flow-in 620ms var(--flow-ease) 80ms both; }
+#shot { view-transition-name: shot; }
+::view-transition-group(shot) { z-index: 0; animation: none; }
+::view-transition-old(shot) { display: none; }
+::view-transition-new(shot) { animation: none; }
+
+::view-transition-group(backdrop) { z-index: 1; animation-duration: var(--flow-ms); animation-timing-function: var(--flow-ease); }
+::view-transition-group(slide) { z-index: 2; animation: none; }
+::view-transition-group(bar), ::view-transition-group(wordmark) { z-index: 3;
+  animation-duration: var(--flow-ms); animation-timing-function: var(--flow-ease); }
+
+/* Backdrops: a true cross-blend (the browser's default pairing keeps the sum fully opaque). */
+::view-transition-old(backdrop), ::view-transition-new(backdrop) { animation-duration: var(--flow-ms); animation-timing-function: var(--flow-ease); }
+::view-transition-old(backdrop):only-child { animation: flow-out var(--flow-ms) var(--flow-ease) both; }
+::view-transition-new(backdrop):only-child { animation: flow-in var(--flow-ms) var(--flow-ease) both; }
+
+/* The slide's contents: the old words are gone before the new ones are readable. */
+::view-transition-old(slide) { animation: flow-out 380ms ease-in both; }
+::view-transition-new(slide) { animation: flow-in 560ms var(--flow-ease) 140ms both; }
+
+/* Bar and wordmark: glide from old place to new; if only one slide has it, it fades with the slide. */
+::view-transition-old(bar):only-child, ::view-transition-old(wordmark):only-child { animation: flow-out 380ms ease-in both; }
+::view-transition-new(bar):only-child, ::view-transition-new(wordmark):only-child { animation: none; }
+
 @keyframes flow-out { to { opacity: 0; } }
 @keyframes flow-in { from { opacity: 0; } }
 
-/* Backdrops blend colour into colour, slowly. */
-::view-transition-old(backdrop), ::view-transition-new(backdrop) { animation-duration: 950ms; animation-timing-function: ease-in-out; }
-/* The wall falls back and away when the bottle takes over, and swells in when it comes back. */
-::view-transition-old(backdrop):only-child { animation: backdrop-leave 950ms var(--flow-ease) both; }
-::view-transition-new(backdrop):only-child { animation: backdrop-arrive 950ms var(--flow-ease) both; }
-@keyframes backdrop-leave { to { opacity: 0; transform: scale(0.9); filter: blur(6px); } }
-@keyframes backdrop-arrive { from { opacity: 0; transform: scale(1.06); filter: blur(6px); } }
-
-/* Words don't stretch while their box moves: the old line melts out, the new one sharpens in, in place. */
-::view-transition-old(headline), ::view-transition-new(headline),
-::view-transition-old(sub), ::view-transition-new(sub),
-::view-transition-old(chip), ::view-transition-new(chip),
-::view-transition-old(stencil), ::view-transition-new(stencil) { width: auto; height: auto; }
-::view-transition-old(headline), ::view-transition-old(sub), ::view-transition-old(chip), ::view-transition-old(stencil) {
-  animation: words-melt 360ms ease-in both; }
-::view-transition-new(headline), ::view-transition-new(sub), ::view-transition-new(chip), ::view-transition-new(stencil) {
-  animation: words-form 600ms var(--flow-ease) 220ms both; }
-@keyframes words-melt { to { opacity: 0; filter: blur(8px); } }
-@keyframes words-form { from { opacity: 0; filter: blur(8px); } }
-
-/* A part only on the new slide plays its own entrance; a part only on the old slide just fades. */
-::view-transition-new(*):only-child { animation: none; }
-::view-transition-old(*):only-child { animation: flow-out 300ms ease-in both; }
-::view-transition-new(card):only-child { animation: flow-in 520ms var(--flow-ease) 120ms both; }
-
-/* Carried-over parts don't replay their entrance: the glide is their entrance. */
+/* Carried-over parts don't replay their entrance: no re-spraying the same kind of headline every slide. */
 [data-carry], [data-carry] * { animation: none !important; }
-
-/* The bottle is its own live layer (js/shots.js) that already glides between beats: keep it out of the snapshots. */
-#shot { view-transition-name: shot; }
-::view-transition-group(shot) { animation: none; }
-::view-transition-old(shot) { display: none; }
-::view-transition-new(shot) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

@@ -22,8 +22,9 @@ const chip = (text) => (text ? `<p class="chip">${esc(text)}${ring(0.5)}</p>` : 
 
 const wall = () => `<div class="bg wall" style="background-image:url(${MURALS.wall})"></div>`;
 
+// The slow zoom runs on an inner layer: the backdrop box stays put, so slide changes blend it cleanly.
 const mural = (key, still) =>
-  `<div class="bg ${still ? "" : "kb"}" style="background-image:url(${MURALS[key]})"></div>`;
+  `<div class="bg"><i class="pic ${still ? "" : "kb"}" style="background-image:url(${MURALS[key]})"></i></div>`;
 
 // Drips under a stencil word: fixed spots so the deck looks the same on every run.
 const drips = (spots) =>

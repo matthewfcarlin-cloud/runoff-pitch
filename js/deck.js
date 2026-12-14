@@ -9,7 +9,7 @@ import { renderBeat } from "./slides.js";
 import { createShots } from "./shots.js";
 import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
-import { canFlow, pairParts, preloadSlides, whenPicturesReady } from "./flow.js";
+import { canFlow, clearParts, pairParts, preloadSlides, whenPicturesReady } from "./flow.js";
 
 // How long the outgoing slide stays in the DOM: its own transition plus a frame or two.
 const OUT_MS = { cut: 0, fade: 500, spray: 660 };
@@ -30,6 +30,7 @@ const shots = createShots(document.getElementById("shot"));
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const startOf = (i) => BEATS.slice(0, i).reduce((sum, b) => sum + beatSeconds(b), 0);
 const safeLength = (beat) => Math.max(beatSeconds(beat), 0.001);
+const shotUrl = (shot) => `assets/bottle/${shot.img}.jpg`;
 
 let index = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), BEATS.length - 1);
 let playing = false;
@@ -50,7 +51,7 @@ let flowing = null;
 
 function flowTo(incoming, beat) {
   currentEl = incoming;
-  whenPicturesReady(incoming).then(() => {
+  whenPicturesReady(incoming, beat.shot ? [shotUrl(beat.shot)] : []).then(() => {
     if (currentEl !== incoming) return;            // a newer step came in while this one waited
     flowing?.skipTransition();
     pairParts(stageEl.firstElementChild, incoming);
@@ -59,6 +60,8 @@ function flowTo(incoming, beat) {
       stageEl.replaceChildren(incoming);
       shots.show(beat.shot);
     });
+    // Once it has landed, the slide goes back to being a plain page (names only matter mid-change).
+    flowing.finished.finally(() => { if (currentEl === incoming) clearParts(incoming); });
   });
 }
 
@@ -199,7 +202,7 @@ async function boot() {
   await document.fonts.ready;
   show(index, 1);
   document.body.classList.add("ready");
-  preloadSlides(BEATS.map(renderBeat));
+  preloadSlides(BEATS.map(renderBeat), BEATS.filter((b) => b.shot).map((b) => shotUrl(b.shot)));
   if (IS_EMBED) return;
   setTimeout(() => document.body.classList.add("hint-gone"), HINT_MS);
   startReview();

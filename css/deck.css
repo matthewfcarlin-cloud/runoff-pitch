@@ -26,8 +26,9 @@ body {
 
 /* ── Layers ─────────────────────────────────────────────── */
 /* The bottle photos (js/shots.js): a studio backdrop that matches the photos, under the slides. */
-#shot { position: fixed; inset: 0; background: var(--studio); opacity: 0; transition: opacity 350ms; }
-#shot.on { opacity: 1; }
+/* Fades out slower than in, so a backdrop arriving over it never lets the bare wall show through. */
+#shot { position: fixed; inset: 0; background: var(--studio); opacity: 0; transition: opacity 1100ms ease; }
+#shot.on { opacity: 1; transition-duration: 350ms; }
 .shot-frame { position: absolute; margin: 0; left: calc(50% + var(--x, 0) * 100vw); top: 50%;
   height: calc(var(--size, 0.94) * 100vh); aspect-ratio: 1122 / 1402; transform: translate(-50%, -50%);
   transition: left 900ms var(--ease), height 900ms var(--ease); animation: shot-float 5s ease-in-out infinite alternate; }
@@ -40,6 +41,7 @@ body {
 #beats { position: fixed; inset: 0; }
 .beat { position: absolute; inset: 0; overflow: hidden; }
 .bg { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bg > .pic { position: absolute; inset: 0; background: center / cover no-repeat; }
 .bg.wall::after { content: ""; position: absolute; inset: 0; background: var(--wash); }
 .kb { animation: kenburns 7s linear both; }
 @keyframes kenburns { from { transform: scale(1.0); } to { transform: scale(1.09); } }
