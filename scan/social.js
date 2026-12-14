@@ -1,9 +1,8 @@
 // The Ads tab: the campaign's two social ads, dressed like the apps they run on.
-// TikTok plays the ad's scenes in a vertical screen (tap to pause); Instagram is the five-page carousel
+// TikTok plays the team's ad film in a vertical screen (tap to pause, the button for sound); Instagram is the five-page carousel
 // as a real post (swipe it). The appendix QR codes on the deck open straight to this tab.
-import { IG_SLIDES, TIKTOK_SHOTS } from "../js/beats.js";
+import { IG_SLIDES } from "../js/beats.js";
 import { T } from "./data.js";
-import { esc } from "./util.js";
 
 const fromDeck = (path) => `../${path}`;
 const ICON = {
@@ -17,15 +16,13 @@ const ICON = {
 const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
 const rail = (name, count) => `<span>${icon(name)}<b>${count}</b></span>`;
 
-function tiktok(t) {
-  const scenes = TIKTOK_SHOTS.map((s, i) => `
-    <figure class="tt-scene" style="--i:${i}"><img src="${fromDeck(s.img)}" alt=""><figcaption>${esc(s.caption)}</figcaption></figure>`).join("");
-  const end = `<figure class="tt-scene tt-end" style="--i:${TIKTOK_SHOTS.length}">
-      <img src="../assets/brand/wordmark.webp" alt="RUNOFF"><figcaption>${t(T.finale)}</figcaption></figure>`;
+function tiktok() {
   return `
-    <div class="tt" data-act="tt-pause" style="--n:${TIKTOK_SHOTS.length + 1}">
-      <div class="tt-video">${scenes}${end}</div>
+    <div class="tt" data-act="tt-pause">
+      <video class="tt-video" src="../assets/tiktok/ad.mp4" poster="../assets/tiktok/ad-poster.jpg"
+        muted loop playsinline autoplay preload="metadata" aria-label="RUNOFF TikTok ad: one bottle, back through time"></video>
       <p class="tt-top"><span>Following</span><b>For You</b></p>
+      <button type="button" class="tt-unmute" data-act="tt-sound">🔇 Tap for sound</button>
       <div class="tt-rail">
         <span class="tt-avatar"><img src="../assets/brand/wordmark.webp" alt=""><i>+</i></span>
         ${rail("heart", "48.5K")}${rail("comment", "1,204")}${rail("bookmark", "3,911")}${rail("share", "2,067")}
@@ -35,7 +32,7 @@ function tiktok(t) {
         <p>One bottle, back through time 💧 #everydrophasbeensomewhere #LA #reclaimedwater</p>
         <p class="tt-sound">${icon("note")}original sound · drinkrunoff</p>
       </div>
-      <i class="tt-progress" aria-hidden="true"></i>
+      <i class="tt-progress" aria-hidden="true"><b></b></i>
       <span class="tt-paused" aria-hidden="true">❚❚</span>
     </div>`;
 }
@@ -70,7 +67,7 @@ export function socialView(t) {
         <button type="button" role="tab" class="on" aria-selected="true" data-act="plat" data-plat="tt">TikTok</button>
         <button type="button" role="tab" aria-selected="false" data-act="plat" data-plat="ig">Instagram</button>
       </div>
-      <div class="plat" data-plat="tt">${tiktok(t)}</div>
+      <div class="plat" data-plat="tt">${tiktok()}</div>
       <div class="plat" data-plat="ig" hidden>${instagram()}</div>
     </section>`;
 }
@@ -79,6 +76,7 @@ export function socialView(t) {
 export function wireSocial(root) {
   const section = root.querySelector(".v-social");
   if (!section) return;
+  const video = section.querySelector(".tt-video");
   section.addEventListener("click", (event) => {
     const target = event.target.closest("[data-act]");
     if (target?.dataset.act === "plat") {
@@ -88,8 +86,22 @@ export function wireSocial(root) {
         b.setAttribute("aria-selected", String(on));
       });
       section.querySelectorAll(".plat").forEach((p) => { p.hidden = p.dataset.plat !== target.dataset.plat; });
+      if (target.dataset.plat === "tt") video.play().catch(() => {}); else video.pause();
     }
-    if (target?.dataset.act === "tt-pause") target.classList.toggle("paused");
+    if (target?.dataset.act === "tt-sound") {
+      video.muted = !video.muted;
+      target.textContent = video.muted ? "🔇 Tap for sound" : "🔊 Sound on";
+      if (video.paused) video.play().catch(() => {});
+    } else if (target?.dataset.act === "tt-pause") {
+      if (video.paused) video.play().catch(() => {}); else video.pause();
+    }
+  });
+  const screen = section.querySelector(".tt");
+  const bar = section.querySelector(".tt-progress b");
+  video.addEventListener("play", () => screen.classList.remove("paused"));
+  video.addEventListener("pause", () => screen.classList.add("paused"));
+  video.addEventListener("timeupdate", () => {
+    if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
   });
   const track = section.querySelector(".ig-track");
   const count = section.querySelector(".ig-count");

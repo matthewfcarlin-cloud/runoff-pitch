@@ -1,6 +1,6 @@
 // Offline support for the scan app. The app shell is cached on install; pages and code are fetched fresh
 // when online (falling back to the cache), images come from the cache first.
-const VERSION = "runoff-scan-v4";   // bump on every release so phones drop the old cache
+const VERSION = "runoff-scan-v5";   // bump on every release so phones drop the old cache
 const SHELL = [
   "./", "./index.html", "./app.css", "./app.js", "./story.js", "./views.js", "./data.js", "./store.js", "./util.js", "./social.js",
   "./manifest.webmanifest", "./icons/icon-192.png",
@@ -27,6 +27,8 @@ const isImage = (request) => request.destination === "image";
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  // Video streams in byte ranges; let the browser fetch it directly rather than cache a partial reply.
+  if (request.destination === "video" || request.headers.has("range")) return;
   event.respondWith(isImage(request) ? cacheFirst(request) : networkFirst(request));
 });
 
