@@ -2,6 +2,8 @@
 //
 // Space plays and pauses the one-minute run. Arrows, clicks and swipes step by hand.
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
+// P opens the speaker-notes window (presenter.html); it follows this deck and can drive it.
+// ?embed is the small live preview the notes window shows: no input, no chrome, follows its #hash.
 import { BEATS, TOTAL_SECONDS, beatSeconds } from "./beats.js";
 import { renderBeat } from "./slides.js";
 import { createShots } from "./shots.js";
@@ -12,6 +14,12 @@ import { startReview } from "./review.js";
 const OUT_MS = { cut: 0, fade: 500, spray: 660 };
 const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
+const NOTES_WINDOW = "width=1200,height=760";
+
+const params = new URLSearchParams(location.search);
+const IS_EMBED = params.has("embed");
+// Speaker notes talk to the deck over this channel; previews (embed) stay out of it.
+const channel = !IS_EMBED && "BroadcastChannel" in window ? new BroadcastChannel("runoff-deck") : null;
 
 const stageEl = document.getElementById("beats");
 const captionEl = document.getElementById("caption");
@@ -61,6 +69,25 @@ function show(next, direction) {
   pausedAt = 0;
   history.replaceState(null, "", `${location.search}#${index + 1}`);
   document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
+  channel?.postMessage({ type: "at", index });
+}
+
+function openNotes() {
+  const url = new URL("presenter.html", location.href);
+  url.search = "";
+  url.hash = String(index + 1);
+  window.open(url.href, "runoff-notes", NOTES_WINDOW);
+}
+
+function wireNotes() {
+  if (!channel) return;
+  channel.onmessage = ({ data }) => {
+    if (data?.type === "hello") channel.postMessage({ type: "at", index });
+    else if (data?.type === "go" && (data.delta === 1 || data.delta === -1)) go(data.delta);
+    else if (data?.type === "goto" && Number.isInteger(data.index) && data.index >= 0 && data.index < BEATS.length) {
+      if (data.index !== index) show(data.index, data.index > index ? 1 : -1);
+    }
+  };
 }
 
 function go(delta) {
@@ -111,6 +138,7 @@ function wireInput() {
     else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
     else if (e.key === "c" || e.key === "C") document.body.classList.toggle("captions");
     else if (e.key === "r" || e.key === "R") restart();
+    else if (e.key === "p" || e.key === "P") openNotes();
     else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   });
 
@@ -132,12 +160,22 @@ function wireInput() {
   });
 }
 
+function wireEmbed() {
+  window.addEventListener("hashchange", () => {
+    const wanted = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+    if (wanted >= 0 && wanted < BEATS.length && wanted !== index) show(wanted, 1);
+  });
+}
+
 async function boot() {
-  wireInput();
+  document.body.classList.toggle("embed", IS_EMBED);
+  if (IS_EMBED) wireEmbed();
+  else { wireInput(); wireNotes(); }
   startWidgets({ spotsLayer: shots.spotsLayer });
   await document.fonts.ready;
   show(index, 1);
   document.body.classList.add("ready");
+  if (IS_EMBED) return;
   setTimeout(() => document.body.classList.add("hint-gone"), HINT_MS);
   startReview();
   requestAnimationFrame(tick);

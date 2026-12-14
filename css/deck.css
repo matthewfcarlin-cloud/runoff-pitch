@@ -124,6 +124,7 @@ body {
 body.captions #caption, body.captions #clock { display: block; }
 #hint { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 10; padding: 8px 16px; border-radius: 999px;
   background: var(--cream); font: 700 13px var(--ui); color: var(--navy); box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); transition: opacity 400ms; }
+body.embed #hint, body.embed #clock, body.embed #caption { display: none; }
 body.hint-gone #hint, body.playing #hint, body.captions #hint { opacity: 0; pointer-events: none; }
 
 /* ── Review chat bar (only with ?review=) ───────────────── */

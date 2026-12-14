@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUNOFF · speaker notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/presenter.css">
+</head>
+<body>
+  <!-- Speaker notes: open the deck, press P, and this window follows it. Only you see this one. -->
+  <header class="top">
+    <p class="brand">RUNOFF <span>speaker notes</span></p>
+    <p class="count" id="count"></p>
+    <p class="timer"><b id="elapsed">0:00</b> <span id="pace">timer starts on your first click</span></p>
+    <button type="button" id="reset" class="ghost">Reset timer</button>
+  </header>
+
+  <p class="offline" id="offline" hidden>Not connected. Open the deck in another window and press <kbd>P</kbd> there.</p>
+
+  <main class="grid">
+    <section class="now">
+      <p class="who" id="who"></p>
+      <p class="line" id="line"></p>
+      <p class="cue" id="cue"></p>
+      <div class="next">
+        <p class="label" id="nextWho"></p>
+        <p class="nextLine" id="nextLine"></p>
+      </div>
+    </section>
+    <aside class="previews">
+      <figure><figcaption>On screen</figcaption><div class="screen"><iframe id="nowFrame" title="Current slide" tabindex="-1"></iframe></div></figure>
+      <figure><figcaption>Next</figcaption><div class="screen"><iframe id="nextFrame" title="Next slide" tabindex="-1"></iframe><p class="end" id="end" hidden>End of deck</p></div></figure>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <button type="button" id="back" class="ghost">← Back</button>
+    <p class="keys">→ / Space / clicker = next · ← = back</p>
+    <button type="button" id="fwd" class="go">Next →</button>
+  </footer>
+
+  <script type="module" src="js/presenter.js"></script>
+</body>
+</html>
