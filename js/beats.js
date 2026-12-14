@@ -1,10 +1,10 @@
-// The whole pitch, one entry per swipe. This is the file to edit for words, order and timing.
+// The whole pitch, one entry per slide. This is the file to edit for words, order and timing.
 //
 //   kind   which layout draws the beat (see js/slides.js)
 //   vo     what the speaker says during this beat; the beat lasts as long as these words take
 //   say    who says it (shown in the rehearsal captions and the review bar)
 //   hold   extra seconds to stay after the words, or a fixed length when there are no words
-//   in     how the beat arrives: "swipe" (default), "cut", "spray" or "brush" (paint strokes wipe the screen; used to open a section)
+//   in     how the beat arrives: a quick dissolve (default), "spray" (soft reveal from the centre, for hero lines) or "cut"
 //   shot   the bottle photo to show (assets/bottle/<img>.jpg), x = sideways shift as a fraction of the
 //          screen width (0 = centre), size = its height as a fraction of the screen height
 //   deliverable  which of the prompt's required pieces the beat shows (listed on the checklist slide)
@@ -24,7 +24,7 @@ export const BEATS = [
     names: ["Beatrice", "Matthew", "Jesse", "Thomas", "Brian"] },
 
   // ── Water has been everywhere ───────────────────────────────
-  { id: "oldest", kind: "wall", in: "brush", say: "Matthew", vo: "Water is the oldest thing we share.",
+  { id: "oldest", kind: "wall", say: "Matthew", vo: "Water is the oldest thing we share.",
     text: "Water is the oldest thing we share." },
   { id: "trex", kind: "mural", img: "trex", say: "Matthew", vo: "The same water has moved through dinosaurs,",
     tag: "65 million years ago" },
@@ -45,7 +45,7 @@ export const BEATS = [
     shot: { img: "cap", x: 0.25, size: 0.92 } },
 
   // ── The bottle ──────────────────────────────────────────────
-  { id: "museum", kind: "stage", in: "brush", say: "Jesse", vo: "Our campaign borrows from museum design.",
+  { id: "museum", kind: "stage", say: "Jesse", vo: "Our campaign borrows from museum design.",
     text: "A museum you can drink.",
     shot: { img: "front_a", x: 0.2, size: 0.94 } },
   { id: "frame", kind: "stage", say: "Jesse", vo: "Every bottle works like a small gallery frame.",
@@ -62,7 +62,7 @@ export const BEATS = [
     shot: { img: "back", x: 0.2, size: 0.98 } },
 
   // ── The campaign ────────────────────────────────────────────
-  { id: "poster", kind: "poster", in: "brush", say: "Thomas", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
+  { id: "poster", kind: "poster", say: "Thomas", vo: "Then Now posters,", hold: 0.6, deliverable: "Print ad",
     text: "Different generations. Same water." },
   { id: "tiktok", kind: "social", say: "Thomas", vo: "a TikTok that runs one bottle back through time, an Instagram series on nature's own filters,",
     deliverable: "Social ads × 2" },
@@ -73,7 +73,7 @@ export const BEATS = [
     text: "“Every drop has been somewhere.”" },
 
   // ── Trust ───────────────────────────────────────────────────
-  { id: "trust", kind: "wall", in: "brush", say: "Beatrice", vo: "We know trust has to be earned, especially in communities that public agencies have let down.",
+  { id: "trust", kind: "wall", say: "Beatrice", vo: "We know trust has to be earned, especially in communities that public agencies have let down.",
     text: "Trust is earned." },
   { id: "tests", kind: "qr", say: "Beatrice", vo: "So every bottle links to live test results,",
     text: "Scan it. See today's test.", deliverable: "Trust" },

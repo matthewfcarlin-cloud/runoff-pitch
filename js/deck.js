@@ -1,4 +1,4 @@
-// Runs the pitch: one beat on screen at a time, swiped in, timed to the script.
+// Runs the pitch: one beat on screen at a time, dissolved in, timed to the script.
 //
 // Space plays and pauses the one-minute run. Arrows, clicks and swipes step by hand.
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
@@ -8,9 +8,8 @@ import { createShots } from "./shots.js";
 import { startWidgets } from "./widgets.js";
 import { startReview } from "./review.js";
 
-const SWIPE_MS = 560;
-const BRUSH_COVER_MS = 260;               // the strokes cover the screen by then; the slide cuts under them
-const brushEl = document.getElementById("brush");
+// How long the outgoing slide stays in the DOM: its own transition plus a frame or two.
+const OUT_MS = { cut: 0, fade: 500, spray: 660 };
 const SWIPE_DISTANCE_PX = 50;
 const HINT_MS = 4000;
 
@@ -40,15 +39,18 @@ function show(next, direction) {
   index = next;
   const beat = BEATS[index];
   const incoming = renderBeat(beat);
-  const style = direction < 0 ? "swipe" : beat.in ?? "swipe";
-  incoming.classList.add(`in-${style}`, direction < 0 ? "back" : "fwd");
+  // Stepping back always dissolves; forward uses the beat's own entrance (fade unless it says spray or cut).
+  const style = direction < 0 ? "fade" : (beat.in in OUT_MS ? beat.in : "fade");
+  incoming.classList.add(`in-${style}`);
 
-  if (style === "brush") sweepBrush();
+  // Fast stepping: anything still leaving from an earlier change goes at once, so slides never stack up.
+  [...stageEl.children].forEach((el) => { if (el !== currentEl) el.remove(); });
   if (currentEl) {
     const outgoing = currentEl;
-    outgoing.classList.add(`out-${style}`, direction < 0 ? "back" : "fwd");
-    const removeAfter = { cut: 0, brush: BRUSH_COVER_MS }[style] ?? SWIPE_MS;
-    setTimeout(() => outgoing.remove(), removeAfter);
+    outgoing.classList.add(`out-${style}`);
+    outgoing.inert = true;
+    if (OUT_MS[style]) setTimeout(() => outgoing.remove(), OUT_MS[style]);
+    else outgoing.remove();
   }
   stageEl.append(incoming);
   currentEl = incoming;
@@ -60,15 +62,6 @@ function show(next, direction) {
   history.replaceState(null, "", `${location.search}#${index + 1}`);
   document.dispatchEvent(new CustomEvent("beatchange", { detail: { index, beat } }));
 }
-
-function sweepBrush() {
-  brushEl.classList.remove("go");
-  void brushEl.getBoundingClientRect();   // restart the animation
-  brushEl.classList.add("go");
-}
-brushEl.addEventListener("animationend", (e) => {
-  if (e.target === brushEl.lastElementChild) brushEl.classList.remove("go");
-});
 
 function go(delta) {
   const next = index + delta;
