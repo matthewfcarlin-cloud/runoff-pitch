@@ -82,21 +82,7 @@ function socialWidget(root) {
 }
 
 // Scan → the bottle joins the collection → today's water test, then round again.
-const SCAN_STEPS = [["cam", 0], ["found", 1700], ["col", 2700], ["tap", 6300], ["water", 6900], ["cam", 12400]];
-const SCAN_LOOP_MS = 12400;
-
-function scanWidget(root) {
-  const demo = root.querySelector(".scan-demo") ?? root;
-  let timers = [];
-  const run = () => {
-    timers = SCAN_STEPS.map(([step, at]) => setTimeout(() => { demo.dataset.step = step; }, at));
-    timers.push(setTimeout(run, SCAN_LOOP_MS));
-  };
-  run();
-  return () => timers.forEach(clearTimeout);
-}
-
-const WIDGETS = { map: mapWidget, poster: posterWidget, social: socialWidget, scan: scanWidget };
+const WIDGETS = { map: mapWidget, poster: posterWidget, social: socialWidget };
 
 let cleanups = [];
 

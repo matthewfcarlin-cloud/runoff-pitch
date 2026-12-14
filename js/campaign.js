@@ -120,24 +120,17 @@ export const socialAds = () => `<div class="socials" data-widget="social">${tikt
 // Trust slide: the Today bottle with its real QR, and a phone that scans it, unlocks that edition in the
 // app's gallery, then opens the water test. The phone shows screenshots of the actual scan app.
 export const scanDemo = () => `
-  <div class="scan-demo" data-widget="scan" data-step="cam">
+  <div class="scan-demo">
     <figure class="scan-bottle">
       <img src="assets/bottle/today_qr.jpg" alt="The Today edition bottle with its QR code">
-      <i class="scan-target" aria-hidden="true"></i>
       <figcaption>Scan me</figcaption>
     </figure>
-    <svg class="scan-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 35 20, 65 80, 100 50"/></svg>
     <figure class="device scan-phone">
       <div class="screen">
-        <div class="cam"><img src="assets/bottle/today_qr.jpg" alt=""><i class="cam-box"></i><i class="cam-line"></i></div>
-        <p class="cam-pill"><b>RUNOFF</b> Open in browser</p>
-        <div class="app app-col"><img class="scroll" src="assets/app/col.jpg" alt="The RUNOFF app's collection, with the Today edition unlocked">
-          <img class="tabs" src="assets/app/tabs_col.jpg" alt=""><p class="toast">Added to your collection · <b>3/8</b></p></div>
         <div class="app app-water"><img class="scroll" src="assets/app/water.jpg" alt="The RUNOFF app's water test screen">
           <img class="tabs" src="assets/app/tabs_water.jpg" alt=""></div>
-        <i class="tap" aria-hidden="true"></i>
       </div>
-      <figcaption class="scan-step"><span data-s="cam">1 · Scan the bottle</span><span data-s="col">2 · It joins your collection</span><span data-s="water">3 · Today's water test</span></figcaption>
+      <figcaption class="scan-step">Today's water test</figcaption>
     </figure>
   </div>`;
 
