@@ -1,7 +1,7 @@
 // Layouts for the prompt's deliverables: the bottle label, the Then/Now poster, both social ads,
 // the trust screen and the closing checklist. Nothing here is clicked; widgets.js animates it all.
 // Data lives in beats.js.
-import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, EDITIONS, IG_SLIDES, LABEL_SPOTS, TEST_RESULTS, TIKTOK_SHOTS } from "./beats.js";
+import { BEATS, BOTTLE_SHOTS, BOTTLE_SPEC, EDITIONS, IG_SLIDES, LABEL_SPOTS, TIKTOK_SHOTS } from "./beats.js";
 
 export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -61,18 +61,29 @@ const instagram = () => `
 
 export const socialAds = () => `<div class="socials" data-widget="social">${tiktok()}${instagram()}</div>`;
 
-export const testScreen = () => `
-  <figure class="device tests" data-widget="tests">
-    <div class="screen light">
-      <p class="lang" aria-hidden="true"><span data-lang="en">English</span><span data-lang="es">Español</span></p>
-      <p class="t-title" data-en="Today's water test" data-es="La prueba de agua de hoy"></p>
-      <p class="t-pass" data-en="✓ Passed · 6:00 am" data-es="✓ Aprobada · 6:00 am"></p>
-      <ul class="t-rows">${TEST_RESULTS.map((r, i) => `
-        <li style="--i:${i}"><span data-en="${esc(r.en)}" data-es="${esc(r.es)}"></span><b data-en="${esc(r.result.en)}" data-es="${esc(r.result.es)}"></b></li>`).join("")}</ul>
-      <p class="t-note" data-en="Plant tours open to everyone." data-es="Visitas a la planta abiertas a todos."></p>
-      <p class="t-sample">Sample screen · live results at launch</p>
-    </div>
-  </figure>`;
+// Trust slide: the Today bottle with its real QR, and a phone that scans it, unlocks that edition in the
+// app's gallery, then opens the water test. The phone shows screenshots of the actual scan app.
+export const scanDemo = () => `
+  <div class="scan-demo" data-widget="scan" data-step="cam">
+    <figure class="scan-bottle">
+      <img src="assets/bottle/today_qr.jpg" alt="The Today edition bottle with its QR code">
+      <i class="scan-target" aria-hidden="true"></i>
+      <figcaption>Scan me</figcaption>
+    </figure>
+    <svg class="scan-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 35 20, 65 80, 100 50"/></svg>
+    <figure class="device scan-phone">
+      <div class="screen">
+        <div class="cam"><img src="assets/bottle/today_qr.jpg" alt=""><i class="cam-box"></i><i class="cam-line"></i></div>
+        <p class="cam-pill"><b>RUNOFF</b> Open in browser</p>
+        <div class="app app-col"><img class="scroll" src="assets/app/col.jpg" alt="The RUNOFF app's collection, with the Today edition unlocked">
+          <img class="tabs" src="assets/app/tabs_col.jpg" alt=""><p class="toast">Added to your collection · <b>3/8</b></p></div>
+        <div class="app app-water"><img class="scroll" src="assets/app/water.jpg" alt="The RUNOFF app's water test screen">
+          <img class="tabs" src="assets/app/tabs_water.jpg" alt=""></div>
+        <i class="tap" aria-hidden="true"></i>
+      </div>
+      <figcaption class="scan-step"><span data-s="cam">1 · Scan the bottle</span><span data-s="col">2 · It joins your collection</span><span data-s="water">3 · Today's water test</span></figcaption>
+    </figure>
+  </div>`;
 
 // One tile per deliverable, naming the slide that shows it.
 export function checklist(b) {

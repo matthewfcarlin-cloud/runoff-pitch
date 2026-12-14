@@ -10,8 +10,6 @@ const RING_SIZE = 0.05;                  // ring radius as a fraction of the pho
 const SHOT_MS = 2200;
 const IG_STEP_MS = 2200;
 const IG_OFFSET_MS = 1100;             // the carousel moves between TikTok cuts, never on the same beat
-const LANG_FIRST_MS = 2400;
-const LANG_STEP_MS = 3200;
 const LIKES_START = 48200;
 const LIKES_PER_SHOT = 137;
 
@@ -134,24 +132,22 @@ function socialWidget(root) {
 }
 
 // The trust screen reads in English, then flips to Spanish and back.
-function testsWidget(root) {
-  const langs = [...root.querySelectorAll(".lang [data-lang]")];
-  const fill = (lang) => {
-    root.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset[lang]; });
-    langs.forEach((el) => el.classList.toggle("on", el.dataset.lang === lang));
-    root.dataset.lang = lang;
+// Scan → the bottle joins the collection → today's water test, then round again.
+const SCAN_STEPS = [["cam", 0], ["found", 1700], ["col", 2700], ["tap", 6300], ["water", 6900], ["cam", 12400]];
+const SCAN_LOOP_MS = 12400;
+
+function scanWidget(root) {
+  const demo = root.querySelector(".scan-demo") ?? root;
+  let timers = [];
+  const run = () => {
+    timers = SCAN_STEPS.map(([step, at]) => setTimeout(() => { demo.dataset.step = step; }, at));
+    timers.push(setTimeout(run, SCAN_LOOP_MS));
   };
-  fill("en");
-  return cycle(LANG_FIRST_MS, LANG_STEP_MS, (n) => {
-    const screen = root.querySelector(".screen");
-    screen.classList.remove("flip");
-    void screen.offsetWidth;             // replay the flip for every switch
-    screen.classList.add("flip");
-    fill(n % 2 === 0 ? "es" : "en");
-  });
+  run();
+  return () => timers.forEach(clearTimeout);
 }
 
-const WIDGETS = { map: mapWidget, label: labelWidget, poster: posterWidget, social: socialWidget, tests: testsWidget };
+const WIDGETS = { map: mapWidget, label: labelWidget, poster: posterWidget, social: socialWidget, scan: scanWidget };
 
 let cleanups = [];
 

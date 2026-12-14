@@ -1,7 +1,7 @@
 // Draws one beat as a DOM layer. Every layout is a small function of the beat's data.
 import { MURALS } from "./beats.js";
 import { MAP_ASPECT, STOPS, mapSvg } from "./lamap.js";
-import { checklist, esc, labelPanel, linkSheet, posterAd, seriesShelf, socialAds, specSheet, testScreen } from "./campaign.js";
+import { checklist, esc, labelPanel, linkSheet, posterAd, seriesShelf, scanDemo, socialAds, specSheet } from "./campaign.js";
 import { arrow, ring, ticks, underline } from "./doodles.js";
 
 // Splits a line into word spans so each word can be sprayed in on its own delay.
@@ -93,10 +93,10 @@ const LAYOUTS = {
 
   spray: (b) => `${wall()}<div class="center"><p class="stencil huge">${sprayWords(b.text, 0.05, 0.1)}</p></div>`,
 
-  qr: (b) => `${wall()}
+  qr: (b) => `<div class="bg" style="background:var(--studio)"></div>
     <div class="left narrow">${headline(b.text)}<p class="sub">Every bottle, every poster, in English and Spanish.</p>
-      <figure class="scan-qr"><img src="assets/brand/scan-qr.svg" alt="QR code to the RUNOFF scan page"><figcaption>Scan it now</figcaption></figure></div>
-    ${testScreen()}`,
+</div>
+    ${scanDemo()}`,
 
   checklist: (b) => `${wall()}${checklist(b)}`,
 
