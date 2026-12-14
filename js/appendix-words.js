@@ -12,7 +12,7 @@ export const APPENDIX_BEATS = [
     sub: "The prompt offered Nasty Water, Sewer Water, Mud Water, or a name of our own. We made our own.",
     reasons: [
       ["It names the journey, not the toilet.", "Runoff is water that ran off something and kept going: a T. rex, the Nile, the LA River, and now you."],
-      ["It's short, and it sounds like LA.", "One word, tagged like graffiti. It looks at home on a wall, a bus shelter and a bottle, and it sets up our close: \"You're already drinking a rerun.\""],
+      ["It's short, and it sounds like LA.", "One word, tagged like graffiti. It looks at home on a wall, a bus shelter and a bottle, and it sets up our close: \"All water is runoff. Ours is clean.\""],
       ["It starts the conversation we want.", "People raise an eyebrow, and every bottle answers it the same way: here's where this drop has been, and here's today's test."],
     ],
     question: "Isn't runoff dirty?",
@@ -89,7 +89,7 @@ export const APPENDIX_BEATS = [
 
   { id: "ax-instagram", kind: "ax-instagram", extra: true, section: "3 · Every piece · Social ad 2 · Instagram",
     text: "Nature did it first",
-    sub: "A five-slide carousel on nature's own filters, painted on the same LA walls. It ends on our closing line.",
+    sub: "A five-slide carousel on nature's own filters, painted on the same LA walls. It ends on a punchline.",
     caption: "Nature did it first. Swipe to see where your water's been 💧",
     slides: ["The sun lifts water and leaves the dirt behind.", "Rain soaks through soil, sand and rock.",
       "Mangrove roots strain salt out of seawater.", "Then we took notes: carbon, sand and fine membranes.",
