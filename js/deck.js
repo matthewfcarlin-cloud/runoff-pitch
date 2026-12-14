@@ -1,10 +1,10 @@
 // Runs the pitch: one beat on screen at a time, dissolved in, timed to the script.
 //
-// Space plays and pauses the one-minute run. Arrows, clicks and swipes step by hand.
+// Nothing moves on its own: arrows, Space, clicks and swipes step by hand.
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
 // P opens the speaker-notes window (presenter.html); it follows this deck and can drive it.
 // ?embed is the small live preview the notes window shows: no input, no chrome, follows its #hash.
-import { BEATS, TOTAL_SECONDS, beatSeconds } from "./beats.js";
+import { BEATS } from "./beats.js";
 import { renderBeat } from "./slides.js";
 import { createShots } from "./shots.js";
 import { startWidgets } from "./widgets.js";
@@ -24,18 +24,11 @@ const channel = !IS_EMBED && "BroadcastChannel" in window ? new BroadcastChannel
 
 const stageEl = document.getElementById("beats");
 const captionEl = document.getElementById("caption");
-const clockEl = document.getElementById("clock");
 const shots = createShots(document.getElementById("shot"));
 
-const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const startOf = (i) => BEATS.slice(0, i).reduce((sum, b) => sum + beatSeconds(b), 0);
-const safeLength = (beat) => Math.max(beatSeconds(beat), 0.001);
 const shotUrl = (shot) => `assets/bottle/${shot.img}.jpg`;
 
 let index = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), BEATS.length - 1);
-let playing = false;
-let beatStart = performance.now();
-let pausedAt = 0;
 let currentEl = null;
 
 function showCaption(beat) {
@@ -73,8 +66,6 @@ function show(next, direction) {
   if (currentEl && canFlow() && document.visibilityState === "visible") flowTo(incoming, beat);
   else dissolveTo(incoming, beat, direction);
   showCaption(beat);
-  beatStart = performance.now();
-  pausedAt = 0;
   history.replaceState(null, "", `${location.search}#${index + 1}`);
   channel?.postMessage({ type: "at", index });
 }
@@ -126,40 +117,15 @@ function wireNotes() {
 
 function go(delta) {
   const next = index + delta;
-  if (next < 0 || next >= BEATS.length) {
-    if (next >= BEATS.length) setPlaying(false);
-    return;
-  }
+  if (next < 0 || next >= BEATS.length) return;
   show(next, delta);
 }
 
-function setPlaying(on) {
-  if (on === playing) return;
-  playing = on;
-  document.body.classList.toggle("playing", on);
-  if (on) beatStart = performance.now() - pausedAt * 1000;
-  else pausedAt = (performance.now() - beatStart) / 1000;
-}
-
 function restart() {
-  setPlaying(false);
   currentEl?.remove();
   currentEl = null;
   index = 0;
   show(0, 1);
-}
-
-function tick(now) {
-  const beat = BEATS[index];
-  const length = safeLength(beat);
-  const elapsed = playing ? (now - beatStart) / 1000 : pausedAt;
-  clockEl.textContent = `${fmt(startOf(index) + Math.min(elapsed, length))} / ${fmt(TOTAL_SECONDS)}`;
-  if (playing && elapsed >= length) {
-    // The run ends at the last timed beat; extras (the checklist) are for browsing afterwards.
-    if (BEATS[index + 1]?.extra) setPlaying(false);
-    else go(1);
-  }
-  requestAnimationFrame(tick);
 }
 
 const isTyping = (e) => e.target.closest?.("textarea, input, [contenteditable]");
@@ -167,8 +133,7 @@ const isTyping = (e) => e.target.closest?.("textarea, input, [contenteditable]")
 function wireInput() {
   window.addEventListener("keydown", (e) => {
     if (isTyping(e)) return;
-    if (e.key === " ") { e.preventDefault(); setPlaying(!playing); }
-    else if (["ArrowRight", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+    if ([" ", "ArrowRight", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
     else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
     else if (e.key === "c" || e.key === "C") document.body.classList.toggle("captions");
     else if (e.key === "r" || e.key === "R") restart();
@@ -213,7 +178,6 @@ async function boot() {
   if (IS_EMBED) return;
   setTimeout(() => document.body.classList.add("hint-gone"), HINT_MS);
   startReview();
-  requestAnimationFrame(tick);
 }
 
 boot();

@@ -1,12 +1,11 @@
 // The speaker-notes window. The deck opens it with P; both talk over a BroadcastChannel,
 // so stepping in either window moves the other. Shows who speaks, the line, the words to
-// click after, the next line, live previews and whether the run is on pace.
-import { BEATS, beatSeconds } from "./beats.js";
+// click after, the next line and live previews.
+import { BEATS } from "./beats.js";
 
 const PREVIEW_WIDTH = 1280;
 const PREVIEW_HEIGHT = 720;
 const CUE_WORDS = 4;
-const ON_PACE_SECONDS = 2;
 const HELLO_TIMEOUT_MS = 1200;
 const SPEAKER_COLOURS = {
   Beatrice: "#f1c94b", Matthew: "#4fc3c8", Jessy: "#f28c6b", Brian: "#9fd27c", Thomas: "#b9a6ff", All: "#ffffff",
@@ -14,12 +13,9 @@ const SPEAKER_COLOURS = {
 
 const $ = (id) => document.getElementById(id);
 const channel = new BroadcastChannel("runoff-deck");
-const startOf = (i) => BEATS.slice(0, i).reduce((sum, b) => sum + beatSeconds(b), 0);
-const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const clampIndex = (i) => Math.min(Math.max(i, 0), BEATS.length - 1);
 
 let index = clampIndex((parseInt(location.hash.slice(1), 10) || 1) - 1);
-let timerStart = null;
 let connected = false;
 
 function spokenText(beat) {
@@ -74,26 +70,7 @@ function paint() {
   history.replaceState(null, "", `#${index + 1}`);
 }
 
-function paintTimer() {
-  if (timerStart === null) {
-    $("elapsed").textContent = "0:00";
-    $("pace").textContent = "timer starts on your first click";
-    $("pace").dataset.tone = "";
-  } else {
-    const elapsed = (performance.now() - timerStart) / 1000;
-    const beat = BEATS[index];
-    const due = startOf(index);
-    const gap = elapsed - due - beatSeconds(beat);
-    $("elapsed").textContent = fmt(elapsed);
-    if (beat.extra) { $("pace").textContent = "appendix"; $("pace").dataset.tone = ""; }
-    else if (gap > ON_PACE_SECONDS) { $("pace").textContent = `${Math.round(gap)} s behind`; $("pace").dataset.tone = "late"; }
-    else { $("pace").textContent = "on pace"; $("pace").dataset.tone = "ok"; }
-  }
-  requestAnimationFrame(paintTimer);
-}
-
 function step(delta) {
-  if (timerStart === null && delta > 0) timerStart = performance.now();
   const next = clampIndex(index + delta);
   if (next === index) return;
   index = next;
@@ -107,7 +84,6 @@ function wire() {
     connected = true;
     $("offline").hidden = true;
     if (data.index !== index) {
-      if (timerStart === null && data.index > index) timerStart = performance.now();
       index = clampIndex(data.index);
       paint();
     }
@@ -118,7 +94,6 @@ function wire() {
   });
   $("fwd").addEventListener("click", () => step(1));
   $("back").addEventListener("click", () => step(-1));
-  $("reset").addEventListener("click", () => { timerStart = null; });
 }
 
 function fitPreviews() {
@@ -137,6 +112,5 @@ function fitPreviews() {
 wire();
 fitPreviews();
 paint();
-paintTimer();
 channel.postMessage({ type: "hello" });
 setTimeout(() => { if (!connected) $("offline").hidden = false; }, HELLO_TIMEOUT_MS);

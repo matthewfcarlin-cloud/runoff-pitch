@@ -9,12 +9,7 @@ button { font: inherit; cursor: pointer; border-radius: 10px; }
 .top { display: flex; align-items: center; gap: 24px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
 .brand { font: 400 20px "Archivo Black", sans-serif; letter-spacing: 0.02em; }
 .brand span { font: 700 13px Inter, sans-serif; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-left: 8px; }
-.count { color: var(--dim); font-weight: 700; }
-.timer { margin-left: auto; display: flex; align-items: baseline; gap: 10px; }
-.timer b { font: 800 28px Inter, sans-serif; font-variant-numeric: tabular-nums; }
-#pace { color: var(--dim); font-weight: 700; }
-#pace[data-tone="ok"] { color: #9fd27c; }
-#pace[data-tone="late"] { color: #ff8a6b; }
+.count { margin-left: auto; color: var(--dim); font-weight: 700; }
 .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 8px 14px; }
 .ghost:hover { border-color: var(--dim); }
 
@@ -53,5 +48,4 @@ figcaption { color: var(--dim); font: 800 12px Inter, sans-serif; text-transform
   .grid { grid-template-columns: 1fr; overflow: auto; }
   .previews { flex-direction: row; }
   .previews figure { flex: 1; }
-  .timer b { font-size: 22px; }
 }
