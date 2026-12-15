@@ -2,6 +2,7 @@
 //
 // Nothing moves on its own: arrows, Space, clicks and swipes step by hand.
 // C shows rehearsal captions (speaker + line). R goes back to the start. F is full screen.
+// F or the corner button toggles fullscreen.
 // P opens the speaker-notes window (presenter.html); it follows this deck and can drive it.
 // ?embed is the small live preview the notes window shows: no input, no chrome, follows its #hash.
 import { BEATS } from "./beats.js";
@@ -128,6 +129,11 @@ function restart() {
   show(0, 1);
 }
 
+function toggleFullscreen() {
+  const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  request?.catch((err) => console.warn("Fullscreen not available:", err.message));
+}
+
 const isTyping = (e) => e.target.closest?.("textarea, input, [contenteditable]");
 
 function wireInput() {
@@ -138,8 +144,9 @@ function wireInput() {
     else if (e.key === "c" || e.key === "C") document.body.classList.toggle("captions");
     else if (e.key === "r" || e.key === "R") restart();
     else if (e.key === "p" || e.key === "P") openNotes();
-    else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key === "f" || e.key === "F") toggleFullscreen();
   });
+  document.getElementById("fs").addEventListener("click", toggleFullscreen);
 
   stageEl.addEventListener("click", (e) => {
     go(e.clientX < window.innerWidth / 3 ? -1 : 1);

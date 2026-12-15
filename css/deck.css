@@ -122,6 +122,10 @@ body.captions #caption { display: block; }
   background: var(--cream); font: 700 13px var(--ui); color: var(--navy); box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); transition: opacity 400ms; }
 body.embed #hint, body.embed #caption { display: none; }
 body.hint-gone #hint, body.captions #hint { opacity: 0; pointer-events: none; }
+#fs { position: fixed; top: 18px; right: 18px; z-index: 15; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px;
+  background: var(--cream); color: var(--navy); box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); cursor: pointer; opacity: 0.55; transition: opacity 200ms; }
+#fs:hover, #fs:focus-visible { opacity: 1; }
+:fullscreen #fs, body.embed #fs { display: none; }
 
 /* ── Review chat bar (only with ?review=) ───────────────── */
 .review { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-family: var(--ui); }
